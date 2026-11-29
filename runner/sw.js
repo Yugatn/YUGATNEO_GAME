@@ -1,6 +1,6 @@
 /* Scope is /runner/ only. No private data is stored in Cache Storage. */
 'use strict';
-const CACHE='yugatneo-matrix-runner-v3';
+const CACHE='yugatneo-matrix-runner-v4';
 const PREFIX='yugatneo-matrix-runner-';
 const SHELL=['./','./index.html','./engine.js','./game.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
