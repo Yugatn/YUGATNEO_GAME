@@ -15,6 +15,10 @@ function advance(s,seconds){
   for(let t=0;t<seconds;t+=T)Core.step(s,T,()=>0.5);
 }
 assert.equal(Core.newGame().phase,'ready');
+assert.equal(Core.worldWidthForViewport(960,480),960,'Base 2:1 viewport should retain the original world width');
+const iphoneLandscapeWidth=Core.worldWidthForViewport(852,393);
+assert.ok(Math.abs(iphoneLandscapeWidth/C.HEIGHT-852/393)<1e-10,'iPhone landscape should use the exact viewport ratio without stretching');
+assert.equal(Core.worldWidthForViewport(0,0),C.WIDTH,'Invalid viewport sizes should fall back safely');
 const wideWorld=Core.newGame(1042);
 assert.equal(wideWorld.worldWidth,1042,'Responsive world width should be retained');
 Core.spawnObstacle(wideWorld,()=>0.5);
