@@ -81,12 +81,12 @@
   }
   function background() {
     ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, C.WIDTH, C.HEIGHT);
+    ctx.fillRect(0, 0, worldWidth, C.HEIGHT);
     if (state.boost > 0 && !reduceMotion) drawMatrixRain(state.time);
     if (state.boost > 0 && reduceMotion) {
       ctx.strokeStyle = 'rgba(110,255,150,.16)';
       ctx.lineWidth = 1;
-      for (let x = 20; x < C.WIDTH; x += 44) line(x, 12, x, C.FLOOR - 12);
+      for (let x = 20; x < worldWidth; x += 44) line(x, 12, x, C.FLOOR - 12);
     }
 
     ctx.strokeStyle = state.boost > 0 ? 'rgba(178,255,195,.8)' : '#fff';
@@ -200,7 +200,7 @@
     }
     if (state.flash > 0 && !reduceMotion) {
       ctx.fillStyle = 'rgba(125,255,160,' + Math.min(.13, state.flash * .18) + ')';
-      ctx.fillRect(0, 0, C.WIDTH, C.FLOOR);
+      ctx.fillRect(0, 0, worldWidth, C.FLOOR);
     }
   }
   function message(text) { $('status').textContent = text; }
