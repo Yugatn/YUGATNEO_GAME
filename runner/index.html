@@ -2,7 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#080b09">
 <meta name="description" content="YUGATNEO MATRIX RUNNER — игра с белым линейным бегуном, препятствиями и порталами. Прыгай и выходи из Матрицы.">
 <meta property="og:title" content="YUGATNEO MATRIX RUNNER">
@@ -60,6 +63,20 @@ html:fullscreen .action-row,html:-webkit-full-screen .action-row{padding:10px 0 
 html:fullscreen .status,html:-webkit-full-screen .status{min-height:20px;margin:6px 0 0}
 html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{display:block}
 @media(max-width:550px){.action-row{grid-template-columns:1fr 1fr 1fr 1fr}}
+@media (orientation:landscape) and (max-width:900px){
+  html,body{width:100%;height:100%;min-height:100dvh;overflow:hidden}
+  .shell{max-width:none;width:100%;height:100dvh;min-height:100dvh;margin:0;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column}
+  header,h1,.lead,.notes,footer{display:none!important}
+  section[aria-label="Игровое поле"]{display:flex;flex:1;min-height:0;flex-direction:column}
+  .hud{flex:0 0 auto;border-radius:0;padding:5px 8px}
+  .hud-group{gap:14px}
+  .viewport{flex:1;min-height:0;width:100%;aspect-ratio:auto}
+  .action-row{flex:0 0 auto;padding:6px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .action{min-height:44px;padding:5px 4px;font-size:clamp(.65rem,2.2vw,.86rem)}
+  .status{min-height:18px;margin:4px 0 0;font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fullscreen-only{display:none!important}
+}
+
 
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0 20px}
 .note{border:1px solid var(--line);padding:14px;border-radius:12px;background:#080808;font-size:.82rem;color:var(--shade)}
