@@ -1,0 +1,15 @@
+/* Shared YUGATNEO UI palette · Moreno sociometry reference.
+   Screen only. Game objects, charts, test stimuli and print keep their own colors. */
+@media screen {
+:root{color-scheme:dark;--yg-bg:#080b09;--yg-panel:#101713;--yg-control:#151e18;--yg-line:#31583e;--yg-text:#eff8f0;--yg-muted:#a4b8a9;--yg-accent:#83e9a5;--yg-active:#204b30;--bg:var(--yg-bg);--panel:var(--yg-panel);--line:var(--yg-line);--accent:var(--yg-accent);--muted:var(--yg-muted);--edge:var(--yg-line);--border:var(--yg-line);--layer:var(--yg-panel);--glass:var(--yg-panel);--glass2:var(--yg-control)}
+body{background:var(--yg-bg)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline-color:var(--yg-accent)}
+dialog{border-color:var(--yg-line)}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+input[type=checkbox],input[type=radio],progress{accent-color:var(--yg-accent)}
+/* Standard controls only; explicit feedback states retain their own semantics. */
+body :is(nav,.tabs,.toolbar,.topbar,.filters,.actions) :is(button,a):not(.swatch,.correct,.wrong,.danger,.bad,.neg,.pos,.good,.success,.warning,.active,.selected,[aria-pressed=true],[aria-selected=true],[aria-current=true],[aria-current=page]){border-color:var(--yg-line)}
+body :is(nav,.tabs,.toolbar,.topbar,.filters,.actions) button:not(.swatch,.correct,.wrong,.danger,.bad,.neg,.pos,.good,.success,.warning,.active,.selected,.primary,[aria-pressed=true],[aria-selected=true],[aria-current=true],[aria-current=page]){background-color:var(--yg-control);color:var(--yg-text)}
+body :is(nav,.tabs,.toolbar,.topbar,.filters,.actions) :is(button,a):is([aria-pressed=true],[aria-selected=true],[aria-current=true],[aria-current=page]):not(.swatch,.correct,.wrong,.danger,.bad,.neg,.pos,.good,.success,.warning){background-color:var(--yg-active);border-color:var(--yg-accent);color:var(--yg-text)}
+body button.primary:not(.swatch,.correct,.wrong,.danger,.bad,.neg,.pos,.good,.success,.warning){background-color:var(--yg-active);border-color:var(--yg-accent);color:var(--yg-text)}
+body :is(select,textarea,input[type=text],input[type=number],input[type=search],input[type=date],input[type=time]):not(.swatch){background-color:var(--yg-control);border-color:var(--yg-line);color:var(--yg-text)}
+}
