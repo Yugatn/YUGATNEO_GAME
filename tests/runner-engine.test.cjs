@@ -98,7 +98,15 @@ assert.equal(Core.jump(expiration),true);
 assert.equal(expiration.player.vy,C.JUMP,'Normal jump returns after bonus');
 
 const html=fs.readFileSync(path.join(__dirname,'../runner/index.html'),'utf8');
+const game=fs.readFileSync(path.join(__dirname,'../runner/game.js'),'utf8');
 assert.match(html,/width=device-width/);
+assert.match(html,/height:100dvh/,'Ordinary mobile landscape must use the dynamic browser viewport');
+assert.match(html,/\.viewport canvas\{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:fill\}/,'Landscape canvas must fill the viewport without letterboxing');
+assert.match(game,/worldWidth = Core\.worldWidthForViewport\(cssWidth, cssHeight\)/,'Game world must expand to the available viewport ratio');
+assert.match(game,/\$\('jump'\)\.addEventListener\('click', startJump\)/,'Jump button must not force fullscreen');
+assert.match(game,/canvas\.addEventListener\('pointerdown', \(event\) => \{/,'Canvas touch must use ordinary gameplay input');
+assert.doesNotMatch(game,/canvas\.addEventListener\('pointerdown', async/,'Touching the canvas must not request fullscreen');
+assert.doesNotMatch(game,/\$\('jump'\)\.addEventListener\('click', async/,'Pressing jump must not request fullscreen');
 assert.match(html,/viewport-fit=cover/);
 assert.match(html,/id="rotateOverlay"/);
 assert.match(html,/id="rotateFullscreen"/);
