@@ -11,6 +11,13 @@
     BOOST_TIME: 8, BASE_SPEED: 330, MAX_SPEED: 580
   });
 
+  function worldWidthForViewport(width, height) {
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+      return CONFIG.WIDTH;
+    }
+    return CONFIG.HEIGHT * width / height;
+  }
+
   function newGame(worldWidth) {
     const width = Number.isFinite(worldWidth) && worldWidth > 0 ? worldWidth : CONFIG.WIDTH;
     return {
@@ -160,7 +167,7 @@
     return events;
   }
 
-  const api = Object.freeze({ CONFIG, newGame, grounded, start, pause, jump, step, overlap,
+  const api = Object.freeze({ CONFIG, worldWidthForViewport, newGame, grounded, start, pause, jump, step, overlap,
     spawnObstacle, spawnPortal });
   root.NeoRunnerCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
