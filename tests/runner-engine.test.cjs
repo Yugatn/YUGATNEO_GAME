@@ -15,6 +15,13 @@ function advance(s,seconds){
   for(let t=0;t<seconds;t+=T)Core.step(s,T,()=>0.5);
 }
 assert.equal(Core.newGame().phase,'ready');
+const wideWorld=Core.newGame(1042);
+assert.equal(wideWorld.worldWidth,1042,'Responsive world width should be retained');
+Core.spawnObstacle(wideWorld,()=>0.5);
+assert.equal(wideWorld.obstacles[0].x,1087,'Obstacles should spawn beyond the expanded screen edge');
+const widePortal=Core.newGame(1042);
+Core.spawnPortal(widePortal);
+assert.equal(widePortal.portals[0].x,1097,'Portals should spawn beyond the expanded screen edge');
 const initial=Core.newGame();
 assert.equal(Core.jump(initial),true,'First jump should start the game');
 assert.equal(initial.phase,'running');
@@ -89,6 +96,10 @@ assert.equal(expiration.player.vy,C.JUMP,'Normal jump returns after bonus');
 const html=fs.readFileSync(path.join(__dirname,'../runner/index.html'),'utf8');
 assert.match(html,/width=device-width/);
 assert.match(html,/viewport-fit=cover/);
+assert.match(html,/id="rotateOverlay"/);
+assert.match(html,/id="rotateFullscreen"/);
+assert.match(html,/app-fullscreen/);
+assert.match(html,/orientation:landscape/);
 assert.match(html,/id="game"/);
 assert.match(html,/id="jump"/);
 assert.match(html,/src="\.\/engine\.js"/);
