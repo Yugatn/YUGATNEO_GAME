@@ -251,6 +251,7 @@
   $('restart').addEventListener('click', restart);
   $('pause').addEventListener('click', togglePause);
   const fullscreenButton = $('fullscreen');
+  const fullscreenTop = $('fullscreenTop');
   function isFullscreen() {
     return !!(document.fullscreenElement || document.webkitFullscreenElement);
   }
@@ -277,8 +278,12 @@
     fullscreenButton.textContent = active ? '⛶ ВЫЙТИ' : '⛶ ПОЛНЫЙ ЭКРАН';
     fullscreenButton.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Открыть игру во весь экран');
     fullscreenButton.setAttribute('aria-pressed', String(active));
+    fullscreenTop.textContent = active ? '⛶ ВЫЙТИ' : '⛶ ПОЛНЫЙ ЭКРАН';
+    fullscreenTop.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Открыть игру во весь экран');
+    fullscreenTop.setAttribute('aria-pressed', String(active));
   }
   fullscreenButton.addEventListener('click', () => isFullscreen() ? exitFullscreen() : enterFullscreen());
+  fullscreenTop.addEventListener('click', () => isFullscreen() ? exitFullscreen() : enterFullscreen());
   document.addEventListener('fullscreenchange', updateFullscreenButton);
   document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
   updateFullscreenButton();
