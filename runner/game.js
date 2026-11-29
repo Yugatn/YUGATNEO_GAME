@@ -199,6 +199,10 @@
       ctx.textAlign = 'right';
       ctx.font = 'bold 17px monospace';
       ctx.fillText('MATRIX MODE  ' + state.boost.toFixed(1) + 's', worldWidth - 21, labelY);
+    } else if (state.portals.length) {
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 15px monospace';
+      ctx.fillText('ПОРТАЛ ВПЕРЕДИ', worldWidth - 21, labelY);
     }
     if (state.flash > 0 && !reduceMotion) {
       ctx.fillStyle = 'rgba(125,255,160,' + Math.min(.13, state.flash * .18) + ')';
@@ -225,7 +229,7 @@
   function updateHud() {
     $('score').textContent = digits(state.score);
     $('best').textContent = digits(Math.max(best, state.score));
-    $('power').textContent = state.boost > 0 ? 'МАТРИЦА · ' + state.boost.toFixed(1) + 'с' : 'РЕАЛЬНОСТЬ';
+    $('power').textContent = state.boost > 0 ? 'МАТРИЦА · ' + state.boost.toFixed(1) + 'с' : state.portals.length ? 'ПОРТАЛ ВПЕРЕДИ' : 'РЕАЛЬНОСТЬ';
   }
   function startJump() {
     if (state.phase === 'gameover') {
@@ -346,6 +350,7 @@
     const dt = Math.min(.032, (now - lastTime) / 1000);
     lastTime = now;
     const events = Core.step(state, dt);
+    if (events.includes('portal-appeared')) message('ПОРТАЛ ПОЯВИЛСЯ ВПЕРЕДИ — прыгни в него для режима Матрицы.');
     if (events.includes('portal')) message('ПОРТАЛ! Матричный код: высокий и двойной прыжок на 8 секунд.');
     if (events.includes('boost-ended')) message('Бонус завершён. Прыжок снова обычный.');
     if (events.includes('hit')) {
