@@ -15,6 +15,25 @@ function advance(s,seconds){
   for(let t=0;t<seconds;t+=T)Core.step(s,T,()=>0.5);
 }
 assert.equal(Core.newGame().phase,'ready');
+assert.equal(Core.newGame().portalTimer,4.5,'The first portal should be scheduled early in a new run');
+
+const scheduledPortal=running();
+scheduledPortal.worldWidth=1042;
+scheduledPortal.obstacleTimer=100;
+scheduledPortal.portalTimer=T;
+const scheduledEvents=Core.step(scheduledPortal,T,()=>0.5);
+assert.ok(scheduledEvents.includes('portal-appeared'),'A portal should spawn when its timer expires in an expanded world');
+assert.equal(scheduledPortal.portals.length,1);
+assert.ok(scheduledPortal.portalTimer>=9 && scheduledPortal.portalTimer<=12,'Subsequent portal interval should remain in the 9–12 second range');
+
+const blockedPortal=running();
+blockedPortal.worldWidth=1042;
+blockedPortal.obstacleTimer=100;
+blockedPortal.portalTimer=T;
+blockedPortal.obstacles=[{x:900,w:31,h:48,type:'pillar'}];
+const blockedEvents=Core.step(blockedPortal,T,()=>0.5);
+assert.ok(!blockedEvents.includes('portal-appeared'),'A portal should wait when an obstacle occupies its spawn corridor');
+assert.ok(blockedPortal.portalTimer>0,'A blocked portal should retry instead of being discarded');
 assert.equal(Core.worldWidthForViewport(960,480),960,'Base 2:1 viewport should retain the original world width');
 const iphoneLandscapeWidth=Core.worldWidthForViewport(852,393);
 assert.ok(Math.abs(iphoneLandscapeWidth/C.HEIGHT-852/393)<1e-10,'iPhone landscape should use the exact viewport ratio without stretching');
@@ -103,6 +122,8 @@ assert.match(html,/width=device-width/);
 assert.match(html,/height:100dvh/,'Ordinary mobile landscape must use the dynamic browser viewport');
 assert.match(html,/\.viewport canvas\{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:fill\}/,'Landscape canvas must fill the viewport without letterboxing');
 assert.match(game,/worldWidth = Core\.worldWidthForViewport\(cssWidth, cssHeight\)/,'Game world must expand to the available viewport ratio');
+assert.match(game,/events\.includes\('portal-appeared'\)/,'The interface must announce a newly spawned portal');
+assert.match(game,/ПОРТАЛ ВПЕРЕДИ/,'The landscape HUD must show when a portal is approaching');
 assert.match(game,/\$\('jump'\)\.addEventListener\('click', startJump\)/,'Jump button must not force fullscreen');
 assert.match(game,/canvas\.addEventListener\('pointerdown', \(event\) => \{/,'Canvas touch must use ordinary gameplay input');
 assert.doesNotMatch(game,/canvas\.addEventListener\('pointerdown', async/,'Touching the canvas must not request fullscreen');
