@@ -1,4 +1,4 @@
-name: Deploy static chess app to GitHub Pages
+name: Deploy YUGATNEO GAME to GitHub Pages
 
 on:
   push:
