@@ -1,6 +1,6 @@
 /* Scope is /runner/ only. No private data is stored in Cache Storage. */
 'use strict';
-const CACHE='yugatneo-matrix-runner-v2';
+const CACHE='yugatneo-matrix-runner-v3';
 const PREFIX='yugatneo-matrix-runner-';
 const SHELL=['./','./index.html','./engine.js','./game.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
@@ -28,19 +28,12 @@ self.addEventListener('fetch',event=>{
   if(!allowed.has(key))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
-    if(req.mode==='navigate'){
-      try{
-        const res=await fetch(req);
-        if(res.ok)await cache.put(key,res.clone());
-        return res;
-      }catch(_){
-        return (await cache.match(key)) || Response.error();
-      }
+    try{
+      const res=await fetch(req,{cache:'no-store'});
+      if(res.ok)await cache.put(key,res.clone());
+      return res;
+    }catch(_){
+      return (await cache.match(key)) || Response.error();
     }
-    const old=await cache.match(key);
-    if(old)return old;
-    const res=await fetch(req);
-    if(res.ok)await cache.put(key,res.clone());
-    return res;
   })());
 });
