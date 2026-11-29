@@ -1,5 +1,5 @@
 'use strict';
-const VERSION='2.3',PREFIX='yugatneo-moreno-shell-',CACHE=PREFIX+VERSION;
+const VERSION='2.4',PREFIX='yugatneo-moreno-shell-',CACHE=PREFIX+VERSION;
 const scope=new URL(self.registration.scope),theme=new URL('../../assets/yugatneo-theme.css?v=1',scope);
 const resources={'index.html':new URL('index.html',scope).href,'theme':theme.href,'manifest.webmanifest':new URL('manifest.webmanifest',scope).href,'icon-192.png':new URL('icon-192.png',scope).href,'icon-512.png':new URL('icon-512.png',scope).href};
 function shellRoute(method,mode,origin,pathname,search,scopeOrigin,scopePath,themePath){if(method!=='GET'||origin!==scopeOrigin)return null;if(mode==='navigate'&&(pathname===scopePath||pathname===scopePath+'index.html'))return 'index.html';if(pathname===themePath&&search==='?v=1')return 'theme';if(search===' '||search!=='')return null;if(pathname===scopePath+'manifest.webmanifest')return 'manifest.webmanifest';if(pathname===scopePath+'icon-192.png')return 'icon-192.png';if(pathname===scopePath+'icon-512.png')return 'icon-512.png';return null}
