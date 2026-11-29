@@ -38,7 +38,7 @@ h1{font-size:clamp(1.9rem,5vw,3.5rem);letter-spacing:-.065em;line-height:1.07;ma
 .hud strong{font-size:clamp(.9rem,2.6vw,1.22rem);font-variant-numeric:tabular-nums}
 #power{color:var(--green)}
 .viewport{position:relative;border:1px solid #424242;overflow:hidden;background:#000;aspect-ratio:2/1;touch-action:manipulation}
-canvas{display:block;width:100%;height:100%;background:#000;touch-action:manipulation}
+canvas{display:block;width:100%;height:100%;background:#000;touch-action:manipulation;object-fit:contain}
 .center-prompt{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;text-align:center;
   padding:12px;background:linear-gradient(#0006,#000a);pointer-events:none}
 .center-prompt[hidden]{display:none}
@@ -70,7 +70,7 @@ html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{displ
   section[aria-label="Игровое поле"]{display:flex;flex:1;min-height:0;flex-direction:column}
   .hud{flex:0 0 auto;border-radius:0;padding:5px 8px}
   .hud-group{gap:14px}
-  .viewport{flex:1;min-height:0;width:100%;aspect-ratio:auto}
+  .viewport{flex:1;min-height:0;width:100%;aspect-ratio:auto;display:flex;align-items:center;justify-content:center}
   .action-row{flex:0 0 auto;padding:6px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
   .action{min-height:44px;padding:5px 4px;font-size:clamp(.65rem,2.2vw,.86rem)}
   .status{min-height:18px;margin:4px 0 0;font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
