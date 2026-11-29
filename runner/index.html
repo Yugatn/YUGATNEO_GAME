@@ -43,10 +43,22 @@ canvas{display:block;width:100%;height:100%;background:#000;touch-action:manipul
 .prompt-box h2{font-size:clamp(1rem,3vw,1.7rem);letter-spacing:.04em;margin:0 0 7px}
 .prompt-box p{font-size:clamp(.75rem,2.5vw,.9rem);color:#dedede;margin:0}
 .prompt-box .accent{color:var(--green)}
-.action-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;padding:13px 0}
+.action-row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:10px;padding:13px 0}
 .action{min-height:53px;border:1px solid #767676;border-radius:10px;background:#101010;color:white;font-weight:750;letter-spacing:.04em;touch-action:manipulation}
 .action.primary{background:white;color:black;border-color:white}
 .action:hover{border-color:var(--green)}
+.fullscreen-only{display:none}
+html:fullscreen,html:-webkit-full-screen{background:#000}
+html:fullscreen body,html:-webkit-full-screen body{height:100dvh;overflow:hidden}
+html:fullscreen .shell,html:-webkit-full-screen .shell{max-width:none;height:100dvh;display:flex;flex-direction:column;padding:10px 12px}
+html:fullscreen header,html:fullscreen h1,html:fullscreen .lead,html:fullscreen .notes,html:fullscreen footer,html:-webkit-full-screen header,html:-webkit-full-screen h1,html:-webkit-full-screen .lead,html:-webkit-full-screen .notes,html:-webkit-full-screen footer{display:none}
+html:fullscreen section[aria-label="Игровое поле"],html:-webkit-full-screen section[aria-label="Игровое поле"]{display:flex;flex:1;min-height:0;flex-direction:column}
+html:fullscreen .viewport,html:-webkit-full-screen .viewport{flex:1;min-height:0;aspect-ratio:auto}
+html:fullscreen .action-row,html:-webkit-full-screen .action-row{padding:10px 0 0}
+html:fullscreen .status,html:-webkit-full-screen .status{min-height:20px;margin:6px 0 0}
+html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{display:block}
+@media(max-width:550px){.action-row{grid-template-columns:1fr 1fr 1fr 1fr}}
+
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0 20px}
 .note{border:1px solid var(--line);padding:14px;border-radius:12px;background:#080808;font-size:.82rem;color:var(--shade)}
 .note strong{color:white}
@@ -82,8 +94,10 @@ footer a{color:#bacbc1}
   <button class="action primary" id="jump" type="button" aria-label="Прыгнуть">↑ ПРЫЖОК</button>
   <button class="action" id="pause" type="button" aria-label="Пауза или продолжить">Ⅱ ПАУЗА</button>
   <button class="action" id="restart" type="button" aria-label="Начать заново">↻ ЗАНОВО</button>
+  <button class="action" id="fullscreen" type="button" aria-label="Открыть игру во весь экран">⛶ ПОЛНЫЙ ЭКРАН</button>
 </div>
 <p id="status" class="status" role="status" aria-live="polite">Готов к забегу. Управление: ↑, пробел, W или касание экрана.</p>
+<p class="fullscreen-only status">Полный экран активен. Нажмите «Выйти», Esc или кнопку браузера для возврата.</p>
 </section>
 <div class="notes">
  <div class="note"><strong>ОБЫЧНЫЙ МИР</strong><div>Белые контуры на чёрном фоне. Держись подальше от препятствий. Портал находится над землёй — в него нужно впрыгнуть.</div></div>
