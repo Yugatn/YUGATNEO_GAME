@@ -192,7 +192,7 @@
     drawRunner();
     ctx.fillStyle = state.boost > 0 ? '#baffcb' : '#aaa';
     ctx.textAlign = 'left'; ctx.font = '15px monospace';
-    const labelY = window.matchMedia('(orientation: landscape) and (max-width: 900px)').matches ? 62 : 30;
+    const labelY = window.matchMedia('(orientation: landscape) and (max-width: 1100px)').matches ? 62 : 30;
     ctx.fillText('YUGATNEO // MATRIX RUNNER', 20, labelY);
     if (state.boost > 0) {
       ctx.textAlign = 'right';
@@ -319,7 +319,7 @@
   updateFullscreenButton();
   canvas.addEventListener('pointerdown', async (event) => {
     if (event.cancelable) event.preventDefault();
-    if (window.matchMedia('(orientation: landscape) and (max-width: 900px)').matches && !isFullscreen()) {
+    if (window.matchMedia('(orientation: landscape) and (max-width: 1100px)').matches && !isFullscreen()) {
       await enterFullscreen();
     }
     startJump();
