@@ -11,8 +11,10 @@
     BOOST_TIME: 8, BASE_SPEED: 330, MAX_SPEED: 580
   });
 
-  function newGame() {
+  function newGame(worldWidth) {
+    const width = Number.isFinite(worldWidth) && worldWidth > 0 ? worldWidth : CONFIG.WIDTH;
     return {
+      worldWidth: width,
       phase: 'ready',
       player: { x: CONFIG.PLAYER_X, y: CONFIG.FLOOR - CONFIG.PLAYER_H, vy: 0, extraJumps: 0 },
       time: 0, score: 0, bonus: 0, distance: 0, speed: CONFIG.BASE_SPEED,
@@ -66,14 +68,14 @@
     const h = tall ? 48 + 12 * r : 31 + 16 * r;
     const w = tall ? 31 : 46;
     state.obstacles.push({
-      x: CONFIG.WIDTH + 45, w, h,
+      x: (state.worldWidth || CONFIG.WIDTH) + 45, w, h,
       type: tall ? 'pillar' : 'spikes'
     });
   }
 
   function spawnPortal(state) {
     state.portals.push({
-      x: CONFIG.WIDTH + 55,
+      x: (state.worldWidth || CONFIG.WIDTH) + 55,
       y: CONFIG.FLOOR - 113,
       rx: 31, ry: 49
     });
