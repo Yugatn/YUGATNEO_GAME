@@ -45,6 +45,7 @@
   }
   resize();
   window.addEventListener('resize', resize, {passive: true});
+  window.addEventListener('orientationchange', resize, {passive: true});
 
   function line(x1, y1, x2, y2) {
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -261,6 +262,11 @@
       if (root.requestFullscreen) await root.requestFullscreen({navigationUI: 'hide'});
       else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
       else throw new Error('Fullscreen API unavailable');
+      try {
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (_) { /* Некоторые мобильные браузеры разрешают lock только в PWA/fullscreen. */ }
     } catch (_) {
       message('Полноэкранный режим недоступен в этом браузере.');
     }
@@ -287,8 +293,11 @@
   document.addEventListener('fullscreenchange', updateFullscreenButton);
   document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
   updateFullscreenButton();
-  canvas.addEventListener('pointerdown', (event) => {
+  canvas.addEventListener('pointerdown', async (event) => {
     if (event.cancelable) event.preventDefault();
+    if (window.matchMedia('(orientation: landscape) and (max-width: 900px)').matches && !isFullscreen()) {
+      await enterFullscreen();
+    }
     startJump();
   });
   window.addEventListener('keydown', (event) => {
