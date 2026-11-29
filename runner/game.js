@@ -11,7 +11,9 @@
   }
   const C = Core.CONFIG;
   const $ = (id) => document.getElementById(id);
-  let state = Core.newGame();
+  const viewport = $('viewport');
+  let worldWidth = C.WIDTH;
+  let state = Core.newGame(worldWidth);
   let lastTime = 0;
   let best = readBest();
   let lastPhase = '';
@@ -38,14 +40,23 @@
     catch (_) { /* private browsing: game remains usable */ }
   }
   function resize() {
+    const rect = viewport.getBoundingClientRect();
+    const cssWidth = rect.width > 0 ? rect.width : C.WIDTH;
+    const cssHeight = rect.height > 0 ? rect.height : C.HEIGHT / 2;
+    // Keep the game world at a 480-unit height and expand its width to the
+    // exact screen ratio. This fills wide phones without stretching sprites.
+    worldWidth = Math.max(1, Math.round(C.HEIGHT * cssWidth / cssHeight));
+    if (state) state.worldWidth = worldWidth;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(C.WIDTH * ratio);
-    canvas.height = Math.round(C.HEIGHT * ratio);
+    canvas.width = Math.max(1, Math.round(worldWidth * ratio));
+    canvas.height = Math.max(1, Math.round(C.HEIGHT * ratio));
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
   resize();
   window.addEventListener('resize', resize, {passive: true});
-  window.addEventListener('orientationchange', resize, {passive: true});
+  window.addEventListener('orientationchange', () => requestAnimationFrame(resize), {passive: true});
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', resize, {passive: true});
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(viewport);
 
   function line(x1, y1, x2, y2) {
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
@@ -63,7 +74,7 @@
         ctx.fillStyle = j === 0 ? 'rgba(211,255,220,' + alpha + ')' :
           'rgba(90,245,133,' + alpha + ')';
         const n = Math.floor(t * 9 + stream.x * 7 + j * 3) % alphabet.length;
-        ctx.fillText(alphabet.charAt(n), stream.x, y);
+        ctx.fillText(alphabet.charAt(n), stream.x * (worldWidth / C.WIDTH), y);
       }
     }
     ctx.restore();
@@ -80,16 +91,16 @@
 
     ctx.strokeStyle = state.boost > 0 ? 'rgba(178,255,195,.8)' : '#fff';
     ctx.lineWidth = 2.2;
-    line(0, C.FLOOR, C.WIDTH, C.FLOOR);
+    line(0, C.FLOOR, worldWidth, C.FLOOR);
     ctx.lineWidth = 1;
     ctx.strokeStyle = state.boost > 0 ? 'rgba(125,230,155,.5)' : 'rgba(255,255,255,.22)';
     const offset = state.distance % 70;
-    for (let x = -70 - offset; x < C.WIDTH; x += 70) {
+    for (let x = -70 - offset; x < worldWidth; x += 70) {
       line(x, C.FLOOR + 19, x + 27, C.FLOOR + 19);
     }
     if (state.boost > 0) {
       ctx.fillStyle = 'rgba(147,255,169,.08)';
-      ctx.fillRect(0, 0, C.WIDTH, C.FLOOR);
+      ctx.fillRect(0, 0, worldWidth, C.FLOOR);
     }
   }
   function obstacleDraw(o) {
@@ -185,7 +196,7 @@
     if (state.boost > 0) {
       ctx.textAlign = 'right';
       ctx.font = 'bold 17px monospace';
-      ctx.fillText('MATRIX MODE  ' + state.boost.toFixed(1) + 's', C.WIDTH - 21, 30);
+      ctx.fillText('MATRIX MODE  ' + state.boost.toFixed(1) + 's', worldWidth - 21, 30);
     }
     if (state.flash > 0 && !reduceMotion) {
       ctx.fillStyle = 'rgba(125,255,160,' + Math.min(.13, state.flash * .18) + ')';
@@ -217,7 +228,7 @@
   function startJump() {
     if (state.phase === 'gameover') {
       saveBest(state.score);
-      state = Core.newGame();
+      state = Core.newGame(worldWidth);
       lastPhase = '';
     }
     if (state.phase === 'paused') Core.start(state);
@@ -228,7 +239,7 @@
   }
   function restart() {
     saveBest(state.score);
-    state = Core.newGame();
+    state = Core.newGame(worldWidth);
     Core.start(state);
     lastPhase = '';
     message('Новый забег! Прыгай через препятствия.');
@@ -254,30 +265,40 @@
   const fullscreenButton = $('fullscreen');
   const fullscreenTop = $('fullscreenTop');
   function isFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    return !!(document.fullscreenElement || document.webkitFullscreenElement ||
+      document.documentElement.classList.contains('app-fullscreen'));
   }
   async function enterFullscreen() {
+    const root = document.documentElement;
     try {
-      const root = document.documentElement;
-      if (root.requestFullscreen) await root.requestFullscreen({navigationUI: 'hide'});
-      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
-      else throw new Error('Fullscreen API unavailable');
-      try {
-        if (screen.orientation && screen.orientation.lock) {
-          await screen.orientation.lock('landscape');
-        }
-      } catch (_) { /* Некоторые мобильные браузеры разрешают lock только в PWA/fullscreen. */ }
-    } catch (_) {
-      message('Полноэкранный режим недоступен в этом браузере.');
+      if (root.requestFullscreen && !document.fullscreenElement) {
+        await root.requestFullscreen({navigationUI: 'hide'});
+      } else if (root.webkitRequestFullscreen && !document.webkitFullscreenElement) {
+        root.webkitRequestFullscreen();
+      }
+    } catch (_) { /* iOS Safari and embedded browsers may reject element fullscreen. */ }
+    // CSS fallback still fills the available visual viewport when the browser
+    // does not expose the Fullscreen API (native browser bars remain browser-owned).
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      root.classList.add('app-fullscreen');
     }
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        await screen.orientation.lock('landscape');
+      }
+    } catch (_) { /* iOS may require the user to rotate the device manually. */ }
+    updateFullscreenButton();
   }
   async function exitFullscreen() {
+    const root = document.documentElement;
+    root.classList.remove('app-fullscreen');
     try {
-      if (document.exitFullscreen) await document.exitFullscreen();
-      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      if (document.fullscreenElement && document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
     } catch (_) {
       message('Не удалось выйти из полноэкранного режима.');
     }
+    updateFullscreenButton();
   }
   function updateFullscreenButton() {
     const active = isFullscreen();
@@ -290,6 +311,8 @@
   }
   fullscreenButton.addEventListener('click', () => isFullscreen() ? exitFullscreen() : enterFullscreen());
   fullscreenTop.addEventListener('click', () => isFullscreen() ? exitFullscreen() : enterFullscreen());
+  const rotateFullscreen = $('rotateFullscreen');
+  if (rotateFullscreen) rotateFullscreen.addEventListener('click', enterFullscreen);
   document.addEventListener('fullscreenchange', updateFullscreenButton);
   document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
   updateFullscreenButton();
