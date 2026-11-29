@@ -40,9 +40,10 @@
     catch (_) { /* private browsing: game remains usable */ }
   }
   function resize() {
-    const rect = viewport.getBoundingClientRect();
-    const cssWidth = rect.width > 0 ? rect.width : C.WIDTH;
-    const cssHeight = rect.height > 0 ? rect.height : C.HEIGHT / 2;
+    // clientWidth/clientHeight describe the drawable content box, excluding borders.
+    // This keeps the canvas bitmap and its CSS box on the exact same aspect ratio.
+    const cssWidth = viewport.clientWidth || C.WIDTH;
+    const cssHeight = viewport.clientHeight || C.HEIGHT / 2;
     // Keep the game world at a 480-unit height and expand its width to the
     // exact screen ratio. This fills wide phones without stretching sprites.
     worldWidth = Core.worldWidthForViewport(cssWidth, cssHeight);
@@ -260,12 +261,7 @@
     }
     updatePrompt();
   }
-  $('jump').addEventListener('click', async () => {
-    if (window.matchMedia('(orientation: landscape) and (max-width: 1100px)').matches && !isFullscreen()) {
-      await enterFullscreen();
-    }
-    startJump();
-  });
+  $('jump').addEventListener('click', startJump);
   $('restart').addEventListener('click', restart);
   $('pause').addEventListener('click', togglePause);
   const fullscreenButton = $('fullscreen');
@@ -322,11 +318,8 @@
   document.addEventListener('fullscreenchange', updateFullscreenButton);
   document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
   updateFullscreenButton();
-  canvas.addEventListener('pointerdown', async (event) => {
+  canvas.addEventListener('pointerdown', (event) => {
     if (event.cancelable) event.preventDefault();
-    if (window.matchMedia('(orientation: landscape) and (max-width: 1100px)').matches && !isFullscreen()) {
-      await enterFullscreen();
-    }
     startJump();
   });
   window.addEventListener('keydown', (event) => {
