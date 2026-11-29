@@ -25,7 +25,7 @@
       phase: 'ready',
       player: { x: CONFIG.PLAYER_X, y: CONFIG.FLOOR - CONFIG.PLAYER_H, vy: 0, extraJumps: 0 },
       time: 0, score: 0, bonus: 0, distance: 0, speed: CONFIG.BASE_SPEED,
-      obstacleTimer: 1.45, portalTimer: 7.0,
+      obstacleTimer: 1.45, portalTimer: 4.5,
       obstacles: [], portals: [], boost: 0, flash: 0, lastEvent: null
     };
   }
@@ -128,7 +128,7 @@
       if (obstacleNearSpawn) state.portalTimer = 0.45;
       else {
         spawnPortal(state);
-        state.portalTimer = 10 + 4 * rng();
+        state.portalTimer = 9 + 3 * rng();
         events.push('portal-appeared');
       }
     }
