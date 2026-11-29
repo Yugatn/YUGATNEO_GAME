@@ -113,7 +113,8 @@
     state.obstacleTimer -= dt;
     state.portalTimer -= dt;
     if (state.obstacleTimer <= 0) {
-      const hasNearbyPortal = state.portals.some(o => o.x > CONFIG.WIDTH - 185);
+      const rightEdge = state.worldWidth || CONFIG.WIDTH;
+      const hasNearbyPortal = state.portals.some(o => o.x > rightEdge - 185);
       if (hasNearbyPortal) state.obstacleTimer = 0.5;
       else {
         spawnObstacle(state, rng);
@@ -122,7 +123,8 @@
     }
     if (state.portalTimer <= 0) {
       // Keep portals out of a fresh obstacle's immediate path.
-      const obstacleNearSpawn = state.obstacles.some(o => o.x > CONFIG.WIDTH - 200);
+      const rightEdge = state.worldWidth || CONFIG.WIDTH;
+      const obstacleNearSpawn = state.obstacles.some(o => o.x > rightEdge - 200);
       if (obstacleNearSpawn) state.portalTimer = 0.45;
       else {
         spawnPortal(state);
