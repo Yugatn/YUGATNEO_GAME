@@ -64,19 +64,35 @@ html:fullscreen .status,html:-webkit-full-screen .status{min-height:20px;margin:
 html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{display:block}
 @media(max-width:550px){.action-row{grid-template-columns:1fr 1fr 1fr 1fr}}
 @media (orientation:landscape) and (max-width:900px){
-  html,body{width:100%;height:100%;min-height:100dvh;overflow:hidden}
-  .shell{max-width:none;width:100%;height:100dvh;min-height:100dvh;margin:0;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));display:flex;flex-direction:column}
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden;overscroll-behavior:none}
+  body{position:fixed;inset:0}
+  .shell{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;margin:0;padding:0;max-width:none;display:block;overflow:hidden}
   header,h1,.lead,.notes,footer{display:none!important}
-  section[aria-label="Игровое поле"]{display:flex;flex:1;min-height:0;flex-direction:column}
-  .hud{flex:0 0 auto;border-radius:0;padding:5px 8px}
-  .hud-group{gap:14px}
-  .viewport{flex:1;min-height:0;width:100%;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  .viewport canvas{width:auto;height:auto;max-width:100%;max-height:100%;aspect-ratio:2/1;object-fit:contain;object-position:center;flex:0 0 auto}
-  .action-row{flex:0 0 auto;padding:6px 0 0;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .action{min-height:44px;padding:5px 4px;font-size:clamp(.65rem,2.2vw,.86rem)}
-  .status{min-height:18px;margin:4px 0 0;font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fullscreen-only{display:none!important}
+  section[aria-label="Игровое поле"]{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0}
+  .hud{position:absolute;z-index:3;top:max(4px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:nowrap;border:0;border-radius:0;padding:5px 8px;background:linear-gradient(180deg,rgba(0,0,0,.76),rgba(0,0,0,0));pointer-events:none}
+  .hud-group{gap:14px;flex-wrap:nowrap}
+  .hud span{font-size:.64rem}
+  .hud strong{font-size:.9rem}
+  .viewport{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;display:block;overflow:hidden;border:0}
+  .viewport canvas{display:block;width:100%;height:100%;object-fit:fill}
+  .center-prompt{z-index:2}
+  .action-row{position:absolute;z-index:4;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0}
+  .action{min-height:clamp(42px,11vh,54px);padding:4px 3px;font-size:clamp(.65rem,1.9vw,.86rem);background:rgba(8,8,8,.84);backdrop-filter:blur(8px)}
+  .status,.fullscreen-only{display:none!important}
+  .rotate-overlay{display:none!important}
 }
+.rotate-overlay{display:none}
+.rotate-overlay__card{width:min(100%,360px);padding:28px 22px;border:1px solid #3d4240;border-radius:14px;background:#080808;text-align:center;box-shadow:0 18px 60px #000}
+.rotate-overlay__symbol{font-size:38px;line-height:1.2;color:var(--green)}
+.rotate-overlay__card h2{margin:12px 0 7px;font-size:1.2rem;letter-spacing:.04em}
+.rotate-overlay__card p{margin:0 0 18px;color:var(--shade);font-size:.84rem}
+.rotate-overlay__card .action{width:100%}
+@media (orientation:portrait) and (max-width:900px){
+  .rotate-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:#000}
+}
+html.app-fullscreen,html.app-fullscreen body{height:100%;overflow:hidden}
+html.app-fullscreen body{position:fixed;inset:0}
+@media(max-width:900px){html.app-fullscreen .shell{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}}
 
 
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0 20px}
@@ -125,6 +141,14 @@ footer a{color:#bacbc1}
 </div>
 <footer>© 2026 Югатн · YUGATNEO GAME · <a href="../LICENSE">MIT</a>. Игра работает без регистрации. На устройстве сохраняется только число рекорда. Через Telegram открывается по HTTPS-ссылке; для режима Telegram Mini App через бота нужна отдельная настройка.</footer>
 </main>
+<div class="rotate-overlay" id="rotateOverlay" role="dialog" aria-modal="true" aria-labelledby="rotateTitle">
+  <div class="rotate-overlay__card">
+    <div class="rotate-overlay__symbol" aria-hidden="true">⤾</div>
+    <h2 id="rotateTitle">ПОВЕРНИТЕ СМАРТФОН</h2>
+    <p>Игра автоматически подстроит игровое поле под горизонтальный экран. Пропорции персонажа и препятствий сохранятся.</p>
+    <button class="action primary" id="rotateFullscreen" type="button">⛶ ПОЛНЫЙ ЭКРАН</button>
+  </div>
+</div>
 <script src="./engine.js"></script>
 <script src="./game.js"></script>
 </body>
