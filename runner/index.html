@@ -47,6 +47,8 @@ canvas{display:block;width:100%;height:100%;background:#000;touch-action:manipul
 .action{min-height:53px;border:1px solid #767676;border-radius:10px;background:#101010;color:white;font-weight:750;letter-spacing:.04em;touch-action:manipulation}
 .action.primary{background:white;color:black;border-color:white}
 .action:hover{border-color:var(--green)}
+.fullscreen-top{margin-left:auto;min-height:42px;padding:8px 14px;border:1px solid var(--green);border-radius:8px;background:#080d09;color:var(--green);font-weight:800;letter-spacing:.04em;cursor:pointer}.fullscreen-top:hover{background:#102015}.fullscreen-top[aria-pressed=true]{background:var(--green);color:#000}@media(max-width:550px){.fullscreen-top{font-size:12px;padding:7px 9px}}
+
 .fullscreen-only{display:none}
 html:fullscreen,html:-webkit-full-screen{background:#000}
 html:fullscreen body,html:-webkit-full-screen body{height:100dvh;overflow:hidden}
@@ -72,7 +74,7 @@ footer a{color:#bacbc1}
 <link rel="stylesheet" href="../assets/yugatneo-theme.css?v=1"></head>
 <body>
 <main class="shell">
-<header><div class="brand">YUGATNEO <span>/ GAMES / 01</span></div><a class="back" href="../index.html">♜ Шахматы</a></header>
+<header><div class="brand">YUGATNEO <span>/ GAMES / 01</span></div><a class="back" href="../index.html">♜ Шахматы</a><button class="fullscreen-top" id="fullscreenTop" type="button" aria-label="Открыть игру во весь экран">⛶ ПОЛНЫЙ ЭКРАН</button></header>
 <h1>MATRIX RUNNER<span style="color:#666">_</span></h1>
 <p class="lead">Чёрный мир. Белые линии. Перепрыгивай преграды. Попади в портал — и на 8 секунд увидишь матричный код, получишь высокий прыжок и второй прыжок в воздухе.</p>
 <section aria-label="Игровое поле">
