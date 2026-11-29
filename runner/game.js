@@ -250,6 +250,38 @@
   $('jump').addEventListener('click', startJump);
   $('restart').addEventListener('click', restart);
   $('pause').addEventListener('click', togglePause);
+  const fullscreenButton = $('fullscreen');
+  function isFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  async function enterFullscreen() {
+    try {
+      const root = document.documentElement;
+      if (root.requestFullscreen) await root.requestFullscreen({navigationUI: 'hide'});
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+      else throw new Error('Fullscreen API unavailable');
+    } catch (_) {
+      message('Полноэкранный режим недоступен в этом браузере.');
+    }
+  }
+  async function exitFullscreen() {
+    try {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (_) {
+      message('Не удалось выйти из полноэкранного режима.');
+    }
+  }
+  function updateFullscreenButton() {
+    const active = isFullscreen();
+    fullscreenButton.textContent = active ? '⛶ ВЫЙТИ' : '⛶ ПОЛНЫЙ ЭКРАН';
+    fullscreenButton.setAttribute('aria-label', active ? 'Выйти из полноэкранного режима' : 'Открыть игру во весь экран');
+    fullscreenButton.setAttribute('aria-pressed', String(active));
+  }
+  fullscreenButton.addEventListener('click', () => isFullscreen() ? exitFullscreen() : enterFullscreen());
+  document.addEventListener('fullscreenchange', updateFullscreenButton);
+  document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+  updateFullscreenButton();
   canvas.addEventListener('pointerdown', (event) => {
     if (event.cancelable) event.preventDefault();
     startJump();
