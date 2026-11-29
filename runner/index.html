@@ -64,9 +64,10 @@ html:fullscreen .status,html:-webkit-full-screen .status{min-height:20px;margin:
 html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{display:block}
 @media(max-width:550px){.action-row{grid-template-columns:1fr 1fr 1fr 1fr}}
 @media (orientation:landscape) and (max-width:1100px){
-  html,body{width:100%;height:100%;min-height:100%;overflow:hidden;overscroll-behavior:none}
-  body{position:fixed;inset:0}
-  .shell{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;margin:0;padding:0;max-width:none;display:block;overflow:hidden}
+  /* Ordinary browser landscape: use the dynamic visible viewport, not Fullscreen API. */
+  html{width:100%;height:100%;overflow:hidden}
+  body{position:relative;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+  .shell{position:relative;inset:auto;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;max-width:none;display:block;overflow:hidden}
   header,h1,.lead,.notes,footer{display:none!important}
   section[aria-label="Игровое поле"]{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0}
   .hud{position:absolute;z-index:3;top:max(4px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:nowrap;border:0;border-radius:0;padding:5px 8px;background:linear-gradient(180deg,rgba(0,0,0,.76),rgba(0,0,0,0));pointer-events:none}
@@ -74,7 +75,7 @@ html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{displ
   .hud span{font-size:.64rem}
   .hud strong{font-size:.9rem}
   .viewport{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;display:block;overflow:hidden;border:0}
-  .viewport canvas{display:block;width:100%;height:100%;object-fit:fill}
+  .viewport canvas{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
   .center-prompt{z-index:2}
   .action-row{position:absolute;z-index:4;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0}
   .action{min-height:clamp(42px,11vh,54px);padding:4px 3px;font-size:clamp(.65rem,1.9vw,.86rem);background:rgba(8,8,8,.84);backdrop-filter:blur(8px)}
