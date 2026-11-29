@@ -260,7 +260,12 @@
     }
     updatePrompt();
   }
-  $('jump').addEventListener('click', startJump);
+  $('jump').addEventListener('click', async () => {
+    if (window.matchMedia('(orientation: landscape) and (max-width: 1100px)').matches && !isFullscreen()) {
+      await enterFullscreen();
+    }
+    startJump();
+  });
   $('restart').addEventListener('click', restart);
   $('pause').addEventListener('click', togglePause);
   const fullscreenButton = $('fullscreen');
