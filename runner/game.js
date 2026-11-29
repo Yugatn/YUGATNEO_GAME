@@ -45,7 +45,7 @@
     const cssHeight = rect.height > 0 ? rect.height : C.HEIGHT / 2;
     // Keep the game world at a 480-unit height and expand its width to the
     // exact screen ratio. This fills wide phones without stretching sprites.
-    worldWidth = Math.max(1, Math.round(C.HEIGHT * cssWidth / cssHeight));
+    worldWidth = Core.worldWidthForViewport(cssWidth, cssHeight);
     if (state) state.worldWidth = worldWidth;
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.max(1, Math.round(worldWidth * ratio));
