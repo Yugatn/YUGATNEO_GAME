@@ -192,11 +192,12 @@
     drawRunner();
     ctx.fillStyle = state.boost > 0 ? '#baffcb' : '#aaa';
     ctx.textAlign = 'left'; ctx.font = '15px monospace';
-    ctx.fillText('YUGATNEO // MATRIX RUNNER', 20, 30);
+    const labelY = window.matchMedia('(orientation: landscape) and (max-width: 900px)').matches ? 62 : 30;
+    ctx.fillText('YUGATNEO // MATRIX RUNNER', 20, labelY);
     if (state.boost > 0) {
       ctx.textAlign = 'right';
       ctx.font = 'bold 17px monospace';
-      ctx.fillText('MATRIX MODE  ' + state.boost.toFixed(1) + 's', worldWidth - 21, 30);
+      ctx.fillText('MATRIX MODE  ' + state.boost.toFixed(1) + 's', worldWidth - 21, labelY);
     }
     if (state.flash > 0 && !reduceMotion) {
       ctx.fillStyle = 'rgba(125,255,160,' + Math.min(.13, state.flash * .18) + ')';
