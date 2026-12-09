@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080c0b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>YUGATN / MATRIX RUNNER</title><style>
+*{box-sizing:border-box} :root{color-scheme:dark;--green:#b0ff62;--muted:#7e8a85;--line:#27312c}body{margin:0;background:#080c0b;color:#edf4ee;font:12px 'Courier New',monospace}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);cursor:pointer;padding:10px 14px}button:hover{border-color:var(--green);color:var(--green)}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}.shell{max-width:1240px;margin:auto;padding:0 38px}header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:bold;font-size:21px;letter-spacing:2px;text-decoration:none;color:white}.brand span{color:var(--green)}.brand .thin{font-size:10px;color:var(--muted);font-weight:normal;letter-spacing:1px}.online{display:flex;align-items:center;gap:15px;font-size:10px;letter-spacing:1px;color:var(--muted)}.online i{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.online button{font-size:10px}.title{display:flex;align-items:center;justify-content:space-between;padding:38px 0 28px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green)}h1{font-family:Arial,sans-serif;font-weight:900;letter-spacing:-3px;font-size:58px;line-height:1;margin:14px 0}h1 span{color:var(--green)}.title p{color:var(--muted);font-size:12px}.record{text-align:right;color:var(--muted);font-size:10px;letter-spacing:1px}.record strong{display:block;color:#e6efe8;font-size:31px;letter-spacing:3px;margin:9px 0}.record span{font-size:8px}nav{display:flex;border:1px solid var(--line);border-bottom:0}nav button{flex:1;border:0;border-right:1px solid var(--line);text-align:left;color:var(--muted);font-size:10px;padding:15px}nav button.active{color:var(--green);background:#b0ff620a;box-shadow:inset 0 2px var(--green)}nav button:disabled{opacity:.45;cursor:not-allowed}.console{border:1px solid var(--line);background:#090e0c}.hud{display:flex;align-items:center;gap:55px;padding:17px 22px;border-bottom:1px solid var(--line)}.hud small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted);margin-bottom:7px}.hud small b{color:var(--green)}.hud strong{font-size:16px;letter-spacing:2px}.hud .green{color:var(--green)}.score{margin-left:auto;text-align:right}.hud button{border:0;font-size:20px}.stage{position:relative;height:390px;overflow:hidden;background:#060a08;touch-action:none}canvas{display:block;width:100%;height:100%}.stage-top,.stage-bottom{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none;font-size:9px;letter-spacing:1px;color:#83988b}.stage-top{top:18px}.stage-top #mode{color:var(--green)}.stage-bottom{bottom:14px;font-size:8px}.progress{height:3px;background:#263329}.progress i{display:block;background:var(--green);width:0;height:100%;box-shadow:0 0 10px #b0ff6266}.toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;color:var(--muted);font-size:10px}.key{color:#d0d9d2;border:1px solid #394139;padding:4px 5px;margin:0 5px 0 12px}.toolbar button{font-size:10px;border:0}#overlay{position:absolute;inset:0;display:grid;place-items:center;background:#050a07a8;backdrop-filter:blur(3px);text-align:center}#overlay[hidden]{display:none}h2{font:bold 32px Arial,sans-serif;letter-spacing:-1px;margin:17px 0}.overlay-inner p{color:#9aa99f;font-size:12px;line-height:1.9}.primary{background:var(--green);color:#10170a;border:0;font-weight:bold;padding:16px 28px;margin:15px 0 20px;min-width:245px;letter-spacing:1px}.primary:hover{background:#d1ffa6;color:#10170a}.primary span{margin-left:30px}.overlay-inner>small{display:block;color:#63756a;font-size:8px;letter-spacing:1px}#effects{position:absolute;top:45px;left:22px;display:flex;gap:7px;pointer-events:none}#effects span{background:#08140ee6;border:1px solid #496d4e;padding:5px;color:var(--green);font-size:9px}.info{display:grid;grid-template-columns:1fr 1fr 1fr;margin:26px 0 32px}.info article{padding:0 25px;border-right:1px solid var(--line)}.info article:first-child{padding-left:0}.info article:last-child{border:0}.number{font-size:9px;color:var(--muted);letter-spacing:1px}h3{font: bold 16px Arial,sans-serif;margin:13px 0 10px}.info p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}.portal-info h3{color:var(--green)}#legend{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:16px;font-size:9px}#legend span b{font-size:14px;margin-right:5px}footer{border-top:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;color:#65776c;font-size:8px;letter-spacing:1px}footer i{color:var(--green);font-style:normal}.touch{display:none}@media(max-width:760px){.shell{padding:0 16px}header{height:64px}.thin,.online>i,.online{font-size:0}.online{gap:7px}.title{padding:27px 0 20px}h1{font-size:36px;letter-spacing:-2px}.eyebrow{font-size:8px;letter-spacing:1px}.record{display:none}.title p{font-size:10px}nav button{font-size:8px;padding:12px 6px}.hud{gap:20px;padding:12px}.hud strong{font-size:12px}.stage{height:360px}.toolbar>div{display:none}.toolbar{justify-content:flex-end;padding:4px}.touch{display:flex;gap:8px;margin-top:10px}.touch button{flex:1;padding:16px 5px;touch-action:none}.info{grid-template-columns:1fr;gap:22px}.info article{border:0;padding:0}.info article:last-child{display:block}h2{font-size:25px}footer span:last-child{display:none}.brand{font-size:18px}}html:fullscreen .shell{max-width:none;height:100dvh;display:flex;flex-direction:column;padding:12px 24px}html:fullscreen .title{padding:15px 0}html:fullscreen .info,html:fullscreen footer{display:none}html:fullscreen .console{flex:1;min-height:0;display:flex;flex-direction:column}html:fullscreen .stage{flex:1;min-height:0;height:auto}html:fullscreen nav{flex:none}@media(max-height:550px) and (max-width:1100px) and (orientation:landscape){header,.title,.info,footer,nav,.toolbar{display:none}.shell{padding:4px 12px}.hud{padding:6px 12px}.stage{height:calc(100dvh - 120px)}.touch{display:flex;margin:4px;gap:10px}.touch button{flex:1;padding:8px}.hud small{margin:0}}
+/* GRAPHIC PASS — deeper atmosphere, sharper controls and a more luminous arcade console. */
+body{background:radial-gradient(ellipse at 50% -15%,#14271b 0%,#080d0b 42%,#060908 100%);background-attachment:fixed}
+.shell{max-width:1320px}
+header{border-bottom-color:#334539}
+.brand{filter:drop-shadow(0 0 8px #b0ff6220)}
+.title h1{text-shadow:0 0 32px #b0ff621c}
+.title p{letter-spacing:.06em}
+nav{border-color:#34473a;background:linear-gradient(100deg,#0a100d,#0d1510)}
+nav button{transition:background .18s,border-color .18s,color .18s}
+nav button.active{background:linear-gradient(180deg,#b0ff6213,#b0ff6203);text-shadow:0 0 14px #b0ff6280}
+.console{border-color:#405344;box-shadow:0 18px 60px #0009,0 0 34px #b0ff6208}
+.hud{background:linear-gradient(100deg,#0b120e,#101a13 50%,#0b120e)}
+.hud>div:first-child strong{color:#efffee}
+.hud .green{text-shadow:0 0 12px #b0ff6266}
+.stage{height:410px;background:radial-gradient(ellipse at 50% 100%,#18291c,#060b08 72%);border-color:#405344}
+.stage-top,.stage-bottom{z-index:2;text-shadow:0 1px 8px #000,0 0 12px #000}
+.stage-top #mode{display:inline-block;padding:6px 9px;border:1px solid #8bff7040;background:#06120bc9;color:#c5ff9e;border-radius:4px}
+.stage-bottom{color:#a0b5a6}
+#overlay{z-index:4;background:radial-gradient(ellipse at center,#06140bcf,#030605eF);backdrop-filter:blur(2px)}
+.overlay-inner{padding:28px 34px;border:1px solid #b0ff6233;background:#06100bd9;box-shadow:0 0 45px #b0ff620b}
+.overlay-inner h2{color:#f3fff3;text-shadow:0 0 24px #b0ff622a}
+.primary{box-shadow:0 0 23px #b0ff6240;transition:transform .15s,box-shadow .15s,background .15s}
+.primary:hover{transform:translateY(-2px);box-shadow:0 0 34px #b0ff6270}
+.key{border-radius:3px;background:#111914}
+#restart:hover,#pause:hover,.online button:hover{box-shadow:0 0 16px #b0ff621e}
+.touch button{background:linear-gradient(180deg,#121e16,#0b100d);border-color:#415543;font-weight:bold;letter-spacing:.06em}
+.touch button:active{background:#1a2c1d;color:var(--green);transform:translateY(1px)}
+.info article{border-right-color:#2c3a30}
+.info article h3{letter-spacing:.01em}
+footer{border-top-color:#334539}
+@media(min-width:900px){.stage{height:410px}}
+@media(max-width:760px){.stage{height:360px}.overlay-inner{padding:20px 16px}.console{box-shadow:0 8px 30px #0009}}
+
+/* Telegram mobile portrait only: lock/rotate the app horizontally, never affect desktop or a normal mobile browser. */
+@media screen and (max-width:760px) and (orientation:portrait){
+ html.telegram-mobile,html.telegram-mobile body{width:100%;height:100%;min-height:0;overflow:hidden;overscroll-behavior:none}
+ html.telegram-mobile .shell{position:fixed;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;max-width:none;margin:0;padding:8px 12px;display:flex;flex-direction:column;overflow:hidden;transform:rotate(90deg);transform-origin:top left}
+ html.telegram-mobile header,html.telegram-mobile .title,html.telegram-mobile nav,html.telegram-mobile .info,html.telegram-mobile footer{display:none!important}
+ html.telegram-mobile .console{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ html.telegram-mobile .hud{flex:0 0 auto;gap:clamp(8px,2vw,18px);padding:7px 10px}
+ html.telegram-mobile .hud small{font-size:8px;margin-bottom:3px}
+ html.telegram-mobile .hud strong{font-size:12px;letter-spacing:1px}
+ html.telegram-mobile .hud button{padding:2px 7px;font-size:17px}
+ html.telegram-mobile .stage{height:auto;flex:1;min-height:0}
+ html.telegram-mobile .progress{flex:0 0 3px}
+ html.telegram-mobile .toolbar{display:none}
+ html.telegram-mobile .touch{display:flex;flex:0 0 42px;gap:7px;margin:5px 0 0}
+ html.telegram-mobile .touch button{padding:7px 5px;font-size:10px}
+ html.telegram-mobile .stage-bottom span:last-child{display:none}
+ html.telegram-mobile .stage-bottom::after{content:'↻ АЛЬБОМНЫЙ РЕЖИМ';display:block;color:#b0ff62}
+ html.telegram-mobile #overlay .overlay-inner{max-width:82%;padding:12px 18px}
+ html.telegram-mobile #overlay h2{font-size:23px;margin:9px 0 6px}
+ html.telegram-mobile #overlay p{font-size:10px;line-height:1.6}
+ html.telegram-mobile #overlay .primary{min-height:40px;margin:8px 0 10px;padding:10px 18px}
+ html.telegram-mobile #overlay .overlay-inner>small{font-size:7px}
+}
+.brand .brand-logo,.brand .brand-cyr{color:#d9ffe0;font:900 21px/1 "Arial Black",Arial,sans-serif;letter-spacing:.22em;text-shadow:0 0 16px #b0ff6260}
+.brand .thin{margin-left:8px;vertical-align:2px}
+@media(max-width:760px){.brand .brand-logo,.brand .brand-cyr{font-size:18px}.brand .thin{margin-left:5px}}
+
+</style></head>
+<body><main class="shell"><header><a class="brand" href="#"><span class="brand-logo">YUGATN</span><span class="thin"> / ARCADE SYSTEMS</span></a><div class="online"><i></i> СИСТЕМА В СЕТИ <button id="sound" aria-label="Включить звук">ЗВУК: ВЫКЛ</button><button id="full" aria-label="Полный экран">⛶</button></div></header>
+<section class="title"><div><div class="eyebrow">ПРОТОКОЛ 01 / ПОБЕГ ИЗ СИСТЕМЫ</div><h1>MATRIX<span>RUNNER_</span></h1><p>За пределами кода есть выход. Найди свой.</p></div><div class="record">ЛИЧНЫЙ РЕКОРД<strong id="best">000000</strong><span>ЛОКАЛЬНОЕ ХРАНИЛИЩЕ ↗</span></div></section>
+<nav id="levels" aria-label="Выбор уровня"></nav>
+<section class="console"><div class="hud"><div><small>СЕКТОР <b id="sector">01</b></small><strong id="levelName">НЕОН</strong></div><div><small>ЦЕЛОСТНОСТЬ</small><strong id="health" class="green">▰ ▰ ▰ ▰</strong></div><div class="score"><small>ОЧКИ</small><strong id="score">000000</strong></div><button id="pause" aria-label="Пауза">Ⅱ</button></div>
+<div class="stage" id="stage"><canvas id="game" aria-label="Игровое поле Matrix Runner"></canvas><div class="stage-top"><span id="mode">● РЕАЛЬНОСТЬ</span><span id="distance">0 / 900 м</span></div><div id="effects"></div><div id="overlay"><div class="overlay-inner"><div class="eyebrow" id="overlayTag">СОЕДИНЕНИЕ УСТАНОВЛЕНО</div><h2 id="overlayTitle">ВЫЙДИ ЗА ПРЕДЕЛЫ.</h2><p id="overlayText">Двойной прыжок. Подкат. Рывок.<br>Войди в портал — измени правила на 8 секунд.</p><button id="start" class="primary">НАЧАТЬ ЗАБЕГ <span>↗</span></button><small id="overlayHint">ПРОБЕЛ — ПРЫЖОК · ↓ — ПОДКАТ · SHIFT — РЫВОК</small></div></div><div class="stage-bottom"><span id="dashLabel">РЫВОК ГОТОВ</span><span>YUGATN // RUNNER v2.0</span></div></div>
+<div class="progress"><i id="progress"></i></div><div class="toolbar"><div><span class="key">SPACE / ↑</span> прыжок ×2 <span class="key">S / ↓</span> подкат <span class="key">SHIFT / D</span> рывок</div><button id="restart">↻ ЗАНОВО</button></div></section>
+<div class="touch"><button data-action="slide">↓ ПОДКАТ</button><button data-action="jump">↑ ПРЫЖОК</button><button data-action="dash">⇢ РЫВОК</button></div>
+<section class="info"><article><span class="number">01 / МЕХАНИКА</span><h3>Не останавливайся.</h3><p>Двойной прыжок, подкат под лучами и рывок. Перепрыгивай агентов Матрицы или сбивай их рывком; собирай фрагменты кода.</p></article><article class="portal-info"><span class="number">02 / АНОМАЛИЯ</span><h3>Матрица — твой союзник.</h3><p>Зелёный портал: 8 секунд неуязвимости, высокие прыжки и новое измерение реальности.</p></article><article><span class="number">03 / МОДИФИКАТОРЫ</span><div id="legend"></div></article></section><footer><span>© YUGATN / FOLLOW THE WHITE RABBIT</span><span>5 СЕКТОРОВ · ОДИН ВЫХОД <i>●</i></span></footer></main>
+<script>
+/* --- levels.js --- */
+'use strict';
+window.Runner = window.Runner || {};
+// Patterns use seconds from the beginning of a chunk; safe gaps are independent of FPS.
+Runner.LEVELS = [
+ {name:'Неон',color:'#b0ff62',sky:'#07130e',length:900,speed:285,bpm:112,root:110,theme:'city',patterns:[['block'],['beam'],['agent'],['block','block'],['tower']]},
+ {name:'Пустыня данных',color:'#ffc47a',sky:'#171007',length:1100,speed:310,bpm:120,root:146.83,theme:'desert',patterns:[['block','beam'],['agent'],['tower'],['beam','block'],['block','agent']]},
+ {name:'Глубокий код',color:'#60dfff',sky:'#071119',length:1250,speed:335,bpm:128,root:130.81,theme:'code',patterns:[['tower','beam'],['beam','block'],['agent'],['block','tower'],['agent','block']]},
+ {name:'Разлом',color:'#c3a0ff',sky:'#110c20',length:1400,speed:360,bpm:136,root:164.81,theme:'rift',patterns:[['tower','block','beam'],['agent'],['beam','tower'],['block','agent','block']]},
+ {name:'Источник',color:'#f1f7f0',sky:'#111715',length:1600,speed:385,bpm:144,root:196,theme:'source',patterns:[['beam','tower','block'],['agent','block'],['tower','beam','tower'],['block','agent','beam']]}
+];
+Runner.Storage = {
+ key:'yugatn.runner.v2',
+ load(){try{const s=JSON.parse(localStorage.getItem(this.key))||{};return {unlocked:Math.max(0,Math.min(4,Number(s.unlocked)||0)),best:Math.max(0,Number(s.best)||0)};}catch{return {unlocked:0,best:0};}},
+ save(data){try{localStorage.setItem(this.key,JSON.stringify(data));}catch{/* Private mode / disabled storage: game remains playable. */}}
+};
+
+</script><script>
+/* --- items.js --- */
+'use strict';
+// One registry drives spawning, drawing, legend and effect durations.
+Runner.ITEMS = {
+ speed:{name:'Ускорение',icon:'»',color:'#ffe07a',duration:5},
+ shield:{name:'Щит',icon:'◇',color:'#6bcfff',duration:0},
+ magnet:{name:'Магнит',icon:'∩',color:'#ff9be0',duration:8},
+ slow:{name:'Время',icon:'◷',color:'#b4a2ff',duration:5},
+ heal:{name:'Здоровье',icon:'+',color:'#ff8393',duration:0},
+ multi:{name:'Очки ×2',icon:'×2',color:'#ffe96d',duration:8},
+ gravity:{name:'Гравитация',icon:'↑',color:'#8bffcf',duration:6},
+ triple:{name:'Прыжок ×3',icon:'③',color:'#ddc8ff',duration:8}
+};
+Runner.ItemSystem = class {
+ constructor(game){this.game=game;this.cursor=0;}
+ spawn(x){const keys=Object.keys(Runner.ITEMS);const type=keys[this.cursor++%keys.length];this.game.objects.push({kind:'item',type,x,y:288,w:26,h:26});}
+ collect(o){const g=this.game;if(o.kind==='coin'){g.score+=25*(g.active('multi')?2:1);g.audio.sfx('coin');return;}
+ const data=Runner.ITEMS[o.type];if(o.type==='heal')g.hp=Math.min(4,g.hp+1);else if(o.type==='shield')g.shield=true;else g.buffs[o.type]=data.duration;
+ g.score+=50;g.audio.sfx('item');g.burst(o.x,o.y,data.color,12);
+ }
+};
+
+</script><script>
+/* --- audio.js --- */
+'use strict';
+// Lazy audio startup: never creates audio before a user gesture. No external samples.
+Runner.Audio = class {
+ constructor(){this.enabled=false;this.ctx=null;this.beat=0;this.clock=0;this.level=Runner.LEVELS[0];}
+ init(){try{if(!this.ctx){this.ctx=new (window.AudioContext||window.webkitAudioContext)();this.master=this.ctx.createGain();this.master.gain.value=.16;this.master.connect(this.ctx.destination);}this.ctx.resume().catch(()=>{});}catch{this.enabled=false;}}
+ toggle(){this.init();this.enabled=!!this.ctx&&!this.enabled;return this.enabled;}
+ tone(freq,duration=.12,wave='sine',volume=.3,delay=0){if(!this.enabled||!this.ctx)return;const t=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),a=this.ctx.createGain();o.type=wave;o.frequency.setValueAtTime(freq,t);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(volume,t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(a);a.connect(this.master);o.start(t);o.stop(t+duration+.02);o.onended=()=>{o.disconnect();a.disconnect();};}
+ update(dt,matrix){if(!this.enabled)return;this.clock-=dt;if(this.clock>0)return;this.clock=60/this.level.bpm/2;const scales=[1,1.5,2,1.25,1,1.875,1.5,2.5],n=this.beat++%8;this.tone(this.level.root*scales[n]*(matrix?2:1),.19,'triangle',.22);if(n%2===0)this.tone(this.level.root/2,.18,'sine',.6);if(n%4===2)this.tone(1500+n*70,.025,'square',.035);}
+ sfx(type){const f={jump:420,dash:140,hit:65,coin:1100,item:740,portal:220,win:880}[type]||440;this.tone(f,.15,type==='hit'?'sawtooth':'sine',.35);if(type==='portal'||type==='win')for(let i=1;i<5;i++)this.tone(f*(1+i*.5),.25,'triangle',.3,i*.08);}
+};
+
+</script><script>
+/* --- matrixEffect.js --- */
+'use strict';
+Runner.MatrixEffect = class {
+ constructor(){
+  this.canvas=document.createElement('canvas');this.width=0;this.height=0;this.canvas.width=1000;this.canvas.height=420;this.ctx=this.canvas.getContext('2d');
+  this.columns=[];this.glyphs='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜﾝ';this.acc=0;this.fade=0;this.resize(1000,420);
+ }
+ resize(width,height){
+  const w=Math.max(320,Math.ceil(width)),h=Math.max(220,Math.ceil(height));if(w===this.width&&h===this.height)return;
+  const previous=this.columns;this.width=w;this.height=h;this.canvas.width=w;this.canvas.height=h;
+  const count=Math.ceil(w/14);this.columns=Array.from({length:count},(_,i)=>previous[i]||({y:(i*71)%(h+280)-120,speed:80+(i*37)%165}));this.acc=0;
+ }
+ clear(){this.ctx.clearRect(0,0,this.width,this.height);this.fade=0;}
+ update(dt,active){
+  // Activate instantly; dissolve gently after the exact 8-second gameplay buff ends.
+  this.fade=active?1:Math.max(0,this.fade-dt/.7);if(!this.fade)return;
+  this.acc+=dt;if(this.acc<1/30)return;const step=this.acc;this.acc=0;const c=this.ctx,span=this.height+40,rows=Math.ceil(this.height/17)+2;
+  c.fillStyle='rgba(0,8,3,.19)';c.fillRect(0,0,this.width,this.height);c.font='13px monospace';
+  this.columns.forEach((col,i)=>{
+   col.y+=col.speed*step;if(col.y>this.height+200)col.y=-20;
+   for(let j=0;j<rows;j++){
+    const y=((col.y-j*17)%span+span)%span;
+    c.fillStyle=j===0?'#e5ffe9':`rgba(30,255,105,${.12+(1-j/rows)*.56})`;
+    const glyph=((Math.floor(col.y/17)+j*7+i*3)%this.glyphs.length+this.glyphs.length)%this.glyphs.length;c.fillText(this.glyphs[glyph],i*14,y);
+   }
+  });
+ }
+ drawBackground(c,time,bpm){
+  if(!this.fade)return;c.save();c.globalAlpha=this.fade;
+  // Render in current logical canvas dimensions: no non-uniform stretch on portrait fallback.
+  const shade=c.createLinearGradient(0,0,0,this.height);shade.addColorStop(0,'rgba(0,10,4,.60)');shade.addColorStop(.7,'rgba(0,22,8,.45)');shade.addColorStop(1,'rgba(0,8,3,.68)');c.fillStyle=shade;c.fillRect(0,0,this.width,this.height);
+  c.globalAlpha=this.fade*.84;c.drawImage(this.canvas,0,0,this.width,this.height);this.drawWordmark(c,time,bpm);c.restore();
+ }
+ drawWordmark(c,time,bpm){
+  const w=this.width,h=this.height,baseScale=h/420,pulse=.72+.28*Math.sin(time*bpm/60*Math.PI*2);
+  const letters=['Y','U','G','A','T','N'];
+  c.save();c.textAlign='left';c.textBaseline='alphabetic';
+  // Compute font size adaptively so the letters fit comfortably on all viewports without clipping.
+  let fontSize=98*baseScale,gap=20*baseScale;
+  c.font=`900 ${fontSize}px "Arial Black", Impact, Arial, sans-serif`;
+  let widths=letters.map(ch=>c.measureText(ch).width);
+  let totalW=widths.reduce((a,b)=>a+b,0)+gap*(letters.length-1);
+  const maxW=w*.84;
+  if(totalW>maxW){
+   const shrink=maxW/totalW;
+   fontSize*=shrink;gap*=shrink;
+   c.font=`900 ${fontSize}px "Arial Black", Impact, Arial, sans-serif`;
+   widths=letters.map(ch=>c.measureText(ch).width);
+   totalW=widths.reduce((a,b)=>a+b,0)+gap*(letters.length-1);
+  }
+  const scale=fontSize/98;
+  const startX=(w-totalW)/2,baseline=h*.53+fontSize*.12,panelH=fontSize*1.38,panelTop=baseline-fontSize*.98;
+  const padX=26*scale,panelW=totalW+padX*2,panelL=startX-padX;
+
+  c.globalAlpha=this.fade*.88;
+  // Backing tech panel: clean dark plate with soft green edge.
+  c.fillStyle=`rgba(0,8,4,${.56*pulse})`;c.fillRect(panelL,panelTop,panelW,panelH);
+
+  // Precision HUD targeting brackets
+  c.lineWidth=1.3*scale;c.strokeStyle=`rgba(110,255,165,${.44*pulse})`;const bLen=20*scale;
+  c.beginPath();
+  c.moveTo(panelL,panelTop+bLen);c.lineTo(panelL,panelTop);c.lineTo(panelL+bLen,panelTop);
+  c.moveTo(panelL+panelW-bLen,panelTop);c.lineTo(panelL+panelW,panelTop);c.lineTo(panelL+panelW,panelTop+bLen);
+  c.moveTo(panelL,panelTop+panelH-bLen);c.lineTo(panelL,panelTop+panelH);c.lineTo(panelL+bLen,panelTop+panelH);
+  c.moveTo(panelL+panelW-bLen,panelTop+panelH);c.lineTo(panelL+panelW,panelTop+panelH);c.lineTo(panelL+panelW,panelTop+panelH-bLen);
+  c.stroke();
+
+  // Header meta tag
+  c.font=`bold ${Math.max(8,Math.round(9.5*scale))}px monospace`;c.fillStyle=`rgba(175,255,205,${.82*pulse})`;
+  c.fillText('// YUGATN PROTOCOL : MATRIX ACTIVE',panelL+6*scale,panelTop-8*scale);
+  c.fillStyle=`rgba(80,255,140,${pulse})`;c.beginPath();c.arc(panelL-5*scale,panelTop-11*scale,2.6*scale,0,Math.PI*2);c.fill();
+
+  // Single-pass luminous rendering (no offset duplicate underneath)
+  const ink=c.createLinearGradient(0,baseline-fontSize*.88,0,baseline+fontSize*.08);
+  ink.addColorStop(0,`rgba(255,255,255,${.98*pulse})`);
+  ink.addColorStop(.36,`rgba(170,255,200,${.98*pulse})`);
+  ink.addColorStop(.78,`rgba(72,255,138,${.92*pulse})`);
+  ink.addColorStop(1,`rgba(28,198,82,${.86*pulse})`);
+
+  c.font=`900 ${fontSize}px "Arial Black", Impact, Arial, sans-serif`;
+  c.shadowColor='#22ff75';c.shadowBlur=16*scale;
+  c.fillStyle=ink;c.strokeStyle=`rgba(235,255,242,${.75*pulse})`;c.lineWidth=Math.max(1,1.1*scale);
+
+  let curX=startX;
+  letters.forEach((ch,i)=>{
+   c.fillText(ch,curX,baseline);
+   c.strokeText(ch,curX,baseline);
+   curX+=widths[i]+gap;
+  });
+  c.shadowBlur=0;
+
+  // Sweeping laser scanline
+  const scanProgress=(time*(bpm/60)*1.1)%1,scanY=panelTop+scanProgress*panelH;
+  c.fillStyle=`rgba(215,255,230,${.30*pulse})`;c.fillRect(panelL+2*scale,scanY,panelW-4*scale,1.2*scale);
+
+  // Footer telemetry status
+  c.font=`bold ${Math.max(7,Math.round(8.5*scale))}px monospace`;c.fillStyle=`rgba(135,255,178,${.70*pulse})`;
+  c.fillText('NEURAL OVERRIDE // 8.0s FREQUENCY LOCK',panelL+6*scale,panelTop+panelH+13*scale);
+  c.strokeStyle=`rgba(65,255,135,${.35*pulse})`;c.lineWidth=1*scale;
+  c.beginPath();c.moveTo(panelL+6*scale,panelTop+panelH+17*scale);c.lineTo(panelL+panelW-6*scale,panelTop+panelH+17*scale);c.stroke();
+
+  c.restore();
+ }
+ drawOverlay(c){
+  // Faint additive rain touches the full scene; the runner is re-drawn over it and stays crisp.
+  if(!this.fade)return;c.save();c.globalCompositeOperation='screen';c.globalAlpha=this.fade*.17;c.drawImage(this.canvas,0,0,this.width,this.height);c.restore();
+ }
+};
+
+</script><script>
+/* --- game.js --- */
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ class Game {
+ constructor(){
+  this.canvas=$('game');this.ctx=this.canvas.getContext('2d');this.audio=new Runner.Audio();this.matrix=new Runner.MatrixEffect();this.save=Runner.Storage.load();this.items=new Runner.ItemSystem(this);this.telegramMobile=this.prepareLaunchMode();this.state='menu';this.levelIndex=0;this.time=0;this.last=0;this.acc=0;this.uiClock=0;this.W=1000;this.H=420;this.ground=345;
+  this.reset(0);this.bind();this.resize();new ResizeObserver(()=>this.resize()).observe($('stage'));this.renderNav();this.renderLegend();this.updateUI();requestAnimationFrame(t=>this.frame(t));
+ }
+ reset(index){this.levelIndex=index;this.level=Runner.LEVELS[index];this.audio.level=this.level;this.audio.clock=0;this.distance=0;this.score=0;this.hp=4;this.shield=false;this.buffs={};this.matrixTime=0;this.matrix.clear();this.objects=[];this.particles=[];this.items.cursor=0;this.chunk=1.7;this.itemClock=1;this.coinClock=.7;this.portalClock=6;this.patternCursor=0;this.invuln=0;this.dashCD=0;this.dashTime=0;this.slideTime=0;this.shake=0;this.footClock=0;this.currentSpeed=this.level.speed;this.player={x:130,y:297,w:30,h:48,vy:0,jumps:0};this.updateUI();}
+ resize(){const r=this.canvas.getBoundingClientRect(),w=this.canvas.offsetWidth||r.width,h=this.canvas.offsetHeight||r.height,dpr=Math.min(2,window.devicePixelRatio||1),pixelW=Math.round(w*dpr),pixelH=Math.round(h*dpr);if(this.canvas.width!==pixelW)this.canvas.width=pixelW;if(this.canvas.height!==pixelH)this.canvas.height=pixelH;this.W=Math.max(320,Math.round(w/Math.max(1,h)*this.H));this.matrix.resize(this.W,this.H);this.player.x=Math.min(150,this.W*.19);}
+ isTelegramContext(){const ua=window.navigator?.userAgent||'',params=(window.location?.search||'')+(window.location?.hash||'');return !!window.Telegram?.WebApp||!!window.TelegramWebviewProxy||!!window.TelegramWebviewProxyProto||/Telegram/i.test(ua)||/tgWebApp(?:Data|Version|Platform)=/i.test(params);}
+ isTelegramMobile(){const ua=window.navigator?.userAgent||'',touch=Number(window.navigator?.maxTouchPoints||0)>0&&window.innerWidth<900;return this.isTelegramContext()&&(/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||touch);}
+ prepareLaunchMode(){
+  const mobile=this.isTelegramMobile();document.documentElement.classList.toggle('telegram-mobile',mobile);
+  const ready=()=>{const tg=window.Telegram?.WebApp;if(!tg)return;try{tg.ready();if(mobile){tg.expand();tg.disableVerticalSwipes?.();}tg.setHeaderColor?.('#080c0b');tg.setBackgroundColor?.('#080c0b');}catch{/* Telegram theme APIs vary by client version. */}};
+  if(window.Telegram?.WebApp)ready();else if(this.isTelegramContext()){try{const script=document.createElement('script');script.src='https://telegram.org/js/telegram-web-app.js?65';script.async=true;script.onload=ready;document.head?.appendChild(script);}catch{/* Standalone and older clients continue with standard web APIs. */}}
+  return mobile;
+ }
+ isPortraitFallback(){return this.telegramMobile&&!!window.matchMedia?.('(max-width: 760px) and (orientation: portrait)').matches;}
+ async enterLandscape(force=false){
+  const mobile=this.telegramMobile;if(!force&&!mobile)return;const tg=window.Telegram?.WebApp;
+  // Telegram's fullscreen API is preferred. Standard fullscreen/screen-lock are fallbacks.
+  try{if(mobile&&tg?.requestFullscreen){if(!tg.isFullscreen)await tg.requestFullscreen();}else if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch{/* Older Telegram clients and iOS may reject fullscreen. */}
+  if(!mobile)return;
+  try{if(window.screen?.orientation?.lock)await window.screen.orientation.lock('landscape');}catch{/* The CSS portrait fallback below still renders a landscape layout. */}
+  const landscape=!!window.matchMedia?.('(orientation: landscape)').matches||window.innerWidth>window.innerHeight;
+  if(landscape)try{tg?.lockOrientation?.();}catch{/* Safe to continue if this Telegram client lacks orientation locking. */}
+ }
+ active(key){return (this.buffs[key]||0)>0;}
+ begin(){this.audio.init();this.enterLandscape();if(this.state==='paused'){this.state='playing';}else if(this.state==='levelEnd'){const bank=this.score;this.reset(this.levelIndex+1);this.score=bank;this.state='playing';}else if(this.state==='won'){this.reset(0);this.state='playing';}else{this.reset(this.levelIndex);this.state='playing';}this.acc=0;$('overlay').hidden=true;this.renderNav();}
+ pause(){if(this.state==='playing'){this.state='paused';this.show('ПАУЗА','Система ждёт. Твой прогресс в безопасности.','ПРОДОЛЖИТЬ','ПРОТОКОЛ ПРИОСТАНОВЛЕН');}else if(this.state==='paused')this.begin();}
+ show(title,text,button,tag){$('overlayTitle').textContent=title;$('overlayText').textContent=text;$('start').textContent=button+' ↗';$('overlayTag').textContent=tag;$('overlay').hidden=false;}
+ action(action){if(this.state!=='playing')return;const p=this.player;
+  if(action==='jump'){const max=this.active('triple')?3:2;if(p.jumps>=max)return;this.slideTime=0;p.y-=48-p.h;p.h=48;p.vy=this.matrixTime>0?-760:this.active('gravity')?-650:-600;p.jumps++;this.audio.sfx('jump');this.burst(p.x+15,p.y+p.h,'#d5ffd5',5);}
+  if(action==='slide'&&p.y+p.h>=this.ground-2)this.slideTime=.68;
+  if(action==='dash'&&this.dashCD<=0){this.dashTime=.22;this.dashCD=1.7;this.audio.sfx('dash');this.burst(p.x,p.y+20,this.level.color,12);}
+ }
+ bind(){
+  window.addEventListener('resize',()=>this.resize());window.addEventListener('orientationchange',()=>this.resize());
+  if(this.telegramMobile||Number(window.navigator?.maxTouchPoints||0)>0)$('overlayHint').textContent='ТАП — ПРЫЖОК · СВАЙП ВНИЗ — ПОДКАТ · КНОПКИ — РЫВОК';
+  $('start').onclick=()=>this.begin();$('pause').onclick=()=>this.pause();$('restart').onclick=()=>{this.reset(this.levelIndex);this.state='playing';$('overlay').hidden=true;this.audio.init();this.enterLandscape();};
+  $('sound').onclick=()=>{$('sound').textContent=this.audio.toggle()?'ЗВУК: ВКЛ':'ЗВУК: ВЫКЛ';};
+  $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await this.enterLandscape(true);}catch{/* Some mobile browsers do not implement fullscreen. */}};
+  window.addEventListener('keydown',e=>{if(e.target?.closest?.('button,a,input'))return;const key=e.code;if(['Space','ArrowUp','ArrowDown','KeyW','KeyS','ShiftLeft','ShiftRight','KeyD','Escape','KeyP'].includes(key))e.preventDefault();if(e.repeat)return;if(key==='Escape'||key==='KeyP')this.pause();else if(['Space','ArrowUp','KeyW'].includes(key)){if(this.state==='playing')this.action('jump');else this.begin();}else if(['ArrowDown','KeyS'].includes(key))this.action('slide');else if(['ShiftLeft','ShiftRight','KeyD'].includes(key))this.action('dash');});
+  document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();this.action(b.dataset.action);}));
+  let touch=null;this.canvas.addEventListener('pointerdown',e=>{e.preventDefault();touch={x:e.clientX,y:e.clientY};this.canvas.setPointerCapture(e.pointerId);});
+  this.canvas.addEventListener('pointerup',e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;const lx=this.isPortraitFallback()?dy:dx,ly=this.isPortraitFallback()?-dx:dy;if(Math.abs(lx)>45&&Math.abs(lx)>Math.abs(ly))this.action('dash');else this.action(ly>30?'slide':'jump');});this.canvas.addEventListener('pointercancel',()=>touch=null);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&this.state==='playing')this.pause();});window.addEventListener('blur',()=>{if(this.state==='playing')this.pause();});
+ }
+ renderNav(){const nav=$('levels');nav.replaceChildren();Runner.LEVELS.forEach((level,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' / '+level.name.toUpperCase()+(i>this.save.unlocked?' ▪':'');b.disabled=i>this.save.unlocked;b.className=i===this.levelIndex?'active':'';b.onclick=()=>{this.reset(i);this.state='menu';this.show(level.name.toUpperCase(),'Сектор готов. Достигни финиша, чтобы открыть следующий.','НАЧАТЬ СЕКТОР','ВЫБОР СЕКТОРА');this.renderNav();};nav.append(b);});}
+ renderLegend(){Object.values(Runner.ITEMS).forEach(item=>{const s=document.createElement('span'),b=document.createElement('b');b.textContent=item.icon;b.style.color=item.color;s.append(b,document.createTextNode(item.name));$('legend').append(s);});}
+ updateUI(){if(!this.player)return;$('best').textContent=Math.floor(this.save.best).toString().padStart(6,'0');$('sector').textContent=String(this.levelIndex+1).padStart(2,'0');$('levelName').textContent=this.level.name.toUpperCase();$('score').textContent=Math.floor(this.score).toString().padStart(6,'0');$('health').textContent=Array.from({length:4},(_,i)=>i<this.hp?'▰':'▱').join(' ');$('distance').textContent=Math.min(this.level.length,Math.floor(this.distance))+' / '+this.level.length+' м';$('progress').style.width=clamp(this.distance/this.level.length*100,0,100)+'%';$('mode').textContent=this.matrixTime>0?'● МАТРИЦА / '+this.matrixTime.toFixed(1)+' С':'● РЕАЛЬНОСТЬ';$('dashLabel').textContent=this.dashCD>0?'РЫВОК / '+this.dashCD.toFixed(1)+' С':'РЫВОК ГОТОВ';const effects=[];if(this.shield)effects.push('◇ ЩИТ');Object.entries(this.buffs).forEach(([k,v])=>{if(v>0)effects.push(Runner.ITEMS[k].icon+' '+v.toFixed(0)+'с');});$('effects').replaceChildren(...effects.map(text=>{const span=document.createElement('span');span.textContent=text;return span;}));}
+ burst(x,y,color,count){for(let i=0;i<count&&this.particles.length<140;i++)this.particles.push({x,y,vx:(Math.random()-.5)*230,vy:(Math.random()-.6)*200,life:.3+Math.random()*.4,color});}
+ spawnPattern(){const patterns=this.level.patterns,pattern=patterns[this.patternCursor++%patterns.length];const speed=this.level.speed;
+  pattern.forEach((type,i)=>{const w=type==='agent'?48:type==='tower'?36:type==='beam'?88:36,h=type==='agent'?82:type==='tower'?90:type==='beam'?32:43;this.objects.push({kind:'obstacle',type,x:this.W+80+i*speed*1.15,y:type==='beam'?this.ground-68:this.ground-h-(type==='agent'?4:0),w,h,phase:Math.random()*Math.PI*2});});this.chunk=(pattern.length-1)*1.15+2.1;
+ }
+ hit(o){if(this.matrixTime>0||this.invuln>0)return;if(this.dashTime>0){o.dead=true;this.burst(o.x,o.y,this.level.color,15);return;}o.dead=true;if(this.shield){this.shield=false;this.invuln=.6;this.audio.sfx('item');return;}this.hp--;this.invuln=1.3;this.shake=.25;this.audio.sfx('hit');this.burst(this.player.x,this.player.y,'#ff667a',18);if(this.hp<=0)this.finish(false);}
+ finish(success){this.save.best=Math.max(this.save.best,Math.floor(this.score));if(success&&this.levelIndex<4)this.save.unlocked=Math.max(this.save.unlocked,this.levelIndex+1);Runner.Storage.save(this.save);this.renderNav();this.updateUI();if(!success){this.state='dead';this.show('СОЕДИНЕНИЕ ПОТЕРЯНО','Очки: '+Math.floor(this.score)+'. Попробуй подкат под лучами и рывок сквозь преграды.','ЕЩЁ ПОПЫТКА','ЦЕЛОСТНОСТЬ 0%');}else{this.audio.sfx('win');this.state=this.levelIndex===4?'won':'levelEnd';this.show(this.state==='won'?'ТЫ ВНЕ СИСТЕМЫ.':'СЕКТОР ПРОЙДЕН',this.state==='won'?'Все пять секторов позади. Очки: '+Math.floor(this.score):'Следующий сектор: '+Runner.LEVELS[this.levelIndex+1].name+'. Прогресс сохранён.',this.state==='won'?'НОВЫЙ ЗАБЕГ':'СЛЕДУЮЩИЙ СЕКТОР','ПРОТОКОЛ ВЫПОЛНЕН');}}
+ update(dt){
+  this.time+=dt;const p=this.player;
+  this.matrixTime=Math.max(0,this.matrixTime-dt);for(const key in this.buffs)this.buffs[key]=Math.max(0,this.buffs[key]-dt);this.invuln=Math.max(0,this.invuln-dt);this.dashCD=Math.max(0,this.dashCD-dt);this.dashTime=Math.max(0,this.dashTime-dt);this.slideTime=Math.max(0,this.slideTime-dt);this.shake=Math.max(0,this.shake-dt);
+  // Fast baseline plus a mild within-sector ramp makes the run feel progressively more urgent.
+  const ramp=1+Math.min(.22,this.distance/this.level.length*.22),speed=this.level.speed*ramp*(this.active('speed')?1.32:1)*(this.active('slow')?.60:1)*(this.dashTime>0?1.9:1),dx=speed*dt;this.currentSpeed=speed;this.distance+=dx/10;this.score+=dx/20*(this.active('multi')?2:1);
+  const oldH=p.h;p.h=this.slideTime>0?24:48;p.y+=oldH-p.h;p.vy+=(this.matrixTime>0?1250:this.active('gravity')?1050:1800)*dt;p.y+=p.vy*dt;if(p.y+p.h>=this.ground){p.y=this.ground-p.h;p.vy=0;p.jumps=0;}
+  // Tiny ground sparks, swept backward by velocity, sell the increased pace without clutter.
+  this.footClock-=dt;if(this.footClock<=0&&p.y+p.h>=this.ground-1&&p.h>35&&this.particles.length<125){this.particles.push({x:p.x+4,y:this.ground-2,vx:-speed*(.25+Math.random()*.18),vy:-8-Math.random()*34,life:.12+Math.random()*.08,color:this.level.color});this.footClock=.065;}
+  this.chunk-=dt;if(this.chunk<=0)this.spawnPattern();this.itemClock-=dt;if(this.itemClock<=0){this.items.spawn(this.W+60);this.itemClock=3.0;}
+  this.coinClock-=dt;if(this.coinClock<=0){for(let i=0;i<4;i++)this.objects.push({kind:'coin',x:this.W+50+i*28,y:this.ground-85-Math.sin(i/3*Math.PI)*20,w:10,h:10});this.coinClock=2.5;}
+  this.portalClock-=dt;if(this.portalClock<=0){this.objects.push({kind:'portal',x:this.W+120,y:this.ground-170,w:48,h:112});this.portalClock=13;}
+  for(const o of this.objects){o.x-=dx;if(o.kind==='obstacle'&&o.type==='agent')o.y=this.ground-o.h-4+Math.sin(this.time*4+(o.phase||0))*4;if(this.active('magnet')&&(o.kind==='coin'||o.kind==='item')){const ax=p.x-o.x,ay=p.y+15-o.y;if(Math.hypot(ax,ay)<210){o.x+=ax*dt*7;o.y+=ay*dt*7;}}
+   const collision=p.x<o.x+o.w&&p.x+p.w>o.x&&p.y<o.y+o.h&&p.y+p.h>o.y;
+   if(collision&&!o.dead){if(o.kind==='obstacle')this.hit(o);else if(o.kind==='portal'){o.dead=true;this.matrixTime=8;this.matrix.update(1/30,true);this.audio.sfx('portal');this.burst(p.x,p.y,'#76ff95',25);}else{o.dead=true;this.items.collect(o);}}
+   if(this.state!=='playing')break;
+  }
+  this.objects=this.objects.filter(o=>!o.dead&&o.x+o.w>-30);for(const s of this.particles){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=200*dt;s.life-=dt;}this.particles=this.particles.filter(s=>s.life>0);
+  this.matrix.update(dt,this.matrixTime>0);this.audio.update(dt,this.matrixTime>0);if(this.distance>=this.level.length&&this.state==='playing')this.finish(true);
+ }
+ frame(ms){const dt=Math.min((ms-(this.last||ms))/1000,.1);this.last=ms;if(this.state==='playing'){this.acc+=dt;let steps=0;while(this.acc>=1/60&&steps++<6&&this.state==='playing'){this.update(1/60);this.acc-=1/60;}}else this.acc=0;this.uiClock+=dt;if(this.uiClock>.09){this.updateUI();this.uiClock=0;}this.draw();requestAnimationFrame(t=>this.frame(t));}
+ draw(){
+  const c=this.ctx,W=this.W,H=this.H,t=this.time,level=this.level,green=this.matrixTime>0?'#6cff9a':level.color;c.setTransform(this.canvas.width/W,0,0,this.canvas.height/H,0,0);c.fillStyle=level.sky;c.fillRect(0,0,W,H);
+  // Fine horizontal streaks and faster parallax reinforce acceleration without obscuring hazards.
+  c.save();c.globalAlpha=.045+clamp(this.currentSpeed/520,0,1)*.105;c.strokeStyle=green;c.lineWidth=1;
+  for(let i=0;i<17;i++){const y=22+(i*67)%286,x=W-((i*191+t*(this.currentSpeed*.72+80))%(W+130)),len=20+(i%5)*8+this.currentSpeed*.045;c.beginPath();c.moveTo(x,y);c.lineTo(x+len,y);c.stroke();}c.restore();
+  // Procedural parallax: each theme has a distinct skyline and floor geometry.
+  c.lineWidth=1;c.strokeStyle=level.color+'20';c.fillStyle=level.color+'06';const drift=(this.distance*4)%90;
+  for(let i=-1;i<W/90+2;i++){const x=i*90-drift,h=40+((i+30)*37%140);c.beginPath();if(level.theme==='desert'){c.moveTo(x-50,345);c.lineTo(x+40,220-h*.3);c.lineTo(x+140,345);}else if(level.theme==='rift'){c.moveTo(x+40,100);c.lineTo(x,220);c.lineTo(x+70,300);c.lineTo(x+35,345);}else{c.rect(x,345-h-45,65,h+45);if(level.theme==='code'){for(let k=0;k<6;k++)c.rect(x+10,320-h+k*19,18,5);}else{c.rect(x+10,320-h,8,h);}}c.fill();c.stroke();}
+  const haze=c.createLinearGradient(0,170,0,350);haze.addColorStop(0,level.color+'00');haze.addColorStop(1,level.color+'12');c.fillStyle=haze;c.fillRect(0,170,W,180);
+  c.strokeStyle=level.color+'17';for(let y=105;y<345;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  this.matrix.drawBackground(c,t,level.bpm);
+  c.save();if(this.shake)c.translate(Math.sin(t*130)*4,Math.cos(t*110)*3);const floorGlow=c.createLinearGradient(0,this.ground,0,H);floorGlow.addColorStop(0,green+'18');floorGlow.addColorStop(.3,green+'08');floorGlow.addColorStop(1,green+'00');c.fillStyle=floorGlow;c.fillRect(0,this.ground,W,H-this.ground);c.shadowColor=green;c.shadowBlur=12;c.strokeStyle=green;c.lineWidth=1.5;c.beginPath();c.moveTo(0,this.ground);c.lineTo(W,this.ground);c.stroke();c.shadowBlur=0;
+  c.strokeStyle=green+'2c';for(let x=-80;x<W+80;x+=55){const v=x-(this.distance*15)%55;c.beginPath();c.moveTo(v,345);c.lineTo(v-45,420);c.stroke();}for(const y of [358,380,413]){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  for(const o of this.objects){if(o.x>W+100)continue;c.save();if(o.kind==='obstacle'){if(o.type==='agent')this.drawAgent(c,o,green,t);else{c.strokeStyle=green;c.fillStyle=this.matrixTime>0?'#063820':'#14221b';c.lineWidth=2;c.shadowColor=green;c.shadowBlur=9;c.fillRect(o.x,o.y,o.w,o.h);c.strokeRect(o.x,o.y,o.w,o.h);c.shadowBlur=0;c.strokeStyle=green+'60';for(let k=6;k<o.w;k+=12){c.beginPath();c.moveTo(o.x+k,o.y+4);c.lineTo(o.x+k-5,o.y+o.h-4);c.stroke();}if(o.type==='beam'){c.fillStyle='#ffb16c';c.fillRect(o.x,o.y+o.h-4,o.w,3);}}}
+   else if(o.kind==='portal'){c.translate(o.x+o.w/2,o.y+o.h/2);c.shadowColor='#6cff9a';c.shadowBlur=20;c.strokeStyle='#6cff9a';c.lineWidth=3;c.beginPath();c.ellipse(0,0,23+Math.sin(t*4)*2,56,0,0,Math.PI*2);c.stroke();c.lineWidth=1;c.beginPath();c.ellipse(0,0,15,45,0,0,Math.PI*2);c.stroke();c.shadowBlur=0;c.fillStyle='#8affb8';c.font='11px monospace';c.textAlign='center';c.fillText('8s',0,4);}
+   else if(o.kind==='coin'){c.translate(o.x+5,o.y+5);c.rotate(Math.PI/4);const pulse=1+Math.sin(t*8+o.x*.03)*.25;c.shadowColor=green;c.shadowBlur=14;c.fillStyle=green;c.fillRect(-3*pulse,-3*pulse,6*pulse,6*pulse);c.shadowBlur=0;}else{const item=Runner.ITEMS[o.type],pulse=1+Math.sin(t*7+o.x*.02)*.12;c.strokeStyle=item.color;c.fillStyle='#101c18';c.lineWidth=1.5;c.shadowColor=item.color;c.shadowBlur=12;c.beginPath();c.arc(o.x+13,o.y+13,15*pulse,0,Math.PI*2);c.fill();c.stroke();c.shadowBlur=0;c.fillStyle=item.color;c.font='bold 17px monospace';c.textAlign='center';c.fillText(item.icon,o.x+13,o.y+19);}c.restore();}
+  for(const s of this.particles){c.globalAlpha=clamp(s.life*3,0,1);c.strokeStyle=s.color;c.lineWidth=2;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.vx*.035,s.y-s.vy*.035);c.stroke();}c.globalAlpha=1;c.restore();
+  // A faint additive rain touches the full scene; redraw the runner in front so the avatar stays crisp.
+  this.matrix.drawOverlay(c);this.drawPlayer(c,green);
+ }
+ drawAgent(c,o,accent,t){
+  // A distinct Matrix Agent hazard: dark suit, pale face, round shades and a subtle hover.
+  c.save();c.translate(o.x,o.y);c.shadowColor=accent;c.shadowBlur=10;c.lineWidth=1.5;c.lineJoin='round';c.lineCap='round';
+  c.fillStyle='rgba(94,255,145,.11)';c.strokeStyle=accent+'88';c.beginPath();c.ellipse(24,79,19,3,0,0,Math.PI*2);c.fill();c.stroke();
+  c.fillStyle='#050807';c.strokeStyle='#d6e3da';c.beginPath();c.moveTo(14,56);c.lineTo(23,58);c.lineTo(21,76);c.lineTo(14,77);c.closePath();c.moveTo(25,58);c.lineTo(34,56);c.lineTo(35,77);c.lineTo(28,76);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#111613';c.beginPath();c.moveTo(12,31);c.lineTo(5,39);c.lineTo(8,68);c.lineTo(19,70);c.lineTo(24,59);c.lineTo(29,70);c.lineTo(40,68);c.lineTo(43,39);c.lineTo(36,31);c.closePath();c.fill();c.stroke();
+  // White shirt and narrow tie create the classic suited silhouette.
+  c.fillStyle='#d7e2db';c.strokeStyle='#d7e2db';c.beginPath();c.moveTo(17,30);c.lineTo(24,35);c.lineTo(31,30);c.lineTo(29,54);c.lineTo(24,60);c.lineTo(19,54);c.closePath();c.fill();
+  c.fillStyle='#111613';c.beginPath();c.moveTo(22,34);c.lineTo(26,34);c.lineTo(27,51);c.lineTo(24,56);c.lineTo(21,51);c.closePath();c.fill();
+  c.strokeStyle='#a8c8b2';c.lineWidth=1.1;c.beginPath();c.moveTo(17,31);c.lineTo(22,43);c.lineTo(24,35);c.moveTo(31,31);c.lineTo(26,43);c.moveTo(10,39);c.lineTo(5,51);c.lineTo(10,56);c.moveTo(38,39);c.lineTo(43,49);c.lineTo(39,54);c.stroke();
+  // Face, dark hair and glossy round lenses; all assets are vector-drawn on the game canvas.
+  c.fillStyle='#c4cbc6';c.strokeStyle='#e6f1ea';c.lineWidth=1.4;c.beginPath();c.ellipse(24,16,11,14,0,0,Math.PI*2);c.fill();c.stroke();
+  c.fillStyle='#101311';c.beginPath();c.moveTo(13,14);c.lineTo(14,5);c.lineTo(20,2);c.lineTo(31,4);c.lineTo(35,12);c.lineTo(32,10);c.lineTo(16,10);c.closePath();c.fill();
+  c.shadowBlur=0;c.fillStyle='#020504';c.strokeStyle=accent;c.lineWidth=1.4;c.beginPath();c.arc(19,16,4.3,0,Math.PI*2);c.arc(29,16,4.3,0,Math.PI*2);c.fill();c.stroke();
+  c.beginPath();c.moveTo(23.3,16);c.lineTo(24.7,16);c.moveTo(14.7,14);c.lineTo(12,12);c.moveTo(33.3,14);c.lineTo(36,12);c.stroke();
+  c.strokeStyle='#eaffef';c.lineWidth=.8;c.beginPath();c.moveTo(17,13.5);c.lineTo(18.5,13);c.moveTo(27,13.5);c.lineTo(28.5,13);c.stroke();
+  c.font='bold 7px monospace';c.textAlign='center';c.fillStyle=accent;c.fillText('AGENT',24,-3);c.restore();
+ }
+ drawPlayer(c,color){
+  const p=this.player,t=this.time;if(this.invuln>0&&Math.floor(t*18)%2)return;
+  const actor=this.matrixTime>0?'#effff2':color;c.save();c.translate(p.x,p.y);c.strokeStyle=actor;c.fillStyle='#07140e';c.lineWidth=2.3;c.lineJoin='round';c.lineCap='round';c.shadowColor=actor;c.shadowBlur=5;
+  // Afterimages and bright silhouette preserve an easy-to-track avatar at high speed.
+  if(this.dashTime>0){c.fillStyle=actor+'28';for(let i=1;i<5;i++)c.fillRect(-i*15,4,p.w,p.h-4);}
+  if(this.shield||this.matrixTime>0){c.strokeStyle=this.matrixTime>0?'#70ffae':'#6bcfff';c.lineWidth=1.5;c.beginPath();c.ellipse(15,p.h/2,29,p.h/2+13,0,0,Math.PI*2);c.stroke();c.strokeStyle=actor;c.lineWidth=2.3;}
+  if(p.h<40){
+   c.strokeRect(-4,3,40,19);c.fillStyle='#020605';c.strokeStyle=actor;c.lineWidth=1.2;c.beginPath();c.arc(24,11,3.2,0,Math.PI*2);c.arc(32,11,3.2,0,Math.PI*2);c.fill();c.stroke();c.beginPath();c.moveTo(27.2,11);c.lineTo(28.8,11);c.stroke();
+  }else{
+   c.fillStyle='#07140e';c.fillRect(7,0,19,18);c.strokeStyle=actor;c.lineWidth=2.3;c.strokeRect(7,0,19,18);
+   // Round black lenses, fine neon rims, bridge and tiny reflections: the runner's signature shades.
+   c.shadowBlur=0;c.fillStyle='#020605';c.strokeStyle=actor;c.lineWidth=1.25;c.beginPath();c.arc(12,8,4.2,0,Math.PI*2);c.arc(22,8,4.2,0,Math.PI*2);c.fill();c.stroke();
+   c.beginPath();c.moveTo(16.2,8);c.lineTo(17.8,8);c.moveTo(8,7);c.lineTo(7,6);c.moveTo(26,7);c.lineTo(28,6);c.stroke();
+   c.strokeStyle='#e6fff0';c.lineWidth=.8;c.beginPath();c.moveTo(10,5);c.lineTo(11.5,4.5);c.moveTo(20,5);c.lineTo(21.5,4.5);c.stroke();
+   c.shadowColor=actor;c.shadowBlur=5;c.strokeStyle=actor;c.lineWidth=2.3;
+   const run=p.jumps===0?Math.sin(t*24)*9:5,arm=Math.cos(t*24)*5;
+   c.beginPath();c.moveTo(15,19);c.lineTo(15,32);c.moveTo(15,22);c.lineTo(4-arm*.35,27+arm*.35);c.moveTo(15,22);c.lineTo(26+arm*.35,27-arm*.35);
+   c.moveTo(15,32);c.lineTo(8+run,45);c.lineTo(2+run,46);c.moveTo(15,32);c.lineTo(21-run,45);c.lineTo(28-run,46);c.stroke();
+   c.fillStyle=actor;c.fillRect(12,22,6,5);
+  }
+  c.shadowBlur=0;c.restore();
+ }
+ }
+ Runner.Game=Game;Runner.game=new Game();
+})();
+
+</script></body></html>

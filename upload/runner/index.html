@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="YUGATNEO MATRIX RUNNER — игра с белым линейным бегуном, препятствиями и порталами. Прыгай и выходи из Матрицы.">
+<meta property="og:title" content="YUGATNEO MATRIX RUNNER">
+<meta property="og:description" content="Прыгай через препятствия, войди в портал и на время получи суперпрыжок.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<title>YUGATNEO · MATRIX RUNNER</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--shade:#a9b3b1;--line:#3d4240;--green:#92ffad}
+*{box-sizing:border-box}
+html{background:#000}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#000;color:var(--ink);
+  font:16px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+button,a{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.shell{max-width:1110px;margin:auto;padding:clamp(12px,2.8vw,28px);
+  padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.12em;font-size:clamp(.85rem,2vw,1.07rem)}
+.brand span{color:#afb7b2;font-weight:400}
+.back{color:var(--shade);font-size:.81rem;text-decoration:none;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.9rem,5vw,3.5rem);letter-spacing:-.065em;line-height:1.07;margin:18px 0 8px}
+.lead{color:var(--shade);max-width:700px;font-size:clamp(.79rem,2vw,.98rem);margin:0 0 17px}
+.hud{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;
+  border:1px solid #3b3b3b;border-bottom:0;border-radius:15px 15px 0 0;padding:11px 16px;background:#080808}
+.hud-group{display:flex;gap:clamp(12px,3vw,31px);flex-wrap:wrap}
+.hud span{color:var(--shade);font-size:.76rem}
+.hud strong{font-size:clamp(.9rem,2.6vw,1.22rem);font-variant-numeric:tabular-nums}
+#power{color:var(--green)}
+.viewport{position:relative;border:1px solid #424242;overflow:hidden;background:#000;aspect-ratio:2/1;touch-action:manipulation}
+canvas{display:block;width:100%;height:100%;background:#000;touch-action:manipulation;object-fit:contain}
+.center-prompt{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;text-align:center;
+  padding:12px;background:linear-gradient(#0006,#000a);pointer-events:none}
+.center-prompt[hidden]{display:none}
+.prompt-box{border:1px solid #aaa;background:#050505e9;padding:19px 25px;max-width:410px}
+.prompt-box h2{font-size:clamp(1rem,3vw,1.7rem);letter-spacing:.04em;margin:0 0 7px}
+.prompt-box p{font-size:clamp(.75rem,2.5vw,.9rem);color:#dedede;margin:0}
+.prompt-box .accent{color:var(--green)}
+.action-row{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:10px;padding:13px 0}
+.action{min-height:53px;border:1px solid #767676;border-radius:10px;background:#101010;color:white;font-weight:750;letter-spacing:.04em;touch-action:manipulation}
+.action.primary{background:white;color:black;border-color:white}
+.action:hover{border-color:var(--green)}
+.fullscreen-top{margin-left:auto;min-height:42px;padding:8px 14px;border:1px solid var(--green);border-radius:8px;background:#080d09;color:var(--green);font-weight:800;letter-spacing:.04em;cursor:pointer}.fullscreen-top:hover{background:#102015}.fullscreen-top[aria-pressed=true]{background:var(--green);color:#000}@media(max-width:550px){.fullscreen-top{font-size:12px;padding:7px 9px}}
+
+.fullscreen-only{display:none}
+html:fullscreen,html:-webkit-full-screen{background:#000}
+html:fullscreen body,html:-webkit-full-screen body{height:100dvh;overflow:hidden}
+html:fullscreen .shell,html:-webkit-full-screen .shell{max-width:none;height:100dvh;display:flex;flex-direction:column;padding:10px 12px}
+html:fullscreen header,html:fullscreen h1,html:fullscreen .lead,html:fullscreen .notes,html:fullscreen footer,html:-webkit-full-screen header,html:-webkit-full-screen h1,html:-webkit-full-screen .lead,html:-webkit-full-screen .notes,html:-webkit-full-screen footer{display:none}
+html:fullscreen section[aria-label="Игровое поле"],html:-webkit-full-screen section[aria-label="Игровое поле"]{display:flex;flex:1;min-height:0;flex-direction:column}
+html:fullscreen .viewport,html:-webkit-full-screen .viewport{flex:1;min-height:0;aspect-ratio:auto}
+html:fullscreen .action-row,html:-webkit-full-screen .action-row{padding:10px 0 0}
+html:fullscreen .status,html:-webkit-full-screen .status{min-height:20px;margin:6px 0 0}
+html:fullscreen .fullscreen-only,html:-webkit-full-screen .fullscreen-only{display:block}
+@media(max-width:550px){.action-row{grid-template-columns:1fr 1fr 1fr 1fr}}
+@media (orientation:landscape) and (max-width:1100px){
+  /* Ordinary browser landscape: use the dynamic visible viewport, not Fullscreen API. */
+  html{width:100%;height:100%;overflow:hidden}
+  body{position:relative;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+  .shell{position:relative;inset:auto;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;max-width:none;display:block;overflow:hidden}
+  header,h1,.lead,.notes,footer{display:none!important}
+  section[aria-label="Игровое поле"]{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0}
+  .hud{position:absolute;z-index:3;top:max(4px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:nowrap;border:0;border-radius:0;padding:5px 8px;background:linear-gradient(180deg,rgba(0,0,0,.76),rgba(0,0,0,0));pointer-events:none}
+  .hud-group{gap:14px;flex-wrap:nowrap}
+  .hud span{font-size:.64rem}
+  .hud strong{font-size:.9rem}
+  .viewport{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;display:block;overflow:hidden;border:0}
+  .viewport canvas{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
+  .center-prompt{z-index:2}
+  .action-row{position:absolute;z-index:4;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0}
+  .action{min-height:clamp(42px,11vh,54px);padding:4px 3px;font-size:clamp(.65rem,1.9vw,.86rem);background:rgba(8,8,8,.84);backdrop-filter:blur(8px)}
+  .status,.fullscreen-only{display:none!important}
+  .rotate-overlay{display:none!important}
+}
+.rotate-overlay{display:none}
+.rotate-overlay__card{width:min(100%,360px);padding:28px 22px;border:1px solid #3d4240;border-radius:14px;background:#080808;text-align:center;box-shadow:0 18px 60px #000}
+.rotate-overlay__symbol{font-size:38px;line-height:1.2;color:var(--green)}
+.rotate-overlay__card h2{margin:12px 0 7px;font-size:1.2rem;letter-spacing:.04em}
+.rotate-overlay__card p{margin:0 0 18px;color:var(--shade);font-size:.84rem}
+.rotate-overlay__card .action{width:100%}
+@media (orientation:portrait) and (max-width:1100px){
+  .rotate-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:#000}
+}
+html.app-fullscreen,html.app-fullscreen body{height:100%;overflow:hidden}
+html.app-fullscreen body{position:fixed;inset:0}
+@media(max-width:1100px){html.app-fullscreen .shell{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden}}
+
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:12px 0 20px}
+.note{border:1px solid var(--line);padding:14px;border-radius:12px;background:#080808;font-size:.82rem;color:var(--shade)}
+.note strong{color:white}
+.note.matrix{border-color:#427853}
+.status{color:var(--shade);font-size:.82rem;min-height:25px}
+footer{font-size:.73rem;color:#7e8883;margin-top:18px}
+footer a{color:#bacbc1}
+@media(max-width:550px){.shell{padding-left:10px;padding-right:10px}.notes{grid-template-columns:1fr}.hud{padding:7px 9px}.hud-group{gap:12px}.hud span{font-size:.66rem}.action{min-height:57px}.prompt-box{padding:13px}.lead{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.center-prompt{background:#000c}}
+</style>
+<link rel="stylesheet" href="../assets/yugatneo-theme.css?v=1"></head>
+<body>
+<main class="shell">
+<header><div class="brand">YUGATNEO <span>/ GAMES / 01</span></div><a class="back" href="../index.html">♜ Шахматы</a><button class="fullscreen-top" id="fullscreenTop" type="button" aria-label="Открыть игру во весь экран">⛶ ПОЛНЫЙ ЭКРАН</button></header>
+<h1>MATRIX RUNNER<span style="color:#666">_</span></h1>
+<p class="lead">Чёрный мир. Белые линии. Перепрыгивай преграды. Попади в портал — и на 8 секунд увидишь матричный код, получишь высокий прыжок и второй прыжок в воздухе.</p>
+<section aria-label="Игровое поле">
+<div class="hud" aria-live="off">
+  <div class="hud-group"><div><span>ОЧКИ </span><strong id="score">00000</strong></div>
+  <div><span>РЕКОРД </span><strong id="best">00000</strong></div></div>
+  <div><span>РЕЖИМ </span><strong id="power">РЕАЛЬНОСТЬ</strong></div>
+</div>
+<div class="viewport" id="viewport">
+  <canvas id="game" width="960" height="480" tabindex="0" role="img" aria-label="Бегущий человечек. Препятствия на земле и порталы в воздухе. Коснись поля или нажми Пробел, чтобы прыгнуть."></canvas>
+  <div class="center-prompt" id="prompt">
+    <div class="prompt-box">
+      <h2 id="prompt-title">НАЧАТЬ ВЫХОД</h2>
+      <p id="prompt-detail">Нажми «Прыжок» или коснись поля. <span class="accent">Для портала нужно подпрыгнуть.</span></p>
+    </div>
+  </div>
+</div>
+<div class="action-row" aria-label="Управление">
+  <button class="action primary" id="jump" type="button" aria-label="Прыгнуть">↑ ПРЫЖОК</button>
+  <button class="action" id="pause" type="button" aria-label="Пауза или продолжить">Ⅱ ПАУЗА</button>
+  <button class="action" id="restart" type="button" aria-label="Начать заново">↻ ЗАНОВО</button>
+  <button class="action" id="fullscreen" type="button" aria-label="Открыть игру во весь экран">⛶ ПОЛНЫЙ ЭКРАН</button>
+</div>
+<p id="status" class="status" role="status" aria-live="polite">Готов к забегу. Управление: ↑, пробел, W или касание экрана.</p>
+<p class="fullscreen-only status">Полный экран активен. Нажмите «Выйти», Esc или кнопку браузера для возврата.</p>
+</section>
+<div class="notes">
+ <div class="note"><strong>ОБЫЧНЫЙ МИР</strong><div>Белые контуры на чёрном фоне. Держись подальше от препятствий. Портал находится над землёй — в него нужно впрыгнуть.</div></div>
+ <div class="note matrix"><strong>ВЫХОД ИЗ МАТРИЦЫ</strong><div>Мягкий поток зелёных символов без резких вспышек. Прыжок выше, плюс один дополнительный прыжок в воздухе. Бонус временный.</div></div>
+</div>
+<footer>© 2026 Югатн · YUGATNEO GAME · <a href="../LICENSE">MIT</a>. Игра работает без регистрации. На устройстве сохраняется только число рекорда. Через Telegram открывается по HTTPS-ссылке; для режима Telegram Mini App через бота нужна отдельная настройка.</footer>
+</main>
+<div class="rotate-overlay" id="rotateOverlay" role="dialog" aria-modal="true" aria-labelledby="rotateTitle">
+  <div class="rotate-overlay__card">
+    <div class="rotate-overlay__symbol" aria-hidden="true">⤾</div>
+    <h2 id="rotateTitle">ПОВЕРНИТЕ СМАРТФОН</h2>
+    <p>Игра автоматически подстроит игровое поле под горизонтальный экран. Пропорции персонажа и препятствий сохранятся.</p>
+    <button class="action primary" id="rotateFullscreen" type="button">⛶ ПОЛНЫЙ ЭКРАН</button>
+  </div>
+</div>
+<script src="./engine.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
