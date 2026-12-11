@@ -1,0 +1,8 @@
+node_modules/
+_site/
+dist/
+.DS_Store
+*.log
+tests/artifacts/
+__pycache__/
+.pytest_cache/

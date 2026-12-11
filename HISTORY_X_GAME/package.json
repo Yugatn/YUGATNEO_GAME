@@ -1,0 +1,22 @@
+{
+  "name": "syuzhet-x",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Сюжет Икс — модульная multi-HTML кампания с развилками реальностей",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check && node --test tests/*.test.mjs",
+    "build:site": "node tools/build.mjs --out _site",
+    "dev": "node tools/dev-server.mjs",
+    "test": "npm run check",
+    "test:e2e": "python3 tests/e2e_multihmtl.py",
+    "test:regression": "python3 tests/run_regression.py",
+    "test:story": "python3 tests/story_cure.py",
+    "test:mobile": "python3 tests/mobile_telegram.py",
+    "test:browser": "npm run test:e2e && npm run test:regression && npm run test:story && npm run test:mobile"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

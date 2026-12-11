@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05050c">
+<meta name="description" content="Сюжет Икс — карта взаимосвязанных HTML-эпизодов и параллельных реальностей">
+<title>Сюжет Икс · Карта реальностей</title>
+<link rel="stylesheet" href="<!--__ROOT__-->src/hub/hub.css">
+</head>
+<body>
+<div class="rain" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="hero">
+    <a class="back" href="<!--__ROOT__-->index.html">← ОСНОВНАЯ ИГРА</a>
+    <p class="eyebrow">СЮЖЕТ ИКС // МУЛЬТИ-HTML КАМПАНИЯ</p>
+    <h1>КАРТА<br><span>РЕАЛЬНОСТЕЙ</span></h1>
+    <p class="lead">Один герой. Разные жизни. Каждый эпизод — отдельный HTML на общем движке.<br>
+      Выбор сохраняется в общем поле и меняет доступные швы.</p>
+    <div class="status" id="saveStatus" aria-live="polite">ЧИТАЕМ ПОЛЕ…</div>
+  </header>
+
+  <section aria-labelledby="episodesTitle">
+    <div class="sectionHead">
+      <h2 id="episodesTitle">ЭПИЗОДЫ</h2>
+      <span>HTML ↔ ОБЩЕЕ СОСТОЯНИЕ</span>
+    </div>
+    <div class="grid" id="episodes"></div>
+  </section>
+
+  <section class="graph" aria-labelledby="graphTitle">
+    <div class="sectionHead">
+      <h2 id="graphTitle">ГРАФ ВЕТВЛЕНИЯ</h2>
+      <span>РАЗВИЛКИ · СЛИЯНИЯ · ВОЗВРАТЫ</span>
+    </div>
+    <div id="edges" class="edges"></div>
+  </section>
+
+  <section class="notes">
+    <h2>КАК ЧИТАТЬ ШВЫ</h2>
+    <p><b>Развилка</b> открывает соседнюю жизнь, <b>слияние</b> соединяет последствия без стирания различий,
+      <b>возврат</b> приносит память ветви в основную кампанию. Прямой deep link остаётся доступен для разработки и тестирования.</p>
+    <p class="muted">Локальный прогресс: <code>syuzhet_x_v1</code>, схема 2. Для переноса localStorage между HTML запускай сайт через HTTP, не через <code>file://</code>.</p>
+  </section>
+</main>
+<footer>СЮЖЕТ ИКС · СТАТИЧЕСКИЙ GITHUB PAGES · БЕЗ СЕРВЕРА И СБОРЩИКА ДЛЯ ИГРЫ</footer>
+<!--__CONFIG__-->
+<!--__SCRIPTS__-->
+</body>
+</html>

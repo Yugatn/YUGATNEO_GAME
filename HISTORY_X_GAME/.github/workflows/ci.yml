@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Проверить модули, граф и синхронность HTML
+        run: npm run check
+      - name: Собрать статический сайт
+        run: npm run build:site
+      - name: Проверить deep links в собранном сайте
+        run: node tests/check-site.mjs _site
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tests/requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Multi-HTML E2E
+        run: python3 tests/e2e_multihmtl.py
+      - name: Gameplay regression
+        run: python3 tests/run_regression.py
+      - name: Virus → Law → cure story regression
+        run: npm run test:story
+      - name: Telegram mobile rendering regression
+        run: npm run test:mobile
