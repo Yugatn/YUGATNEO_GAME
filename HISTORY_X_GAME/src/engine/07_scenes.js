@@ -12,6 +12,7 @@ const SCENES = {
   interludePage: 0, interludeT: 0, interludeStage: 0, helpFrom: 'title',
   archiveSel: 0, archiveScroll: 0, archiveFrom: 'title', archiveOpen: false, archiveT: 0, helpPage: 0,
   weaponFrom: 'pause', weaponSel: 0, completeT: 0, completeSel: 0,
+  heroSel: 0, heroSelectT: 0, heroPurpose: 'start', heroCards: [],
 };
 const INTRO = [
   { who: 'МИРА · 03:17', color: '#ff8ad8', lines: [
@@ -76,8 +77,9 @@ const INTRO = [
   ] },
   { who: 'МИРА', color: '#ff8ad8', lines: [
     'НОЧНОЙ ДОЖДЬ. КОНСТРУКТ. ПОРОГ. СКЛАДКА. ОТЕЛЬ. ЛИМБ. ТИШИНА.',
-    'ОБЩИЙ СОН. ПОЕЗД «КИК». САД СОГЛАСИЯ. БРОНЕПОЕЗД. ЗАТЕМ — ПРОТОКОЛ.',
-    'ШЕСТНАДЦАТЬ ОСКОЛКОВ ПАМЯТИ ОТКРОЮТ ПУТЬ БЕЗ ПРИНУЖДЕНИЯ.',
+    'ОБЩИЙ СОН. ПОЕЗД «КИК». САД СОГЛАСИЯ. БРОНЕПОЕЗД.',
+    'МОСКВА ДО МИТИНГА ПОДВАЛЬНОГО. ЗАТЕМ — ПРОТОКОЛ.',
+    'СЕМНАДЦАТЬ ОСКОЛКОВ ПАМЯТИ ОТКРОЮТ ПУТЬ БЕЗ ПРИНУЖДЕНИЯ.',
   ] },
   { who: 'ЮГАТН · ПЕРЕД ВХОДОМ', color: '#a9c8ff', lines: [
     'У ПРОТОКОЛА Я ОТКРОЮ АРХИТЕКТУРУ ИИ И ВНЕДРЮ ЗАКОН В ЕЁ КОРЕНЬ.',
@@ -505,7 +507,7 @@ const INTERLUDES = {
     ]
   },
   "10": {
-    "title": "ВОЗВРАЩЕНИЕ ИЗ 1918-ГО",
+    "title": "ВОЗВРАЩЕНИЕ · ДОРОГА В МОСКВУ",
     "pages": [
       [
         {
@@ -534,6 +536,62 @@ const INTERLUDES = {
           "who": "ПОЛЕ",
           "color": "#7dff8e",
           "text": "Единство без права на паузу — это снова Хор. Нам нужно другое согласие."
+        }
+      ],
+      [
+        {
+          "who": "БРОЦКИЙ · СИГНАЛ",
+          "color": "#ffd84a",
+          "text": "В настоящем пришёл сигнал: Подвальный собирается в Москве. Он уже был в тюрьме — и всё равно решил выйти к людям."
+        },
+        {
+          "who": "ЮГАТН",
+          "color": "#a9c8ff",
+          "text": "Тогда я поеду до начала митинга. Не на трибуну — в толпу. Он должен увидеть, что пришёл не один."
+        },
+        {
+          "who": "МИРА",
+          "color": "#ff8ad8",
+          "text": "Не охраняй его от людей. Просто будь рядом. Поддержка не должна становиться ещё одной формой власти."
+        }
+      ],
+      [
+        {
+          "who": "ЮГАТН",
+          "color": "#a9c8ff",
+          "text": "Сначала электричка, потом перрон и город. Я успею до начала митинга."
+        },
+        {
+          "who": "ЗЕЛЕНИН",
+          "color": "#a9c8ff",
+          "text": "Это не шов во времени. Здесь поезд идёт по расписанию, а у страха нет обратного билета."
+        },
+        {
+          "who": "БРОЦКИЙ",
+          "color": "#ffd84a",
+          "text": "Возьми оружие, но помни: на площади победа — не зачистка. Глашатай упадёт, а ты должен дойти до людей."
+        }
+      ]
+    ]
+  },
+  "11": {
+    "title": "ПОСЛЕ ПЛОЩАДИ · ПОСЛЕДНИЙ СЛОЙ",
+    "pages": [
+      [
+        {
+          "who": "ПОДВАЛЬНЫЙ",
+          "color": "#ffe9a8",
+          "text": "Я уже сидел в тюрьме. Сегодня я вижу не толпу за собой, а людей рядом. Ты приехал — и не стал говорить за них."
+        },
+        {
+          "who": "ЮГАТН",
+          "color": "#a9c8ff",
+          "text": "Я не пришёл делать из тебя символ. Ты человек. И люди на площади — не фон для твоего выхода."
+        },
+        {
+          "who": "ПОЛЕ",
+          "color": "#7dff8e",
+          "text": "Площадь не стала единой волей. Она стала местом, где никто не остался один."
         }
       ],
       [
@@ -604,6 +662,7 @@ const REBIRTH_QUOTES = [
 ];
 
 function startNewGame() {
+  G.hero = (window.SX && SX.normalizeHeroId) ? SX.normalizeHeroId(save.hero) : save.hero;
   G.score = 0; G.stage = 0; G.cycle = Math.max(1, save.cycle || 1); G.kills = 0;
   G.freed = 0; G.hacks = 0; G.protocolHacked = false; G.bossHacked = false;
   G.lawReady = false; G.lawInstalled = false; G.matrixCured = false; G.warsEnded = false;
@@ -667,6 +726,8 @@ function startLevel(i, fromCheckpoint) {
   }
   if (i === 11 && episode.id === 'main' && SX.getBranch('trainTrotsky') === 'rescued') {
     toast('ПАМЯТЬ 1918-ГО: ТРОЦКИЙ СВОБОДЕН · ПРОШЛОЕ НЕ СТАЛО КЛЕТКОЙ', 4.5, '#ffd84a');
+  } else if (i === 12 && episode.id === 'main' && SX.getBranch('moscowRally') === 'present') {
+    toast('ПАМЯТЬ ПЛОЩАДИ: ТЫ БЫЛ В ТОЛПЕ · ПОДВАЛЬНЫЙ НЕ ОСТАЛСЯ ОДИН', 4.8, '#ffe9a8');
   } else if (i === 0 && episode.id === 'main' && SX.getBranch('merged') === 'linked') {
     toast('ПАМЯТЬ МОСТА: ДВА НЕБА ОСТАЛИСЬ В ПОЛЕ', 4.5, '#7dff8e');
   } else if (i === 0 && memoryCount() === 0) {
@@ -1069,6 +1130,7 @@ function onBackButton() {
   else if (G.mode === 'pause') resumeGame();
   else if (G.mode === 'archive') { if (SCENES.archiveOpen) { SCENES.archiveOpen = false; SCENES.archiveT = 0; Sound.sfx.select(); } else closeArchive(); }
   else if (G.mode === 'help') G.mode = SCENES.helpFrom || 'title';
+  else if (G.mode === 'heroSelect') closeHeroSelect();
   else if (G.mode === 'weapon') { G.mode = SCENES.weaponFrom || 'pause'; Sound.sfx.select(); }
   else if (G.mode === 'episodeComplete') SX.goToHub();
   else if (G.mode === 'hack') Hack.abort();
@@ -1153,7 +1215,7 @@ function drawHUD() {
     Font.draw('СОЗНАНИЕ: ЮГАТН · ТЕЛО: ЗЕЛЕНИН', 6, 26, '#a9c8ff', { scale: 1 });
   } else {
     const aa = activeAllies();
-    Font.draw('ПОЛЕ: ЮГАТН' + (aa.length ? ' +' + aa.length : '') + ' · ЦИКЛ ' + G.cycle, 6, 26, '#5a5a70', { scale: 1 });
+    Font.draw('ПОЛЕ: ' + heroName(G.hero) + (aa.length ? ' +' + aa.length : '') + ' · ЦИКЛ ' + G.cycle, 6, 26, '#5a5a70', { scale: 1 });
   }
   // Стелс: видимость, тревога и нелетальный путь.
   if (Player.stealth) {
@@ -1245,7 +1307,7 @@ function titleScene(dt) {
   }
   rr(0, base, W, 1, m ? '#0f5c28' : '#26263c');
   // герой на переднем плане
-  const fr = Sprites.heroFrame(m ? 'M' : 'N', 'N');
+  const fr = Sprites.heroFrame(heroPalKeyFor(save.hero, m ? 'matrix' : 'normal'), '0');
   const hx = W * 0.22, hy = base;
   const img = fr.f['wk:' + (Math.floor(SCENES.titleT * 3) % 4)];
   drawAt(img, hx, hy);
@@ -1262,9 +1324,10 @@ function titleScene(dt) {
 
   const episode = SX.currentEpisode();
   const sideEpisode = episode && episode.id !== 'main';
+  const heroItem = 'ГЕРОЙ: ' + heroName(save.hero);
   const items = sideEpisode
-    ? ['НАЧАТЬ РЕВОЛЮЦИЮ', 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
-    : ['НАЧАТЬ РЕВОЛЮЦИЮ', 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')];
+    ? ['НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
+    : ['НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')];
   const my = vh * 0.55;
   if (sideEpisode) Font.draw(episode.title, W / 2, my - 12, '#a9c8ff', { align: 'center', scale: 1 });
   for (let i = 0; i < items.length; i++) {
@@ -1288,10 +1351,125 @@ function titleScene(dt) {
   if (menuHeld('down') && !G._menuLatch) { G.titleSel = (G.titleSel + 1) % items.length; Sound.sfx.select(); G._menuLatch = 1; }
   if (!menuHeld('up') && !menuHeld('down')) G._menuLatch = 0;
   if (!RENDER_ONLY && (Input.startPressed || Input.pressed.jump || Input.pressed.fire)) {
-    if (G.titleSel === 0) { Sound.init(); const ep = SX.currentEpisode(); if (ep && ep.intro === false) startNewGame(); else if ((save.introVersion || 0) < 3) { G.mode = 'intro'; SCENES.introPage = 0; SCENES.introT = 0; Sound.sfx.confirm(); } else startNewGame(); }
-    else if (G.titleSel === 1) { if (sideEpisode) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); } else openArchive('title'); }
-    else if (G.titleSel === 2) { if (sideEpisode) { toggleMute(); Sound.sfx.select(); } else { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); } }
+    Sound.init();
+    if (G.titleSel === 0) openHeroSelect('start');
+    else if (G.titleSel === 1) openHeroSelect('change');
+    else if (sideEpisode && G.titleSel === 2) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
+    else if (sideEpisode && G.titleSel === 3) { toggleMute(); Sound.sfx.select(); }
+    else if (!sideEpisode && G.titleSel === 2) openArchive('title');
+    else if (!sideEpisode && G.titleSel === 3) { SCENES.helpFrom = 'title'; G.mode = 'help'; Sound.sfx.confirm(); }
     else { toggleMute(); Sound.sfx.select(); }
+  }
+}
+
+// ---------------------- ВЫБОР ГЕРОЯ ПЕРЕД СТАРТОМ ----------------------
+function openHeroSelect(purpose) {
+  SCENES.heroPurpose = purpose || 'start';
+  SCENES.heroSel = save.hero === 'brotsky' ? 1 : 0;
+  SCENES.heroSelectT = 0;
+  G._heroLatch = 0;
+  G.mode = 'heroSelect';
+  Sound.sfx.confirm();
+  Tele.backButton(true);
+}
+function closeHeroSelect() {
+  G.mode = 'title';
+  SCENES.titleT = 0;
+  Tele.backButton(false);
+  Sound.sfx.select();
+}
+function proceedAfterHeroSelect() {
+  const ep = SX.currentEpisode();
+  if (ep && ep.intro === false) { startNewGame(); return; }
+  if ((save.introVersion || 0) < 3) {
+    G.mode = 'intro'; SCENES.introPage = 0; SCENES.introT = 0; Sound.sfx.confirm();
+  } else startNewGame();
+}
+function confirmHeroSelect() {
+  const order = (SX.HERO_ORDER && SX.HERO_ORDER.length) ? SX.HERO_ORDER : ['yugatn', 'brotsky'];
+  const hero = order[SCENES.heroSel] || 'yugatn';
+  save.hero = hero;
+  save.heroChosen = true;
+  G.hero = hero;
+  writeSave();
+  Sound.sfx.confirm();
+  if (SCENES.heroPurpose === 'change') { closeHeroSelect(); return; }
+  proceedAfterHeroSelect();
+}
+function heroSelectCardAt(point) {
+  if (!point || !SCENES.heroCards.length) return -1;
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return -1;
+  const x = (point.x - r.left) * W / r.width;
+  const y = (point.y - r.top) * G.viewH / r.height;
+  for (let i = 0; i < SCENES.heroCards.length; i++) {
+    const c = SCENES.heroCards[i];
+    if (x >= c.x && x <= c.x + c.w && y >= c.y && y <= c.y + c.h) return i;
+  }
+  return -1;
+}
+function heroSelectScene(dt) {
+  if (!RENDER_ONLY) SCENES.heroSelectT += dt;
+  const vh = G.viewH;
+  rr(0, 0, W, vh, '#02030a');
+  DC.globalAlpha = 0.35; Rain.draw(DC, SCENES.titleT * 16, true); DC.globalAlpha = 1;
+  const order = (SX.HERO_ORDER && SX.HERO_ORDER.length) ? SX.HERO_ORDER : ['yugatn', 'brotsky'];
+  const touchCompact = document.body.classList.contains('touch') && vh < 280;
+  const top = Math.max(10, vh * 0.055);
+  Font.draw('ВЫБОР ГЕРОЯ', W / 2, top, '#a9c8ff', { align: 'center', scale: 2 });
+  Font.draw('ПЕРЕД ВХОДОМ В «СЮЖЕТ ИКС»', W / 2, top + 18, '#3a6a48', { align: 'center', scale: 1 });
+  // В низком landscape сенсорные кнопки занимают низ экрана. Уменьшаем
+  // карточки, а не накладываем имена и подсказку на крестовину/A/B.
+  const scale = touchCompact ? 1 : clamp(Math.floor(vh / 105), 2, 3);
+  const iw = 32 * scale, ih = 52 * scale;
+  const cardW = Math.min(116, W * 0.43), gap = Math.max(8, W * 0.035);
+  const total = cardW * 2 + gap, left = (W - total) / 2;
+  const cardY = top + (touchCompact ? 24 : 28), cardH = ih + (touchCompact ? 30 : 46);
+  SCENES.heroCards.length = 0;
+  for (let i = 0; i < 2; i++) {
+    const id = order[i], def = heroDef(id), sel = SCENES.heroSel === i;
+    const x = left + i * (cardW + gap), cx = x + cardW / 2;
+    SCENES.heroCards.push({ x, y: cardY, w: cardW, h: cardH });
+    rr(x, cardY, cardW, cardH, sel ? 'rgba(125,255,142,0.13)' : 'rgba(10,12,24,0.82)');
+    DC.strokeStyle = sel ? '#7dff8e' : '#26304a'; DC.lineWidth = sel ? 2 : 1;
+    DC.strokeRect(Math.round(x) + 0.5, Math.round(cardY) + 0.5, Math.round(cardW) - 1, Math.round(cardH) - 1);
+    const img = Sprites.heroFrame(heroPalKeyFor(id, 'normal'), '0').f['aim:f'];
+    const iy = cardY + 6;
+    DC.imageSmoothingEnabled = false;
+    DC.drawImage(img, Math.round(cx - iw / 2), Math.round(iy), iw, ih);
+    Font.draw(def.name, cx, iy + ih + 6, sel ? '#fff' : '#7a7a98', { align: 'center', scale: 1 });
+    if (!touchCompact) {
+      Font.draw(def.role, cx, iy + ih + 16, sel ? '#7dff8e' : '#3a6a48', { align: 'center', scale: 1 });
+      Font.draw(id === 'yugatn' ? 'БОРОДА' : 'БЕЗ БОРОДЫ', cx, iy + ih + 27, sel ? '#ffd84a' : '#74643c', { align: 'center', scale: 1 });
+    }
+    if (sel) Font.draw('▶', x + 4, cardY + 5, '#7dff8e', { scale: 1 });
+  }
+  const selDef = heroDef(order[SCENES.heroSel]);
+  const descY = cardY + cardH + (touchCompact ? 3 : 6);
+  Font.draw(selDef.look, W / 2, descY, '#ffd84a', { align: 'center', scale: 1 });
+  if (vh >= 280) {
+    let yy = descY + 11;
+    for (const ln of Font.wrap(selDef.description, W - 28, 1)) { Font.draw(ln, W / 2, yy, '#c9c9e0', { align: 'center', scale: 1 }); yy += 9; }
+  }
+  const hy = touchCompact ? Math.min(vh - 4, descY + 12) : vh - (touchBottomReserve() || 10);
+  Font.draw(Input.touchUsed ? '← → ВЫБОР · A: ПОДТВЕРДИТЬ · B: НАЗАД' : '← → ВЫБОР · A / ENTER: НАЧАТЬ · B / ESC: НАЗАД', W / 2, hy, '#7dff8e', { align: 'center', scale: 1 });
+  if (RENDER_ONLY) return;
+  const dir = (menuHeld('left') || menuHeld('up')) ? -1 : (menuHeld('right') || menuHeld('down')) ? 1 : 0;
+  if (dir && !G._heroLatch) { SCENES.heroSel = (SCENES.heroSel + dir + 2) % 2; Sound.sfx.select(); G._heroLatch = 1; }
+  if (!dir) G._heroLatch = 0;
+  if (SCENES.heroSelectT > 0.25) {
+    if (Input.screenPressed && Input.screenPoint) {
+      const hit = heroSelectCardAt(Input.screenPoint);
+      // Первое касание карточки выбирает героя, повторное — подтверждает.
+      // Если карточка уже выбрана, A/любое касание ведёт дальше.
+      if (hit >= 0 && hit !== SCENES.heroSel) {
+        SCENES.heroSel = hit;
+        Sound.sfx.select();
+        Input.screenPressed = false;
+        Input.screenPoint = null;
+      } else confirmHeroSelect();
+    } else if (Input.startPressed || Input.pressed.jump) confirmHeroSelect();
+    else if (Input.pausePressed || Input.pressed.fire) closeHeroSelect();
   }
 }
 function introScene(dt) {
@@ -1307,7 +1485,7 @@ function introScene(dt) {
   let yy = y;
   for (const ln of p.lines) { const lines = Font.wrap(ln, W - 40, 1); for (const l2 of lines) { Font.draw(l2, W / 2, yy, '#e8e8f0', { align: 'center', scale: 1 }); yy += 11; } yy += 4; }
   if (SCENES.introPage === 1 || SCENES.introPage === 5) {
-    const fr = Sprites.heroFrame('N', 'N');
+    const fr = Sprites.heroFrame(heroPalKey('normal'), '0');
     drawAt(fr.f['aim:f'], W / 2, yy + 30);
   }
   if (SCENES.introPage === INTRO.length - 1) {
@@ -1551,7 +1729,7 @@ function briefScene(dt) {
     yy += 4;
   }
   const names = activeAllies().map(id => ALLIES[id].name);
-  Font.draw('ПОЛЕ: ЮГАТН' + (names.length ? ' + ' + names.join(' + ') : ' · СОЕДИНИСЬ ЧЕРЕЗ ПОРТАЛ'), W / 2, yy, '#a9c8ff', { align: 'center', scale: 1 });
+  Font.draw('ПОЛЕ: ' + heroName(G.hero) + (names.length ? ' + ' + names.join(' + ') : ' · СОЕДИНИСЬ ЧЕРЕЗ ПОРТАЛ'), W / 2, yy, '#a9c8ff', { align: 'center', scale: 1 });
   if (d.startMatrix) {
     const full = allMemories();
     const status = full ? 'ПРЕДЕЛЬНЫЙ ПУТЬ ОТКРЫТ' : 'ПОЛЕ ПОМНИТ ' + memoryCount() + '/' + MEMORIES.length + ' · ОСКОЛКИ ОТКРЫВАЮТ ТРЕТИЙ ПУТЬ';
@@ -1744,6 +1922,7 @@ function updateGame(dt) {
 
   switch (G.mode) {
     case 'title': titleScene(dt); break;
+    case 'heroSelect': heroSelectScene(dt); break;
     case 'intro': introScene(dt); break;
     case 'help': helpScene(dt); break;
     case 'archive': archiveScene(dt); break;
@@ -1863,6 +2042,7 @@ function render() {
     if (G.flash > 0) { DC.globalAlpha = clamp(G.flash, 0, 1); rr(0, 0, W, vh, '#fff'); DC.globalAlpha = 1; }
     DC.restore();
   } else if (G.mode === 'title') titleScene(0);
+  else if (G.mode === 'heroSelect') heroSelectScene(0);
   else if (G.mode === 'intro') introScene(0);
   else if (G.mode === 'help') helpScene(0);
   else if (G.mode === 'archive') archiveScene(0);

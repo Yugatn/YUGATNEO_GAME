@@ -7,7 +7,7 @@ const G = {
   wave: 100, waveAnim: 0, timeCd: 0, kills: 0, bossDefeated: false, pauseSel: 0, titleSel: 0,
   toast: [], pops: [], trans: null, transmission: null, transQueue: [], rebornPending: false,
   nukeTimer: 0, rebirthReason: '', endingType: 'peace', choiceSel: 0,
-  checkpoint: null, timeFlow: 1, playerAction: false, identity: 'yugatn',
+  checkpoint: null, timeFlow: 1, playerAction: false, identity: 'yugatn', hero: 'yugatn',
   lawReady: false, lawInstalled: false, matrixCured: false, warsEnded: false,
   virusIntegrity: 100, lawT: 0, lawPhase: 0,
 };
@@ -48,7 +48,7 @@ function say(who, text, color = '#a9c8ff', dur = 5, priority = 0) {
 const Input = {
   held: { left: 0, right: 0, up: 0, down: 0, jump: 0, fire: 0, x: 0, hack: 0, stealth: 0, holster: 0, weapon: 0, wprev: 0, wnext: 0, phone: 0 },
   pressed: { left: 0, right: 0, up: 0, down: 0, jump: 0, fire: 0, x: 0, time: 0, hack: 0, stealth: 0, holster: 0, weapon: 0, wprev: 0, wnext: 0, phone: 0 },
-  startPressed: false, selectPressed: false, pausePressed: false, screenPressed: false,
+  startPressed: false, selectPressed: false, pausePressed: false, screenPressed: false, screenPoint: null,
   touchUsed: false,
   keyMap: {
     ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
@@ -126,7 +126,7 @@ const Input = {
         changed = releaseTouch(t.identifier) || changed;
         if (!keys.length) {
           if (t.target && t.target.dataset && t.target.dataset.btn) this.pressButton(t.target.dataset.btn);
-          else { this.screenPressed = true; this.touchUsed = true; Sound.init(); changed = true; }
+          else { this.screenPressed = true; this.screenPoint = { x: t.clientX, y: t.clientY }; this.touchUsed = true; Sound.init(); changed = true; }
           continue;
         }
         if (keys.length === 1 && (keys[0] === 'time' || keys[0] === 'start' || keys[0] === 'select' || keys[0] === 'weapon' || keys[0] === 'stealth' || keys[0] === 'holster' || keys[0] === 'hack' || keys[0] === 'phone')) {
@@ -159,7 +159,7 @@ const Input = {
     // мышь для десктопа: кнопки кликаются, клик по экрану — как касание.
     app.addEventListener('mousedown', e => {
       if (e.target.dataset && e.target.dataset.btn) this.pressButton(e.target.dataset.btn);
-      else this.screenPressed = true;
+      else { this.screenPressed = true; this.screenPoint = { x: e.clientX, y: e.clientY }; }
     });
   },
   pressButton(name) {
@@ -173,7 +173,7 @@ const Input = {
     else if (name === 'hack') { this.pressed.hack = 1; refreshButtons(); }
     else if (name === 'phone') { this.pressed.phone = 1; refreshButtons(); }
   },
-  clearPressed() { for (const k in this.pressed) this.pressed[k] = 0; this.startPressed = false; this.selectPressed = false; this.pausePressed = false; this.screenPressed = false; },
+  clearPressed() { for (const k in this.pressed) this.pressed[k] = 0; this.startPressed = false; this.selectPressed = false; this.pausePressed = false; this.screenPressed = false; this.screenPoint = null; },
 };
 
 // ---------------------- ИГРОК ----------------------
@@ -381,7 +381,7 @@ const Player = {
   },
   muzzleLocal(frameName) {
     const vw = this.visualWeapon();
-    const key = (G.matrix ? 'M' : (G.identity === 'zelenin' ? 'Z' : 'N')) + ':' + vw;
+    const key = (G.identity === 'zelenin' ? 'Z' : heroPalKey(G.matrix ? 'matrix' : 'normal')) + ':' + vw;
     const fr = Sprites.hero[key] || Sprites.hero['N:N'];
     let name = frameName || this.frameName();
     if (!fr.m[name]) name = 'aim:' + this.aim;
@@ -480,9 +480,9 @@ const Player = {
   },
   draw() {
     if (this.dead && this.deadT > 1.2) return;
-    let img, key = G.matrix ? 'M' : (G.identity === 'zelenin' ? 'Z' : 'N');
-    if (this.invuln > 0 && Math.floor(this.invuln * 16) % 2 === 0 && !this.dead) key = 'F';
-    if (this.barrier > 0 && Math.floor(this.barrier * 12) % 2 === 0) key = 'B';
+    let img, key = G.identity === 'zelenin' ? 'Z' : heroPalKey(G.matrix ? 'matrix' : 'normal');
+    if (this.invuln > 0 && Math.floor(this.invuln * 16) % 2 === 0 && !this.dead) key = G.identity === 'zelenin' ? 'F' : heroPalKey('flash');
+    if (this.barrier > 0 && Math.floor(this.barrier * 12) % 2 === 0) key = G.identity === 'zelenin' ? 'B' : heroPalKey('barrier');
     const fr = Sprites.heroFrame(key, this.visualWeapon());
     let name = this.frameName();
     if (!fr.f[name]) name = this.onGround ? 'aim:f' : 'jmp:f';

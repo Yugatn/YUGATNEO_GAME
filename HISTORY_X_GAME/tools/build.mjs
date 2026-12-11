@@ -136,6 +136,7 @@ function commonScripts(prefix) {
   const list = [
     'src/runtime/sx.js',
     rel(storyFile),
+    'src/content/heroes.js',
     ...episodeFiles.map(rel),
     rel(campaignFile),
   ];

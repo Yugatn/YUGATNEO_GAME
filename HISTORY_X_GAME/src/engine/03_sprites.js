@@ -80,14 +80,32 @@ const Sprites = {
     // вторая нога (передняя)
     bone(g, 4, -10, rr2.x, rr2.y - 4, 3.8, P.pants, null); bone(g, rr2.x, rr2.y - 4, rf.x, rf.y - 1, 3.2, P.pants, null);
     g.fillStyle = P.shoe; g.fillRect(Math.round(rf.x - 2), Math.round(rf.y - 2), 5, 2);
-    // голова: волосы, борода, очки
+    // Голова. Югатн и БРОцкий различаются силуэтом, а не только цветом:
+    // у обоих круглые очки, у Югатна — борода, у БРОцкого бороды нет.
+    const look = o.look || 'yugatn';
     g.fillStyle = P.hair; g.fillRect(0, hy, 8, 2);
     g.fillStyle = P.hairHi; g.fillRect(1, hy + 1, 5, 1);
     g.fillStyle = P.skin; g.fillRect(1, hy + 2, 7, 4); g.fillRect(7, hy + 3, 2, 1);
     g.fillStyle = P.skinSh; g.fillRect(1, hy + 5, 7, 1);
-    g.fillStyle = P.beard; g.fillRect(1, hy + 4, 3, 3); g.fillRect(2, hy + 6, 2, 2);   // борода
+    if (look === 'yugatn') {
+      g.fillStyle = P.beard; g.fillRect(1, hy + 4, 3, 3); g.fillRect(2, hy + 6, 2, 2);
+      g.fillRect(6, hy + 5, 3, 2); g.fillRect(3, hy + 7, 5, 1);
+    } else if (look === 'brotsky') {
+      // Чистое лицо: только рот и лёгкая тень подбородка.
+      g.fillStyle = P.skinSh; g.fillRect(5, hy + 5, 3, 1);
+      g.fillStyle = P.beard; g.fillRect(6, hy + 6, 2, 1);
+    } else {
+      g.fillStyle = P.beard; g.fillRect(1, hy + 4, 3, 3); g.fillRect(2, hy + 6, 2, 2);
+    }
     if (faceUp) {
       g.fillStyle = P.hair; g.fillRect(1, hy + 1, 7, 3);
+    } else if (look === 'yugatn' || look === 'brotsky') {
+      // Два круглых стекла в пиксельной оправе.
+      pcircle(g, 2, hy + 3, 2, P.lens);
+      pcircle(g, 6, hy + 3, 2, P.lens);
+      g.fillStyle = P.lens; g.fillRect(4, hy + 2, 1, 1);
+      g.fillStyle = P.glint; g.fillRect(2, hy + 2, 1, 1); g.fillRect(6, hy + 2, 1, 1);
+      g.fillStyle = P.hair; g.fillRect(0, hy + 3, 1, 1);
     } else {
       g.fillStyle = P.lens; g.fillRect(3, hy + 2, 3, 2); g.fillRect(4, hy + 1, 2, 1); g.fillRect(4, hy + 4, 2, 1);
       g.fillStyle = P.glint; g.fillRect(5, hy + 2, 1, 1);
@@ -130,23 +148,28 @@ const Sprites = {
   },
 
   buildHero() {
-    for (const palN of [['N', PN], ['M', PH], ['F', PF], ['B', PB], ['Z', PZ]]) {
-      const P = palN[1], key = palN[0];
+    const sets = [
+      ['N', PN, 'yugatn'], ['M', PH, 'yugatn'], ['F', PF, 'yugatn'], ['B', PB, 'yugatn'],
+      ['R', PBR, 'brotsky'], ['S', PBM, 'brotsky'], ['T', PBF, 'brotsky'], ['U', PBB, 'brotsky'],
+      ['Z', PZ, 'zelenin'],
+    ];
+    for (const palN of sets) {
+      const P = palN[1], key = palN[0], look = palN[2];
       for (const w of Object.keys(WEAPONS).concat(['0'])) {
         const frames = {}, muzzles = {};
         for (const aid of ['f', 'u', 'du', 'dd', 'ddown']) {
           const img = mkCanvas(SW, SH), g = g2d(img);
-          const mu = this.drawHero(g, { pal: P, pose: 'stand', aim: aid, weapon: w });
+          const mu = this.drawHero(g, { pal: P, look, pose: 'stand', aim: aid, weapon: w });
           frames['aim:' + aid] = img; muzzles['aim:' + aid] = mu ? { x: mu.tx, y: mu.ty } : null;
         }
         for (let f = 0; f < 4; f++) {
           const img = mkCanvas(SW, SH), g = g2d(img);
-          const mu = this.drawHero(g, { pal: P, pose: 'walk', f, aim: 'f', weapon: w });
+          const mu = this.drawHero(g, { pal: P, look, pose: 'walk', f, aim: 'f', weapon: w });
           frames['wk:' + f] = img; muzzles['wk:' + f] = mu ? { x: mu.tx, y: mu.ty } : null;
         }
         for (const ps of ['crouch', 'up', 'die']) {
           const img = mkCanvas(SW, SH), g = g2d(img);
-          const mu = this.drawHero(g, { pal: P, pose: ps, aim: 'f', weapon: w });
+          const mu = this.drawHero(g, { pal: P, look, pose: ps, aim: 'f', weapon: w });
           frames[ps] = img;
           muzzles[ps] = mu ? { x: mu.tx, y: mu.ty } : { x: 10, y: -6 };
         }
@@ -155,7 +178,7 @@ const Sprites = {
         // рисовалась горизонтальная пушка, хотя пуля летела вверх/вниз.
         for (const aid of ['f', 'u', 'du', 'dd', 'ddown']) {
           const img = mkCanvas(SW, SH), g = g2d(img);
-          const mu = this.drawHero(g, { pal: P, pose: 'jmp', aim: aid, weapon: w });
+          const mu = this.drawHero(g, { pal: P, look, pose: 'jmp', aim: aid, weapon: w });
           frames['jmp:' + aid] = img;
           muzzles['jmp:' + aid] = mu ? { x: mu.tx, y: mu.ty } : { x: 10, y: -6 };
         }

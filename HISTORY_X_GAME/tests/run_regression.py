@@ -15,6 +15,7 @@ TESTS = [
     'test_finales.py',
     'test_aim_alignment.py',
     'test_trotsky_train.py',
+    'test_heroes_moscow.py',
 ]
 failed = []
 for name in TESTS:

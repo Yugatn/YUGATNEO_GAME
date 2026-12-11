@@ -15,6 +15,7 @@ function context() {
 function loadRegistry() {
   const ctx = context();
   vm.runInContext(read('src/runtime/sx.js'), ctx);
+  vm.runInContext(read('src/content/heroes.js'), ctx);
   for (const group of ['main', 'rifts']) {
     const dir = path.join(ROOT, 'src/content/levels', group);
     for (const name of fs.readdirSync(dir).sort()) vm.runInContext(read('src/content/levels/' + group + '/' + name), ctx);
@@ -46,8 +47,32 @@ test('armored train contains the complete Zelenin/books/phone/Trotsky path', () 
   assert.equal(train.rescue.name, 'ТРОЦКИЙ');
   assert.equal(train.boss.style, 'commissar');
   const main = ctx.SX.getEpisode('main');
-  assert.equal(main.levels[main.levels.length - 2], 'main-12');
+  assert.equal(main.levels[main.levels.length - 3], 'main-12');
+  assert.equal(main.levels[main.levels.length - 2], 'main-13');
   assert.equal(main.levels[main.levels.length - 1], 'main-11');
+});
+
+test('Moscow level is a playable trip and ends in crowd presence', () => {
+  const ctx = loadRegistry();
+  const level = ctx.SX.levels.get('main-13');
+  assert.equal(level.theme, 'moscow');
+  assert.ok(level.travel.speed > 0);
+  assert.equal(level.rally.name, 'ПЛОЩАДЬ ПОДВАЛЬНОГО');
+  assert.equal(level.boss.style, 'herald');
+  assert.ok(level.grounds.length >= 8);
+  assert.ok(level.beats.some(b => b.who.startsWith('ПОДВАЛЬНЫЙ')));
+});
+
+test('hero selection has the required silhouettes and is included in every page', () => {
+  const ctx = loadRegistry();
+  assert.deepEqual(Array.from(ctx.SX.HERO_ORDER), ['yugatn', 'brotsky']);
+  assert.match(ctx.SX.HEROES.yugatn.look, /БОРОДА/);
+  assert.match(ctx.SX.HEROES.brotsky.look, /БЕЗ БОРОДЫ/);
+  for (const id of ctx.SX.episodeIds()) {
+    const html = read(ctx.SX.getEpisode(id).url);
+    assert.ok(html.includes('src/content/heroes.js'), id + ': нет выбора героя');
+    assert.ok(html.includes('src/engine/04d_moscow.js') || id !== 'main', id + ': нет механики Москвы');
+  }
 });
 
 test('opening regression remains fixed in content', () => {

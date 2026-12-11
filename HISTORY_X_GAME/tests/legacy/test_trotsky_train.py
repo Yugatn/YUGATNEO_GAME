@@ -17,7 +17,7 @@ with sync_playwright() as p:
     page.on('console',lambda m:errs.append('CON: '+m.text) if m.type=='error' else None)
     page.goto(URL); page.wait_for_timeout(900)
     stage=page.evaluate("LEVELS.findIndex(l=>l.id==='main-12')")
-    ck('train level is registered before the final', stage==10 and page.evaluate('LEVELS.length')==12, str(stage))
+    ck('train level is registered before Moscow and the final', stage==10 and page.evaluate('LEVELS.length')==13, str(stage))
     page.evaluate('startLevel(%d); G.mode="play"; __SX.god();' % stage)
     page.wait_for_timeout(200)
     data=page.evaluate("""() => ({
@@ -148,10 +148,12 @@ with sync_playwright() as p:
       advanceAfterLevel();
       const title=INTERLUDES[10].title;
       startLevel(11); G.mode='play';
-      return {mode:G.mode, title, stage:G.stage, final:!!Level.def.final,
-        memory:G.toast.some(t=>t.text.includes('ПАМЯТЬ 1918-ГО'))};
+      const moscow=Level.def.id;
+      const memory=G.toast.some(t=>t.text.includes('ПАМЯТЬ 1918-ГО'));
+      startLevel(12); G.mode='play';
+      return {mode:G.mode, title, stage:G.stage, moscow, final:!!Level.def.final, memory};
     }""")
-    ck('rescue returns to present and opens final level', transition['title']=='ВОЗВРАЩЕНИЕ ИЗ 1918-ГО' and transition['stage']==11 and transition['final'] and transition['memory'], json.dumps(transition,ensure_ascii=False))
+    ck('rescue returns to present and opens Moscow before the final', transition['title']=='ВОЗВРАЩЕНИЕ · ДОРОГА В МОСКВУ' and transition['moscow']=='main-13' and transition['stage']==12 and transition['final'], json.dumps(transition,ensure_ascii=False))
 
     # Touch: отдельная кнопка телефона доступна, не перекрывает панель и звонит.
     touch=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=2)

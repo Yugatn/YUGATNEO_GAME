@@ -36,11 +36,15 @@
     merged: "linked",
     trainCall: "done",
     trainTrotsky: "rescued",
+    moscowRally: "present",
+    podvalny: "supported",
     law: "installed",
     matrix: "cured",
     wars: "ended"
   },
-  lastEpisode: "echo-a"
+  lastEpisode: "echo-a",
+  hero: "yugatn",
+  heroChosen: true
 }
 ```
 
@@ -54,10 +58,11 @@
 2. отсутствующие `episodes`, `branches`, `lastEpisode` создаются;
 3. `schema` поднимается до 2;
 4. `best`, `memories`, `weapons`, `freed`, `hacks` не обнуляются;
-5. `normalizeCureState()` / `SX.isCuredSave()` восстанавливают причинную цепочку:
+5. `normalizeHeroState()` приводит `hero` к `yugatn`/`brotsky`, а `heroChosen` — к boolean; старый save без выбора получает Югатна;
+6. `normalizeCureState()` / `SX.isCuredSave()` восстанавливают причинную цепочку:
    внедрённый Закон означает исцелённую Матрицу и оконченные войны, а
    повреждённые независимые флаги не могут показать мир без лекарства;
-6. старое мирное сохранение (`peace`, `trueEnding` или `liberated` без новых
+7. старое мирное сохранение (`peace`, `trueEnding` или `liberated` без новых
    полей) мигрирует в исцелённую Матрицу. Движок сохраняет это при загрузке,
    а хаб использует ту же проверку и показывает конец войн.
 
@@ -82,6 +87,7 @@ SX.isEpisodeAvailable('echo-b');
 ## Правила совместимости
 
 - Не удаляйте старые ключи при добавлении новой ветки.
+- `hero` не меняет канон: при любом выборе лекарство остаётся лекарством Югатна, но визуальный главный герой и его силуэт выбираются игроком.
 - Используйте простые JSON-значения: строки, числа, boolean, массивы и объекты.
 - Не кладите в `branches` временные боевые данные.
 - Не выставляйте `matrixCured` или `warsEnded` отдельно от `lawInstalled`:

@@ -14,6 +14,7 @@
   SX.VERSION = '2.0.0';
   SX.SAVE_SCHEMA = 2;
   SX.SAVE_KEY = 'syuzhet_x_v1';
+  SX.normalizeHeroId = function (value) { return value === 'brotsky' ? 'brotsky' : 'yugatn'; };
 
   function object(value) {
     return value && typeof value === 'object' && !Array.isArray(value) ? value : {};

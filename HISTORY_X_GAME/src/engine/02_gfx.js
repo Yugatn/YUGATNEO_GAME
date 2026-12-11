@@ -174,6 +174,22 @@ Object.assign(PM, { lens: '#001a06', glint: '#e8ffe8', eb: '#d8ffd8', ebHi: '#ff
 Object.assign(PH, { lens: '#000a02', glint: '#ffffff' });
 Object.assign(PA, { agGlass: '#001505' });
 Object.assign(PZ, { hair: '#17243f', hairHi: '#36528a', beard: '#1a2742', jacket: '#202d52', jacketHi: '#425a96', pants: '#1a2442', pantsHi: '#334a7c', glint: '#e8f2ff' });
+// БРОцкий: те же круглые солнцезащитные очки, но без бороды.
+// Отдельные наборы кадров нужны, чтобы внешность не менялась в Матрице,
+// при попадании и под барьером.
+const PBR = {}, PBM = {}, PBF = {}, PBB = {};
+for (const k in PN) {
+  PBR[k] = PN[k];
+  PBM[k] = toMatrix(PN[k]);
+  PBF[k] = '#ffffff';
+  PBB[k] = mixHex(PN[k], '#7ae8ff', 0.55);
+}
+Object.assign(PBR, {
+  hair: '#101014', hairHi: '#363642', skin: '#e0a176', skinSh: '#ad6c4b', beard: '#15100f',
+  shirt: '#e7dcc4', shirtSh: '#b7aa90', jacket: '#423524', jacketHi: '#76603d',
+  pants: '#22252b', pantsHi: '#41454e', shoe: '#0b0b0d', lens: '#030306', glint: '#ffe7a3',
+});
+Object.assign(PBM, { lens: '#001a06', glint: '#f2ffe8' });
 
 function palFor(x, y) {
   if (G.matrix) return PM;

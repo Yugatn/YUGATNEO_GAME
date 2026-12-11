@@ -201,7 +201,7 @@ with static_server() as base:
         page.evaluate("SX.goToEpisode('main')")
         page.wait_for_url("**/index.html**", timeout=6000)
         page.wait_for_timeout(700)
-        check("возврат из side HTML в основную кампанию работает", page.evaluate("SX.currentEpisode().id === 'main' && LEVELS.length === 12"))
+        check("возврат из side HTML в основную кампанию работает", page.evaluate("SX.currentEpisode().id === 'main' && LEVELS.length === 13"))
         check("нет JavaScript/page errors в мобильном Telegram-проходе", not errors, json.dumps(errors, ensure_ascii=False)[:1800])
         browser.close()
 

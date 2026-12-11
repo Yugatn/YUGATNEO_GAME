@@ -104,7 +104,8 @@ const TrainFX = {
       Font.draw('ТРОЦКИЙ · ПОД ЗАМКОМ', r.x, gy - 64, '#ffd84a', { align: 'center', scale: 1 });
       return;
     }
-    const fr = Sprites.heroFrame(G.matrix ? 'M' : 'N', '0');
+    // Троцкий — отдельный персонаж, а не выбранный игрок.
+    const fr = Sprites.heroFrame('Z', '0');
     const img = fr.f['aim:f'] || fr.f['wk:0'];
     spDraw(img, r.x, gy, true);
     rr(r.x - 9, gy - 28, 18, 3, '#d8362a');

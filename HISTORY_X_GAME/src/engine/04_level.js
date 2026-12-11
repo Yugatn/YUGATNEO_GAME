@@ -64,7 +64,7 @@ const MEMORIES = [
     text: 'В архиве тишины Господин Никто увидел свою несостоявшуюся жизнь: он мог остаться неподвижным и никогда больше не предать. Но пауза не вернула тех, кого он не услышал. Теперь он знает: безопасность без действия — ещё одна форма исчезновения. Он не просит других двигаться за него; он встаёт рядом, когда кто-то выбирает шаг.',
   },
   {
-    id: 'm11', level: 11, x: 360, who: 'ПОЛЕ', color: '#7dff8e', title: 'НЕВНЕДРЁННЫЙ МИР',
+    id: 'm11', level: 12, x: 360, who: 'ПОЛЕ', color: '#7dff8e', title: 'НЕВНЕДРЁННЫЙ МИР',
     short: 'Поле: Закон защищает здоровье и развитие. Поэтому ИИ не может участвовать в войне.',
     text: 'Последний осколок не называет реальность по имени. Город может быть кодом, сон — способом войти в него, а пробуждение — ещё одним слоем. Но Югатн знает лекарство: Закон развития Амбивалентного Солипсизма. Можно лишь то, что не вредит здоровью и развитию Субъекта. Внедрённый в архитектуру ИИ Закон запрещает машине участвовать в войне. Поэтому предельное изменение заканчивается не новым приказом, а исцелением Матрицы и прекращением всех войн.',
   },
@@ -88,6 +88,11 @@ const MEMORIES = [
     short: 'Поле: Согласие начинается там, где можно не отвечать хором.',
     text: 'Хор требовал, чтобы все голоса звучали вместе: иначе он называл их расколом. Поле ответило не единой песней, а паузой. В этой паузе каждый смог выбрать — вступить, возразить или промолчать. Сад не стал идеальным. Он стал местом, где несогласие больше не считалось поломкой.',
   },
+  {
+    id: 'm16', level: 11, x: 880, who: 'ПОДВАЛЬНЫЙ', color: '#ffe9a8', title: 'ПРИСУТСТВИЕ',
+    short: 'Подвальный: Ты приехал не вместо людей. Ты остался рядом с ними.',
+    text: 'Подвальный уже знал, что такое тюрьма. Югатн не обещал отменить приговор и не встал на трибуну вместо него. Он доехал до Москвы до митинга и занял место в толпе. Его присутствие не сделало Подвального единственным субъектом: оно помогло людям увидеть друг друга. Площадь перестала быть пустой — и Глашатай потерял власть.',
+  },
 ];
 // В архиве осколки идут в порядке кампании, а не по номерам циклов.
 MEMORIES.sort((a, b) => a.level - b.level);
@@ -97,7 +102,7 @@ const Level = {
   cur: null, def: null, solids: [], plats: [], propMap: {}, anchors: [], kicks: [], beacons: [],
   foldT: 0, foldPhase: 0, foldPulse: 0, foldHold: 0, checkpoint: null, interaction: null,
   layer: 0, layerPulse: 0, channeling: null, chaseX: 0, terminals: [],
-  ladders: [], blocks: [], rescue: null, booksRead: 0, trainDistance: 0,
+  ladders: [], blocks: [], rescue: null, rally: null, booksRead: 0, trainDistance: 0,
   load(i) {
     this.def = LEVELS[i % LEVELS.length];
     this.cur = i;
@@ -135,6 +140,7 @@ const Level = {
     }
     this.ladders = (this.def.ladders || []).map((l, idx) => ({ ...l, idx }));
     this.rescue = this.def.rescue ? { ...this.def.rescue, done: false, t: 0 } : null;
+    this.rally = this.def.rally ? { ...this.def.rally, joined: false, t: 0, announced: false } : null;
     this.booksRead = 0; this.trainDistance = 0;
     this.anchors = (this.def.anchors || []).map((a, idx) => ({ ...a, idx, active: false, t: 0 }));
     this.kicks = (this.def.kicks || []).map(k => ({ ...k, t: 0 }));
@@ -259,6 +265,12 @@ const Level = {
       Sound.sfx.jump(); spawnDust(Player.x, Player.y, 4);
       return true;
     }
+    if (this.rally && !this.rally.joined && G.bossDefeated) {
+      const gy = this.rally.y || this.groundTopAt(this.rally.x);
+      if (Math.abs(Player.x - this.rally.x) < 62 && Math.abs(Player.y - gy) < 56) {
+        return MoscowFX.join();
+      }
+    }
     if (this.rescue && !this.rescue.done && G.bossDefeated) {
       const gy = this.rescue.y || this.groundTopAt(this.rescue.x);
       if (Math.abs(Player.x - this.rescue.x) < 36 && Math.abs(Player.y - gy) < 48) {
@@ -335,7 +347,8 @@ const Level = {
     for (const k of this.kicks) k.t = Math.max(0, k.t - dt);
     for (const b of this.beacons) b.t += dt;
     this.layerPulse = Math.max(0, this.layerPulse - dt);
-    if (this.def.train) this.trainDistance += dt * (this.def.train.speed || 80);
+    if (this.def.train || this.def.travel) this.trainDistance += dt * ((this.def.train && this.def.train.speed) || (this.def.travel && this.def.travel.speed) || 80);
+    if (typeof MoscowFX !== 'undefined') MoscowFX.update(dt);
     if (this.rescue && this.rescue.done) {
       this.rescue.t += dt;
       if (this.rescue.t > 4.2 && G.mode === 'play') levelClear();
@@ -376,6 +389,10 @@ const Level = {
       if (Math.abs(Player.x - l.x) > 18) continue;
       const top = l.top * 16, bottom = l.bottom * 16;
       if (Math.abs(Player.y - top) < 18 || Math.abs(Player.y - bottom) < 18) this.interaction = { ladder: l };
+    }
+    if (this.rally && !this.rally.joined && G.bossDefeated) {
+      const gy = this.rally.y || this.groundTopAt(this.rally.x);
+      if (Math.abs(Player.x - this.rally.x) < 62 && Math.abs(Player.y - gy) < 56) this.interaction = { rally: this.rally };
     }
     if (this.rescue && !this.rescue.done && G.bossDefeated) {
       const gy = this.rescue.y || this.groundTopAt(this.rescue.x);
@@ -450,6 +467,7 @@ function bgFill(theme) {
   else if (theme === 'quiet') { rr(0, 0, W, vh, '#020409'); rr(0, 90, W, vh - 90, '#070a12'); }
   else if (theme === 'dream') { rr(0, 0, W, vh, '#070313'); rr(0, 92, W, vh - 92, '#110725'); }
   else if (theme === 'rail') { rr(0, 0, W, vh, '#08050a'); rr(0, 96, W, vh - 96, '#180910'); }
+  else if (theme === 'moscow') { rr(0, 0, W, vh, '#11101c'); rr(0, 96, W, vh - 96, '#241a2a'); }
   else if (theme === 'dawn') { rr(0, 0, W, vh, '#090912'); rr(0, 94, W, vh - 94, '#181321'); }
   else { rr(0, 0, W, vh, '#000000'); rr(0, 120, W, vh - 120, '#020203'); }
 }
@@ -566,6 +584,8 @@ function bgSky(theme, m, camX, camY) {
     DC.globalAlpha = 0.16;
     for (let i = -1; i < W / 96 + 2; i++) rr(i * 96 + drift, 54 + Math.sin(i + G.tick * 0.4) * 8, 54, 1, m ? '#3dff7a' : '#c9b8ff');
     DC.globalAlpha = 1;
+  } else if (theme === 'moscow') {
+    if (typeof MoscowFX !== 'undefined') MoscowFX.drawBackground(m, camX, camY);
   } else if (theme === 'rail') {
     if (Level.def && Level.def.train) {
       TrainFX.drawBackground(m, camX, camY);
@@ -621,7 +641,21 @@ function drawGround(s, m, camX) {
   for (let x = x0; x < x1; x += 16) {
     const row = s.y, depth = Math.min(3, ROWS - Math.floor(row / 16));
     const armoredTrain = !!(Level.def && Level.def.train);
-    if (armoredTrain) {
+    if (Level.theme() === 'moscow') {
+      if (x < 790) {
+        rr(x, row, 16, 16, m ? '#06130a' : '#272733');
+        rr(x, row, 16, 2, m ? '#178a3c' : '#b5a897');
+        rr(x, row + 2, 16, 14, m ? '#08240f' : '#1a1a24');
+        rr(x + 7, row + 2, 1, 14, m ? '#0f5c28' : '#3b3b48');
+        rr(x + 2, row + 6, 2, 2, m ? '#3dff7a' : '#d2c39e');
+      } else {
+        rr(x, row, 16, 16, m ? '#05130a' : '#29212b');
+        rr(x, row, 16, 3, m ? '#178a3c' : '#8b7180');
+        rr(x, row + 3, 16, 13, m ? '#08240f' : '#1b1720');
+        rr(x + 7, row + 3, 1, 13, m ? '#0a2e14' : '#3a2d39');
+        rr(x, row + 9, 16, 1, m ? '#0a2e14' : '#342835');
+      }
+    } else if (armoredTrain) {
       rr(x, row, 16, 16, m ? '#06130a' : '#252532');
       rr(x, row, 16, 2, m ? '#178a3c' : '#9a92a8');
       rr(x, row + 2, 16, 14, m ? '#08240f' : '#191923');
@@ -708,7 +742,11 @@ function drawPlatform(p, m) {
     DC.globalAlpha = 1;
     return;
   }
-  if (theme === 'rail' && Level.def && Level.def.train) {
+  if (theme === 'moscow') {
+    rr(p.x, p.y, p.w, 2, m ? '#178a3c' : '#b7a0ad');
+    rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#352936');
+    for (let x = p.x + 5; x < p.x + p.w; x += 10) rr(x, p.y + 2, 2, 4, m ? '#0b2e16' : '#6b4d60');
+  } else if (theme === 'rail' && Level.def && Level.def.train) {
     rr(p.x, p.y, p.w, 3, m ? '#178a3c' : '#b0a8b5');
     rr(p.x, p.y + 3, p.w, 3, m ? '#08240f' : '#2b2b39');
     for (let x = p.x + 4; x < p.x + p.w; x += 10) {
@@ -1078,6 +1116,7 @@ function drawWorld(camX, camY) {
   Boss.draw();
   drawChaseWall();
   if (Level.def.train) TrainFX.drawRescue();
+  if (Level.def.theme === 'moscow' && typeof MoscowFX !== 'undefined') MoscowFX.drawWorld();
   drawItems();
   Player.draw();
   drawBullets();

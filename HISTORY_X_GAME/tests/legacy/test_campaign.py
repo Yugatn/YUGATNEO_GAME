@@ -96,7 +96,7 @@ with sync_playwright() as p:
     intro=page.evaluate('INTRO.map(p=>({who:p.who,lines:p.lines}))')
     ck('expanded prologue with antagonist', len(intro)>=9 and any('СИСТЕМЫ' in x['who'] for x in intro) and any('НЕИЗВЕСТНЫЙ' in x['who'] for x in intro), str(len(intro)))
     ck('prologue lines are complete', all(len(x['lines'])>=2 for x in intro))
-    ck('memory fragments defined', page.evaluate('MEMORIES.length')==16)
+    ck('memory fragments defined', page.evaluate('MEMORIES.length')==17)
     page.evaluate("save.memories={}; startLevel(LEVELS.length-1); showFinalChoice(); SCENES.choiceT=1")
     page.wait_for_timeout(150)
     ck('two choices before field is whole', page.evaluate('endingOptions().length')==2)
