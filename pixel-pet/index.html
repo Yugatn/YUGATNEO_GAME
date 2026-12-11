@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#120f28">
+<title>Питомец — тамагочи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <div class="wrap">
+
+    <header class="hud">
+      <div class="hud-left">
+        <div class="name" id="petName">—</div>
+        <div class="sub" id="petSub">—</div>
+      </div>
+      <div class="hud-right">
+        <div class="clock" id="clock">--:--</div>
+        <div class="coins"><span class="coin">◉</span><span id="coins">0</span></div>
+      </div>
+    </header>
+
+    <div class="stage">
+      <div class="sky" id="sky"></div>
+      <div class="stars" id="stars"></div>
+      <div class="celestial" id="celestial"></div>
+      <div class="scene" id="scene">
+        <div class="mover" id="petMover">
+          <div class="blanket" id="blanket"></div>
+          <svg id="petSvg" viewBox="0 0 24 19" shape-rendering="crispEdges" aria-label="Питомец"></svg>
+          <div class="zzz" id="zzz"><span>z</span><span>z</span><span>z</span></div>
+        </div>
+        <div class="foodfly" id="foodFly"></div>
+        <div class="dust" id="dust"></div>
+      </div>
+      <div class="ground"></div>
+      <div class="decor decor-bush1"></div>
+      <div class="decor decor-bush2"></div>
+      <div class="decor decor-flower"></div>
+      <div class="decor decor-tree"></div>
+      <div class="poops" id="poops"></div>
+      <div class="weather" id="weatherFx"></div>
+      <div class="bubble" id="bubble"></div>
+      <div class="sleepveil" id="sleepVeil"></div>
+      <div class="badge" id="statusBadge">гуляет</div>
+
+      <!-- КУПАНИЕ -->
+      <div class="overlay bath" id="bathOverlay">
+        <div class="bath-scene">
+          <div class="shower"></div>
+          <div class="shower-drops"></div>
+          <div class="tub">
+            <div class="tub-water"></div>
+            <svg id="bathSvg" viewBox="0 0 24 19" shape-rendering="crispEdges"></svg>
+            <div class="waterfront"></div>
+            <div class="foam" id="foam"></div>
+          </div>
+          <div class="bath-label" id="bathLabel">купание…</div>
+        </div>
+      </div>
+
+      <!-- ТЕТРИС -->
+      <div class="overlay game" id="gameOverlay">
+        <div class="game-box">
+          <div class="game-top">
+            <div class="gstat"><span>Очки</span><b id="tgScore">0</b></div>
+            <div class="gstat"><span>Линии</span><b id="tgLines">0</b></div>
+            <div class="gstat"><span>Ур.</span><b id="tgLevel">1</b></div>
+            <div class="gnext"><span>Далее</span><canvas id="tgNext" width="60" height="60"></canvas></div>
+          </div>
+          <div class="gfield" id="tgField">
+            <canvas id="tgCanvas"></canvas>
+            <div class="gover" id="tgOver"></div>
+          </div>
+          <div class="pad">
+            <button data-g="left">◀</button>
+            <button data-g="rot">⟳</button>
+            <button data-g="right">▶</button>
+            <button data-g="down">▼</button>
+            <button data-g="drop" class="wide">⇩ уронить</button>
+          </div>
+          <div class="game-actions">
+            <button class="btn" id="tgRestart">Заново</button>
+            <button class="btn primary" id="tgFinish">Закончить</button>
+          </div>
+          <div class="muted small center">Свайп ← → — двигать, тап — поворот, свайп вниз — ускорить</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bar" data-key="hunger" title="Голод"><span class="bi">🍖</span><i><b></b></i></div>
+      <div class="bar" data-key="energy" title="Энергия"><span class="bi">⚡</span><i><b></b></i></div>
+      <div class="bar" data-key="mood" title="Настроение"><span class="bi">🎈</span><i><b></b></i></div>
+      <div class="bar" data-key="clean" title="Чистота"><span class="bi">🫧</span><i><b></b></i></div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="home">Дом</button>
+      <button class="tab" data-tab="care">Уход</button>
+      <button class="tab" data-tab="style">Вид</button>
+      <button class="tab" data-tab="day">День</button>
+    </nav>
+
+    <main class="panels">
+
+      <!-- ДОМ -->
+      <section class="panel active" id="panel-home">
+        <div class="card row">
+          <div class="grow">
+            <div class="h">Распорядок дня</div>
+            <div class="muted" id="routineLine">—</div>
+          </div>
+          <div class="xpwrap">
+            <div class="muted small" id="stageName">Малыш</div>
+            <div class="xpbar"><b id="xpFill"></b></div>
+            <div class="muted small" id="xpText">0 / 100</div>
+          </div>
+        </div>
+        <div class="grid2">
+          <button class="btn primary" data-act="feed">🍎 Покормить</button>
+          <button class="btn" data-act="play">🎮 Тетрис</button>
+          <button class="btn" data-act="walk">🌳 Гулять</button>
+          <button class="btn" data-act="clean">🛁 Мыться</button>
+          <button class="btn" data-act="sleep">🌙 Спать</button>
+          <button class="btn" data-act="pet">💗 Погладить</button>
+        </div>
+        <div class="card">
+          <div class="h">Событие дня</div>
+          <div class="muted" id="questLine">—</div>
+          <div class="xpbar sm"><b id="questFill"></b></div>
+        </div>
+      </section>
+
+      <!-- УХОД -->
+      <section class="panel" id="panel-care">
+        <div class="card">
+          <div class="h">Еда</div>
+          <div class="shop" id="foodShop"></div>
+          <div class="muted small">Еда покупается за монеты. Монеты капают за прогулки, игры и сон по расписанию.</div>
+        </div>
+        <div class="card">
+          <div class="h">Состояние</div>
+          <ul class="stats" id="statsList"></ul>
+        </div>
+        <div class="card log-card">
+          <div class="h">Дневник</div>
+          <ul class="log" id="logList"></ul>
+        </div>
+      </section>
+
+      <!-- ВИД -->
+      <section class="panel" id="panel-style">
+        <div class="card">
+          <div class="h">Внешность</div>
+          <div class="avatar-preview">
+            <svg id="previewSvg" viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>
+          </div>
+          <div class="creator" id="creator"></div>
+        </div>
+        <div class="card">
+          <div class="h">Гардероб <span class="muted small" id="outfitHint"></span></div>
+          <div class="slots" id="slots"></div>
+          <div class="items" id="itemGrid"></div>
+        </div>
+      </section>
+
+      <!-- ДЕНЬ -->
+      <section class="panel" id="panel-day">
+        <div class="card">
+          <div class="h">Сутки питомца</div>
+          <div class="timeline" id="timeline"></div>
+          <div class="muted small" id="dayHint"></div>
+        </div>
+        <div class="card">
+          <div class="h">Настройки</div>
+          <label class="toggle"><input type="checkbox" id="notifyToggle"> <span>Напоминания (если Telegram разрешит)</span></label>
+          <label class="toggle"><input type="checkbox" id="soundToggle" checked> <span>Пиксельные звуки</span></label>
+          <button class="btn danger" id="resetBtn">Сбросить питомца</button>
+          <div class="muted small">Питомец живёт, даже когда приложение закрыто — время считается по реальным часам.</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="fx" id="fxLayer"></div>
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="h" id="modalTitle">—</div>
+      <div class="muted" id="modalText">—</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+</div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="game.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
