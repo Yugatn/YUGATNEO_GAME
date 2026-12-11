@@ -162,6 +162,11 @@ with static_server() as base:
         page.evaluate("G.mode='hack'; Hack.active=true; Hack.target=null; window.__tgBack && window.__tgBack()")
         page.wait_for_timeout(150)
         check("Telegram BackButton выходит из взлома", page.evaluate("G.mode === 'play' && !Hack.active"), page.evaluate("({mode:G.mode,hack:Hack.active})"))
+        page.evaluate("__SX.startLevel(10);G.mode='play';Phone.reset();Phone.open();")
+        page.wait_for_timeout(200)
+        page.evaluate("window.__tgBack && window.__tgBack()")
+        page.wait_for_timeout(150)
+        check("Telegram BackButton убирает смартфон Бронепоезда", page.evaluate("G.mode === 'play' && !Phone.openFlag"), page.evaluate("({mode:G.mode,phone:Phone.openFlag})"))
 
         # Поворот меняет внутреннюю раскладку и не возвращает старую полосу.
         page.set_viewport_size({"width": 844, "height": 390})
@@ -196,7 +201,7 @@ with static_server() as base:
         page.evaluate("SX.goToEpisode('main')")
         page.wait_for_url("**/index.html**", timeout=6000)
         page.wait_for_timeout(700)
-        check("возврат из side HTML в основную кампанию работает", page.evaluate("SX.currentEpisode().id === 'main' && LEVELS.length === 11"))
+        check("возврат из side HTML в основную кампанию работает", page.evaluate("SX.currentEpisode().id === 'main' && LEVELS.length === 12"))
         check("нет JavaScript/page errors в мобильном Telegram-проходе", not errors, json.dumps(errors, ensure_ascii=False)[:1800])
         browser.close()
 

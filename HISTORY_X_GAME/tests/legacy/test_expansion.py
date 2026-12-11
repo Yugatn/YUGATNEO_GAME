@@ -15,10 +15,10 @@ with sync_playwright() as p:
     page.on('pageerror',lambda e:errs.append('PAGE: '+str(e)))
     page.on('console',lambda m:errs.append('CON: '+m.text) if m.type=='error' else None)
     page.goto(URL); page.wait_for_timeout(900)
-    ck('campaign has 11 levels', page.evaluate('LEVELS.length')==11, str(page.evaluate('LEVELS.map(l=>l.sub)')))
+    ck('campaign has 12 levels', page.evaluate('LEVELS.length')==12, str(page.evaluate('LEVELS.map(l=>l.sub)')))
     ck('archive has 16 memories', page.evaluate('MEMORIES.length')==16, str(page.evaluate('MEMORIES.length')))
-    ck('final level renamed to 11', page.evaluate("LEVELS[10].name==='УРОВЕНЬ 11' && LEVELS[10].final"))
-    ck('interludes cover every non-final transition', page.evaluate('Array.from({length:10},(_,i)=>!!INTERLUDES[i]).every(Boolean)'))
+    ck('new train level precedes the renamed final 12', page.evaluate("LEVELS[10].id==='main-12' && LEVELS[11].name==='УРОВЕНЬ 12' && LEVELS[11].final"))
+    ck('interludes cover every non-final transition', page.evaluate('Array.from({length:LEVELS.length-1},(_,i)=>!!INTERLUDES[i]).every(Boolean)'))
     # Layer mechanic.
     page.evaluate("startLevel(7);G.mode='play';__SX.god();")
     ck('layer platforms follow current layer', page.evaluate("""() => {
@@ -60,7 +60,7 @@ with sync_playwright() as p:
     page.evaluate('Level.beacons[2].active=false;Boss.hp=Boss.maxHp;Boss.hit(20)')
     ck('choir shield returns if voice is lost', page.evaluate('Boss.shielded() && Boss.hp===Boss.maxHp'))
     # Every boss pattern can execute without script errors.
-    for st in range(11):
+    for st in range(page.evaluate('LEVELS.length')):
         page.evaluate(f"startLevel({st});G.mode='play';__SX.god();__SX.matrix();Player.x=Level.bossDef.x-100;Player.y=100;G.camX=Math.max(0,Player.x-200);Boss.spawn();")
         for pat in range(4):
             page.evaluate(f"Boss.cd=0;Boss.pattern={pat};Boss.update(0.05);")

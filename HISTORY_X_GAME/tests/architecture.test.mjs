@@ -26,13 +26,28 @@ function loadRegistry() {
   return ctx;
 }
 
-test('main campaign keeps the original 11 modules and bosses', () => {
+test('main campaign keeps the original modules and adds the armored train', () => {
   const ctx = loadRegistry();
   ctx.SX_EPISODE_ID = 'main';
   const levels = ctx.SX.resolveLevels();
-  assert.ok(levels.length >= 11, 'нельзя удалять исходную кампанию');
+  assert.ok(levels.length >= 12, 'нельзя удалять исходную кампанию и Бронепоезд');
   assert.equal(levels.slice(0, 11).filter(x => x.boss && x.boss.hp > 0).length, 11);
   assert.deepEqual(Array.from(levels, x => x.id).join(','), ctx.SX.currentEpisode().levels.join(','));
+});
+
+test('armored train contains the complete Zelenin/books/phone/Trotsky path', () => {
+  const ctx = loadRegistry();
+  const train = ctx.SX.levels.get('main-12');
+  assert.equal(train.identity, 'zelenin');
+  assert.equal(train.phone, true);
+  assert.ok(train.train.speed > 0);
+  assert.ok(train.ladders.length >= 8);
+  assert.ok(train.books.length >= 5);
+  assert.equal(train.rescue.name, 'ТРОЦКИЙ');
+  assert.equal(train.boss.style, 'commissar');
+  const main = ctx.SX.getEpisode('main');
+  assert.equal(main.levels[main.levels.length - 2], 'main-12');
+  assert.equal(main.levels[main.levels.length - 1], 'main-11');
 });
 
 test('opening regression remains fixed in content', () => {

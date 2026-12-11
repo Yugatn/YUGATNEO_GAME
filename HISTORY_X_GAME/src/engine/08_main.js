@@ -37,6 +37,13 @@ function refreshButtons() {
   if (ui.bH) { ui.bH.classList.toggle('on', !!Player.stealth); }
   if (ui.bU) { ui.bU.classList.toggle('on', !!Player.holstered); }
   if (ui.bK) { ui.bK.classList.toggle('ready', G.mode === 'hack' || (G.mode === 'play' && !!Hack.findTarget())); }
+  if (ui.bP) {
+    const phoneLevel = !!(Level.def && Level.def.phone);
+    const phoneVisible = phoneLevel && (G.mode === 'play' || G.mode === 'phone');
+    ui.bP.style.display = phoneVisible ? 'flex' : 'none';
+    ui.bP.classList.toggle('on', G.mode === 'phone');
+    ui.bP.textContent = G.mode === 'phone' ? 'УБРАТЬ' : 'ТЕЛЕФОН';
+  }
 }
 
 function layout() {
@@ -90,6 +97,12 @@ function layout() {
     ui[id].style.left = (safe.l + toolX - safe.l) + 'px'; ui[id].style.bottom = toolY + 'px';
     toolX += toolW + toolGap;
   }
+  if (ui.bP) {
+    ui.bP.style.width = toolW + 'px'; ui.bP.style.height = ph + 'px';
+    ui.bP.style.left = (cssW / 2 - toolW / 2) + 'px';
+    ui.bP.style.bottom = (toolY + ph + 6) + 'px';
+    ui.bP.style.display = 'none';
+  }
   ui.bSel.style.width = pw + 'px'; ui.bSel.style.height = ph + 'px';
   ui.bSel.style.left = (cssW / 2 - pw - 8) + 'px'; ui.bSel.style.bottom = pbottom + 'px';
   ui.bSt.style.width = pw + 'px'; ui.bSt.style.height = ph + 'px';
@@ -100,7 +113,7 @@ function layout() {
 }
 
 function initUI() {
-  for (const id of ['dpad', 'bA', 'bB', 'bX', 'bT', 'bSel', 'bSt', 'bW', 'bH', 'bU', 'bK', 'sxMap']) ui[id] = document.getElementById(id);
+  for (const id of ['dpad', 'bA', 'bB', 'bX', 'bT', 'bSel', 'bSt', 'bW', 'bH', 'bU', 'bK', 'bP', 'sxMap']) ui[id] = document.getElementById(id);
   if (ui.sxMap) ui.sxMap.href = SX.hubUrl().href;
   ui.bA.dataset.btn = 'jump'; ui.bB.dataset.btn = 'fire';
   for (const ev of ['gesturestart', 'dblclick', 'contextmenu']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
@@ -112,7 +125,7 @@ function initUI() {
 
 function debugAPI() {
   const api = {
-    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX,
+    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX,
     episode: () => SX.currentEpisode(),
     Stealth, Hack, WEAPONS, WEAPON_ORDER, weaponUnlocked, unlockWeapon, collectWeapon: w => Player.collectWeapon(w),
     startNewGame, startLevel, killPlayer, startPortal, levelClear, layout,

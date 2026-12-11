@@ -259,6 +259,8 @@ function bossArgColor(who) {
   if (who === 'ТКАЧ СНОВ') return '#c9b8ff';
   if (who === 'МАШИНИСТ') return '#ff9a7a';
   if (who === 'ХОР' || who.includes('ГОЛОС')) return '#ffe9a8';
+  if (who.includes('КОМИССАР') || who.includes('ЕДИНОГО')) return '#ff8b7a';
+  if (who.includes('ТРОЦКИЙ')) return '#ffd84a';
   if (who.includes('НИКТО') || who.includes('АРХИВАРИУС')) return '#c9c9e0';
   return '#ff8b7a';
 }
@@ -375,6 +377,14 @@ const Boss = {
           }
           G.slow = Math.max(G.slow, 0.5);
           toast('ХОР ПОЁТ ЧУЖИМИ ГОЛОСАМИ', 1.3, '#ffe9a8');
+        } else if (this.style === 'commissar') {
+          // Единый фронт пытается свести все траектории к одному приказу.
+          for (let i = 0; i < (ph2 ? 8 : 5); i++) {
+            const yy = 54 + i * 15;
+            ebullets.push({ x: G.camX + W + 10, y: yy, vx: -(96 + i * 5), vy: 0, type: 'bullet', r: 2, dmg: 1, life: 6 });
+          }
+          Enemies.spawn({ x: clamp(Player.x + 170, G.camX + 30, Level.def.width - 30), t: ph2 ? 'agent' : 'soldier' });
+          toast('ЕДИНЫЙ ПРИКАЗ', 1.2, '#ff8b7a');
         } else {
           for (let i = 0; i < 14; i++) ebullets.push({ x: G.camX + rnd(20, W - 20), y: rnd(-80, -10), vx: rnd(-10, 10), vy: rnd(70, 120), type: 'boom', r: 2, dmg: 1, life: 5 });
           toast('СОЦИАЛЬНАЯ СУПЕРПОЗИЦИЯ', 1.4, '#a06bff');
@@ -427,7 +437,14 @@ const Boss = {
     this.deathT += dt;
     this.laser = 0;
     if (Math.random() < 0.35) { explosion(this.x + rnd(-24, 24), this.y - rnd(0, this.h), 1.5, G.matrix); G.shake = 3; }
-    if (this.deathT > 3.2) { this.active = false; this.dying = false; G.bossDefeated = true; levelClear(); }
+    if (this.deathT > 3.2) {
+      this.active = false; this.dying = false; G.bossDefeated = true;
+      if (Level.rescue) {
+        // Босс охраняет головной поезд, но победа ещё не равна спасению.
+        G.camLock = 0;
+        toast('ЗАМОК ГОЛОВНОГО ПОЕЗДА ОТКРЫТ · ДОЙДИ ДО ТРОЦКОГО', 3.2, '#ffd84a');
+      } else levelClear();
+    }
   },
   draw() {
     if (!this.active) return;

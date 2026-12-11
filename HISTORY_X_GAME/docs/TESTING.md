@@ -4,15 +4,15 @@
 
 ```bash
 node tools/build.mjs --check    # 5 HTML синхронизированы с src/
-node --test tests/*.test.mjs    # 7 architecture tests
+node --test tests/*.test.mjs    # 8 architecture tests
 node tests/check-site.mjs .     # 5 deep links и ресурсы
 
 pip install -r tests/requirements.txt
 playwright install chromium
 python3 tests/e2e_multihmtl.py  # 22 multi-HTML checks
-python3 tests/run_regression.py # 7 gameplay-наборов из tests/legacy/
+python3 tests/run_regression.py # 8 gameplay-наборов из tests/legacy/
 npm run test:story             # 33 проверки вируса, Закона, исцеления и мира
-npm run test:mobile            # 21 проверка Telegram touch и portrait rendering
+npm run test:mobile            # 22 проверки Telegram touch, portrait и смартфона
 ```
 
 Весь браузерный контур последовательно:
@@ -23,7 +23,8 @@ npm run test:browser
 
 ## Что покрыто
 
-- 11 основных уровней и 11 хранителей;
+- 12 основных уровней и 12 хранителей;
+- Бронепоезд: тело Зеленина, движущийся фон, крыши/люки, книги, смартфон, Комиссар и спасение Троцкого;
 - opening: первый разрыв **12 px**, противник ждёт пересечения;
 - граф: fork/parallel/merge/return, условия ветвей;
 - уникальные URL и наличие всех локальных script/link ресурсов;
@@ -47,7 +48,7 @@ npm run test:browser
 
 | Проверка | Результат |
 |---|---:|
-| Architecture tests | **7 / 7** |
+| Architecture tests | **8 / 8** |
 | Deep links | **5 / 5** |
 | Multi-HTML browser E2E | **22 / 22** |
 | Campaign regression (`test_campaign.py`) | **26 / 26** |
@@ -57,8 +58,9 @@ npm run test:browser
 | Weapon/stealth/hack (`test_infiltration.py`) | **28 / 28** |
 | Final/systems (`test_finales.py`) | **25 / 25** |
 | Aim/pose/muzzle geometry (`test_aim_alignment.py`) | **480 states, 0 discrepancies** |
+| Armored train (`test_trotsky_train.py`) | **32 / 32** |
 | Virus/Law/cure (`tests/story_cure.py`) | **33 / 33** |
-| Telegram mobile/trails (`tests/mobile_telegram.py`) | **21 / 21** |
+| Telegram mobile/trails (`tests/mobile_telegram.py`) | **22 / 22** |
 
 Ошибки JavaScript и `_errCount` в этих проходах отсутствуют.
 
@@ -78,10 +80,11 @@ npm run test:browser
 1. Открыть `/` и пройти первый разрыв обычным прыжком.
 2. Проверить `Q/E`, `1–6`, `U`, `H`, `V`, выход из взлома по `Esc`.
 3. Пройти портал, смену Явь/Сон, тотем, кик и Сад согласия.
-4. Пройти финального хранителя: внедрение четырёх положений Закона, затем выбор исцеления.
-5. Отдельно пройти взлом ядра через `V`: четыре шага Закона и путь «Освободить Протокол».
-6. Проверить `power` как контраст: Закон не внедрён, вирус и война остаются.
-7. Пройти Echo-A → Echo-B → мост → main и обновить страницу на каждом шаге.
-8. Повторить навигацию на телефоне через Telegram: крестовина, A/B, ОРУЖИЕ, ТЕНЬ, УБРАТЬ, ВЗЛОМ, BackButton.
-9. Повернуть телефон в обе стороны; убедиться, что нижняя полоса очищается и следы не появляются.
-10. Убедиться, что после исцеления титул и карта реальностей показывают конец войн, а сохранение переживает перезапуск.
+4. На Бронепоезде подняться через люки на крышу, обойти заслонки, собрать книги, позвонить БРОцкому через `O`/`ТЕЛЕФОН`, победить Комиссара и освободить Троцкого в головном поезде.
+5. Пройти финального хранителя: внедрение четырёх положений Закона, затем выбор исцеления.
+6. Отдельно пройти взлом ядра через `V`: четыре шага Закона и путь «Освободить Протокол».
+7. Проверить `power` как контраст: Закон не внедрён, вирус и война остаются.
+8. Пройти Echo-A → Echo-B → мост → main и обновить страницу на каждом шаге.
+9. Повторить навигацию на телефоне через Telegram: крестовина, A/B, ОРУЖИЕ, ТЕНЬ, УБРАТЬ, ВЗЛОМ, BackButton.
+10. Повернуть телефон в обе стороны; убедиться, что нижняя полоса очищается и следы не появляются.
+11. Убедиться, что после исцеления титул и карта реальностей показывают конец войн, а сохранение переживает перезапуск.

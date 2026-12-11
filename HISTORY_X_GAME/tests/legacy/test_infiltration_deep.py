@@ -82,18 +82,18 @@ with sync_playwright() as p:
 
     # Сюжетный взлом для всех 11 рубежей.
     stories=[]
-    for stage in range(11):
+    for stage in range(page.evaluate('LEVELS.length')):
         stories.append(page.evaluate('''stage => { startLevel(stage);G.mode='play';let t=Level.terminals[0];Player.x=t.x;Player.y=t.y;Hack.tryStart();
           return {story:Hack.story&&Hack.story.who,prompt:Hack.subtitle}; }''', stage))
     ck('every level has a story-specific hack', all(s and s['story'] and s['prompt'] for s in stories), json.dumps(stories))
     page.evaluate('Hack.need=1;Hack.pos=Hack.winStart+Hack.winW/2;Hack.attempt();')
     first=page.evaluate('({who:G.transmission&&G.transmission.who,text:G.transmission&&G.transmission.text})')
     ck('first hack advances level story', first['who']==stories[-1]['story'], json.dumps(first))
-    page.evaluate("startLevel(10);G.mode='play';let t=Level.terminals[0];Player.x=t.x;Player.y=t.y;Hack.tryStart();Hack.need=3;Hack.pos=Hack.winStart+Hack.winW/2;Hack.attempt();Hack.pos=Hack.winStart+Hack.winW/2;Hack.attempt();")
+    page.evaluate("startLevel(LEVELS.length-1);G.mode='play';let t=Level.terminals[0];Player.x=t.x;Player.y=t.y;Hack.tryStart();Hack.need=3;Hack.pos=Hack.winStart+Hack.winW/2;Hack.attempt();Hack.pos=Hack.winStart+Hack.winW/2;Hack.attempt();")
     ck('three-step resonance reaches final recognition', page.evaluate('Hack.step')==2 and page.evaluate('Hack.active'), page.evaluate('({step:Hack.step,active:Hack.active})'))
 
     # Финальный выбор: четыре пути не должны выходить за экран.
-    page.evaluate("startLevel(10);for(const m of MEMORIES)save.memories[m.id]=true;G.protocolHacked=true;showFinalChoice();SCENES.choiceT=2;")
+    page.evaluate("startLevel(LEVELS.length-1);for(const m of MEMORIES)save.memories[m.id]=true;G.protocolHacked=true;showFinalChoice();SCENES.choiceT=2;")
     ck('hacked protocol adds fourth path', page.evaluate('endingOptions().length')==4, page.evaluate('endingOptions().map(o=>o.id)'))
 
     # Помощь и сенсорная панель: все страницы/кнопки влезают.
@@ -124,7 +124,7 @@ with sync_playwright() as p:
     for vp in [{'width':844,'height':390},{'width':390,'height':844},{'width':320,'height':568},{'width':960,'height':540}]:
         c,pg,er=boot(b,vp,touch=(vp['width'] in (844,390,320)))
         pg.evaluate('''() => {window.__ov=[];const orig=Font.draw;Font.draw=function(s,x,y,col,o){o=o||{};const sc=o.scale||1,w=Font.width(s,sc);let xx=x;if(o.align==='center')xx-=Math.floor(w/2);else if(o.align==='right')xx-=w;if(xx<0||xx+w>W||y<0||y+7*sc>G.viewH+0.5)__ov.push({s:String(s),x:xx,y,w,h:7*sc});return orig.call(this,s,x,y,col,o);};}''')
-        pg.evaluate("startLevel(10);for(const m of MEMORIES)save.memories[m.id]=true;G.protocolHacked=true;showFinalChoice();SCENES.choiceT=2;")
+        pg.evaluate("startLevel(LEVELS.length-1);for(const m of MEMORIES)save.memories[m.id]=true;G.protocolHacked=true;showFinalChoice();SCENES.choiceT=2;")
         pg.wait_for_timeout(180)
         ov=pg.evaluate('__ov')
         overflow.append({'vp':vp,'scene':'choice','ov':ov})

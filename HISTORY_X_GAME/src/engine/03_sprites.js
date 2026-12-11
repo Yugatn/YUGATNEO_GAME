@@ -130,7 +130,7 @@ const Sprites = {
   },
 
   buildHero() {
-    for (const palN of [['N', PN], ['M', PH], ['F', PF], ['B', PB]]) {
+    for (const palN of [['N', PN], ['M', PH], ['F', PF], ['B', PB], ['Z', PZ]]) {
       const P = palN[1], key = palN[0];
       for (const w of Object.keys(WEAPONS).concat(['0'])) {
         const frames = {}, muzzles = {};

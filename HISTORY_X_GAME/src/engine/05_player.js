@@ -7,7 +7,7 @@ const G = {
   wave: 100, waveAnim: 0, timeCd: 0, kills: 0, bossDefeated: false, pauseSel: 0, titleSel: 0,
   toast: [], pops: [], trans: null, transmission: null, transQueue: [], rebornPending: false,
   nukeTimer: 0, rebirthReason: '', endingType: 'peace', choiceSel: 0,
-  checkpoint: null, timeFlow: 1, playerAction: false,
+  checkpoint: null, timeFlow: 1, playerAction: false, identity: 'yugatn',
   lawReady: false, lawInstalled: false, matrixCured: false, warsEnded: false,
   virusIntegrity: 100, lawT: 0, lawPhase: 0,
 };
@@ -46,14 +46,14 @@ function say(who, text, color = '#a9c8ff', dur = 5, priority = 0) {
 
 // ---------------------- ВВОД ----------------------
 const Input = {
-  held: { left: 0, right: 0, up: 0, down: 0, jump: 0, fire: 0, x: 0, hack: 0, stealth: 0, holster: 0, weapon: 0, wprev: 0, wnext: 0 },
-  pressed: { left: 0, right: 0, up: 0, down: 0, jump: 0, fire: 0, x: 0, time: 0, hack: 0, stealth: 0, holster: 0, weapon: 0, wprev: 0, wnext: 0 },
+  held: { left: 0, right: 0, up: 0, down: 0, jump: 0, fire: 0, x: 0, hack: 0, stealth: 0, holster: 0, weapon: 0, wprev: 0, wnext: 0, phone: 0 },
+  pressed: { left: 0, right: 0, up: 0, down: 0, jump: 0, fire: 0, x: 0, time: 0, hack: 0, stealth: 0, holster: 0, weapon: 0, wprev: 0, wnext: 0, phone: 0 },
   startPressed: false, selectPressed: false, pausePressed: false, screenPressed: false,
   touchUsed: false,
   keyMap: {
     ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
     KeyZ: 'jump', Space: 'jump', KeyX: 'fire', KeyJ: 'fire', KeyB: 'fire', KeyC: 'x', KeyK: 'x', KeyL: 'x', KeyT: 'time',
-    KeyQ: 'wprev', KeyE: 'wnext', KeyH: 'stealth', KeyU: 'holster', KeyV: 'hack',
+    KeyQ: 'wprev', KeyE: 'wnext', KeyH: 'stealth', KeyU: 'holster', KeyV: 'hack', KeyO: 'phone',
     Digit1: 'w1', Digit2: 'w2', Digit3: 'w3', Digit4: 'w4', Digit5: 'w5', Digit6: 'w6',
   },
   init() {
@@ -78,7 +78,7 @@ const Input = {
       jump: ['bA', 'jump'], fire: ['bB', 'fire'], x: ['bX', 'x'],
     };
     const el = {};
-    for (const id of ['dpad', 'bA', 'bB', 'bX', 'bT', 'bSel', 'bSt', 'bW', 'bH', 'bU', 'bK']) el[id] = document.getElementById(id);
+    for (const id of ['dpad', 'bA', 'bB', 'bX', 'bT', 'bSel', 'bSt', 'bW', 'bH', 'bU', 'bK', 'bP']) el[id] = document.getElementById(id);
     const find = (clientX, clientY) => {
       const r = el.dpad.getBoundingClientRect();
       if (clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom) {
@@ -93,7 +93,7 @@ const Input = {
         if (!keys.length) keys.push(ax > ay ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
         return keys;
       }
-      for (const [pid, pname] of [['bSel', 'select'], ['bSt', 'start'], ['bW', 'weapon'], ['bH', 'stealth'], ['bU', 'holster'], ['bK', 'hack']]) {
+      for (const [pid, pname] of [['bSel', 'select'], ['bSt', 'start'], ['bW', 'weapon'], ['bH', 'stealth'], ['bU', 'holster'], ['bK', 'hack'], ['bP', 'phone']]) {
         const b = el[pid].getBoundingClientRect();
         if (clientX >= b.left && clientX <= b.right && clientY >= b.top && clientY <= b.bottom) return [pname];
       }
@@ -129,7 +129,7 @@ const Input = {
           else { this.screenPressed = true; this.touchUsed = true; Sound.init(); changed = true; }
           continue;
         }
-        if (keys.length === 1 && (keys[0] === 'time' || keys[0] === 'start' || keys[0] === 'select' || keys[0] === 'weapon' || keys[0] === 'stealth' || keys[0] === 'holster' || keys[0] === 'hack')) {
+        if (keys.length === 1 && (keys[0] === 'time' || keys[0] === 'start' || keys[0] === 'select' || keys[0] === 'weapon' || keys[0] === 'stealth' || keys[0] === 'holster' || keys[0] === 'hack' || keys[0] === 'phone')) {
           this.pressButton(keys[0]); changed = true; continue;
         }
         touches.set(t.identifier, keys);
@@ -151,7 +151,7 @@ const Input = {
     app.addEventListener('touchend', off, { passive: false });
     app.addEventListener('touchcancel', off, { passive: false });
     // кнопки-пилюли
-    for (const [id, name] of [['bSel', 'select'], ['bSt', 'start'], ['bW', 'weapon'], ['bH', 'stealth'], ['bU', 'holster'], ['bK', 'hack']]) {
+    for (const [id, name] of [['bSel', 'select'], ['bSt', 'start'], ['bW', 'weapon'], ['bH', 'stealth'], ['bU', 'holster'], ['bK', 'hack'], ['bP', 'phone']]) {
       el[id].addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); this.pressButton(name); }, { passive: false });
     }
     el.bT.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); this.pressButton('time'); }, { passive: false });
@@ -171,6 +171,7 @@ const Input = {
     else if (name === 'stealth') { this.pressed.stealth = 1; refreshButtons(); }
     else if (name === 'holster') { this.pressed.holster = 1; refreshButtons(); }
     else if (name === 'hack') { this.pressed.hack = 1; refreshButtons(); }
+    else if (name === 'phone') { this.pressed.phone = 1; refreshButtons(); }
   },
   clearPressed() { for (const k in this.pressed) this.pressed[k] = 0; this.startPressed = false; this.selectPressed = false; this.pausePressed = false; this.screenPressed = false; },
 };
@@ -290,6 +291,7 @@ const Player = {
     this.jumpBuf = Math.max(0, (this.jumpBuf || 0) - dt);
     if (Input.pressed.jump) this.jumpBuf = 0.14;
     if (Input.pressed.up && G.mode === 'play') Level.tryInteract();
+    if (Input.pressed.phone && G.mode === 'play') Phone.open();
     if (G.mode === 'play') {
       if (Input.pressed.wprev) this.cycleWeapon(-1);
       if (Input.pressed.wnext || Input.pressed.weapon) this.cycleWeapon(1);
@@ -379,7 +381,7 @@ const Player = {
   },
   muzzleLocal(frameName) {
     const vw = this.visualWeapon();
-    const key = (G.matrix ? 'M' : 'N') + ':' + vw;
+    const key = (G.matrix ? 'M' : (G.identity === 'zelenin' ? 'Z' : 'N')) + ':' + vw;
     const fr = Sprites.hero[key] || Sprites.hero['N:N'];
     let name = frameName || this.frameName();
     if (!fr.m[name]) name = 'aim:' + this.aim;
@@ -478,7 +480,7 @@ const Player = {
   },
   draw() {
     if (this.dead && this.deadT > 1.2) return;
-    let img, key = G.matrix ? 'M' : 'N';
+    let img, key = G.matrix ? 'M' : (G.identity === 'zelenin' ? 'Z' : 'N');
     if (this.invuln > 0 && Math.floor(this.invuln * 16) % 2 === 0 && !this.dead) key = 'F';
     if (this.barrier > 0 && Math.floor(this.barrier * 12) % 2 === 0) key = 'B';
     const fr = Sprites.heroFrame(key, this.visualWeapon());
@@ -697,6 +699,7 @@ function updateItems(dt) {
       else if (it.kind === 'h') { Player.hp = Math.min(Player.maxHp, Player.hp + 2); toast('+2 ЗДОРОВЬЯ', 1.2, '#ff7a8a'); Sound.sfx.heal(); }
       else if (it.kind === 'k') { addScore(750, it.x, it.y); G.wave = Math.min(100, G.wave + 45); toast('КЛЮЧ ИКС: +750', 1.2, '#ffd84a'); Sound.sfx.power(); }
       else if (it.kind === 'memory') collectMemory(it.mem);
+      else if (it.kind === 'book') collectBook(it.book);
       else if (it.kind === 'g') { toast('ГРАНАТА', 1, '#ff8b2b'); for (const e of Enemies.list) if (!e.dead && Math.abs(e.x - G.camX - W / 2) < W / 2 + 20) killEnemy(e, 6, true); if (Boss.active && !Boss.dying) Boss.hit(15); Sound.sfx.boom(2); G.flash = 0.5; }
       Haptic.impact('light');
     }
@@ -722,6 +725,17 @@ function drawItems() {
       DC.fillStyle = '#fff';
       DC.fillRect(Math.round(it.x), Math.round(yy - 10), 1, 2);
       Font.draw('ПАМЯТЬ', Math.round(it.x), Math.round(yy - 23), col, { align: 'center', scale: 1 });
+    } else if (it.kind === 'book') {
+      const yy = it.y + Math.sin(it.t * 3) * 1.5;
+      DC.globalAlpha = 0.2;
+      pcircle(DC, it.x, yy - 7, 10, '#ffd84a');
+      DC.globalAlpha = 1;
+      rr(it.x - 7, yy - 12, 14, 11, '#3a1f2a');
+      rr(it.x - 6, yy - 11, 12, 9, '#d7bd7a');
+      rr(it.x - 1, yy - 11, 1, 9, '#7a4a3a');
+      rr(it.x - 5, yy - 9, 4, 1, '#7a4a3a');
+      rr(it.x + 1, yy - 9, 4, 1, '#7a4a3a');
+      Font.draw('КНИГА', it.x, yy - 25, '#ffd84a', { align: 'center', scale: 1 });
     } else if (it.kind === 'w') {
       rr(it.x - 7, it.y - 10, 14, 10, G.matrix ? '#0a3a18' : '#1a1a2e');
       rr(it.x - 7, it.y - 10, 14, 1, G.matrix ? '#178a3c' : '#7a7a98');

@@ -161,17 +161,19 @@ const PN = {
   smoke: '#5a5a66', fire1: '#fff7c2', fire2: '#ffcf3a', fire3: '#ff7a1a', fire4: '#c2321a',
   heart: '#ff3b4a', heartDk: '#5a1a22',
 };
-const PM = {}, PH = {}, PA = {}, PF = {}, PB = {};
+const PM = {}, PH = {}, PA = {}, PF = {}, PB = {}, PZ = {};
 for (const k in PN) {
   PM[k] = toMatrix(PN[k]);          // мир-код
   PH[k] = toMatrix(PN[k], 0.18);    // герой в матрице — ярче
   PA[k] = toMatrix(PN[k], 0.32);    // агенты — почти белые
   PF[k] = '#ffffff';                // вспышка попадания
   PB[k] = mixHex(PN[k], '#7ae8ff', 0.55);  // барьер
+  PZ[k] = mixHex(PN[k], '#7a9aff', 0.52);  // тело Зеленина во временном шве
 }
 Object.assign(PM, { lens: '#001a06', glint: '#e8ffe8', eb: '#d8ffd8', ebHi: '#ffffff', pb: '#9dffb0', fire1: '#eaffea', fire2: '#7dff8e', fire3: '#2fd156', fire4: '#0f7a2c', smoke: '#0d4a1f', heart: '#7dff8e', heartDk: '#0b3a17', cat: '#0c3a18' });
 Object.assign(PH, { lens: '#000a02', glint: '#ffffff' });
 Object.assign(PA, { agGlass: '#001505' });
+Object.assign(PZ, { hair: '#17243f', hairHi: '#36528a', beard: '#1a2742', jacket: '#202d52', jacketHi: '#425a96', pants: '#1a2442', pantsHi: '#334a7c', glint: '#e8f2ff' });
 
 function palFor(x, y) {
   if (G.matrix) return PM;

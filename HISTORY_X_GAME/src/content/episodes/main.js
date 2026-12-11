@@ -1,4 +1,4 @@
-// Основная кампания: 11 уровней, общие осколки памяти и финальный выбор.
+// Основная кампания: 12 уровней, общие осколки памяти и финальный выбор.
 SX.registerEpisode({
   id: 'main',
   title: 'ПРЕДЕЛЬНОЕ ИЗМЕНЕНИЕ',
@@ -8,7 +8,7 @@ SX.registerEpisode({
   url: 'index.html',
   levels: [
     'main-01', 'main-02', 'main-03', 'main-04', 'main-05', 'main-06',
-    'main-07', 'main-08', 'main-09', 'main-10', 'main-11',
+    'main-07', 'main-08', 'main-09', 'main-10', 'main-12', 'main-11',
   ],
   memories: true,
 });

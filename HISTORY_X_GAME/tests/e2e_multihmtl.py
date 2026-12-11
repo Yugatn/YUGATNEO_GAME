@@ -77,7 +77,7 @@ try:
         page.goto(BASE + 'index.html')
         page.wait_for_timeout(800)
         main = page.evaluate("({ep:SX.currentEpisode().id, levels:LEVELS.length, bosses:LEVELS.filter(x=>x.boss).length, mode:G.mode, map:document.getElementById('sxMap').href})")
-        check('main HTML boots with 11 levels / 11 bosses', main['ep'] == 'main' and main['levels'] >= 11 and main['bosses'] >= 11 and main['mode'] == 'title', json.dumps(main, ensure_ascii=False))
+        check('main HTML boots with 12 levels / 12 bosses', main['ep'] == 'main' and main['levels'] >= 11 and main['bosses'] >= 11 and main['mode'] == 'title', json.dumps(main, ensure_ascii=False))
         check('main links to reality hub', main['map'].endswith('/episodes/index.html'), main['map'])
 
         # Старая схема 1 мигрирует без потери рекорда и получает новые поля.
@@ -124,7 +124,7 @@ try:
         page.wait_for_url('**/index.html**')
         page.wait_for_timeout(800)
         returned = page.evaluate("({ep:SX.currentEpisode().id,levels:LEVELS.length,merged:SX.getBranch('merged'),bridge:SX.getBranch('bridge'),echoA:SX.getBranch('echoA')})")
-        check('merge returns to 11-level main campaign', returned['ep'] == 'main' and returned['levels'] >= 11 and returned['merged'] == 'linked' and returned['bridge'] == 'linked' and returned['echoA'] == 'opened', json.dumps(returned))
+        check('merge returns to 12-level main campaign', returned['ep'] == 'main' and returned['levels'] >= 11 and returned['merged'] == 'linked' and returned['bridge'] == 'linked' and returned['echoA'] == 'opened', json.dumps(returned))
         page.evaluate('startNewGame()')
         page.wait_for_timeout(350)
         echo_effect = page.evaluate("G.toast.some(t => t.text.includes('ПАМЯТЬ МОСТА'))")

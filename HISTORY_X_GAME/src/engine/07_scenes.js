@@ -76,7 +76,7 @@ const INTRO = [
   ] },
   { who: 'МИРА', color: '#ff8ad8', lines: [
     'НОЧНОЙ ДОЖДЬ. КОНСТРУКТ. ПОРОГ. СКЛАДКА. ОТЕЛЬ. ЛИМБ. ТИШИНА.',
-    'ОБЩИЙ СОН. ПОЕЗД «КИК». САД СОГЛАСИЯ. ЗАТЕМ — ПРОТОКОЛ.',
+    'ОБЩИЙ СОН. ПОЕЗД «КИК». САД СОГЛАСИЯ. БРОНЕПОЕЗД. ЗАТЕМ — ПРОТОКОЛ.',
     'ШЕСТНАДЦАТЬ ОСКОЛКОВ ПАМЯТИ ОТКРОЮТ ПУТЬ БЕЗ ПРИНУЖДЕНИЯ.',
   ] },
   { who: 'ЮГАТН · ПЕРЕД ВХОДОМ', color: '#a9c8ff', lines: [
@@ -466,8 +466,64 @@ const INTERLUDES = {
     ]
   },
   "9": {
-    "title": "ПЕРЕД ПРЕДЕЛЬНЫМ ИЗМЕНЕНИЕМ",
+    "title": "ШОВ В ПРОШЛОЕ",
     "pages": [
+      [
+        {
+          "who": "ЗЕЛЕНИН",
+          "color": "#a9c8ff",
+          "text": "Сад показал нам цену согласия. Но я нашёл в архиве незакрытый шов: 1918 год, Бронепоезд БРОцкого."
+        },
+        {
+          "who": "МИРА",
+          "color": "#ff8ad8",
+          "text": "Это не экскурсия. Кто-то захватил поезд и запер Троцкого в головном. Если прошлое сомкнётся, вирус получит ещё один аргумент: революция всегда заканчивается одной волей."
+        },
+        {
+          "who": "БРОЦКИЙ",
+          "color": "#ffd84a",
+          "text": "Я помню этот рейс. Комиссар Единого субъекта называл людей грузом. Мы тогда не успели открыть головной поезд."
+        }
+      ],
+      [
+        {
+          "who": "ЗЕЛЕНИН",
+          "color": "#a9c8ff",
+          "text": "Я удержу шов с этой стороны. Но войти придётся тебе, Югатн. На той стороне твоё сознание пробудится в моём теле."
+        },
+        {
+          "who": "ЮГАТН",
+          "color": "#a9c8ff",
+          "text": "Я не стану распоряжаться твоим телом как трофеем. Ты будешь рядом — и я верну тебе управление."
+        },
+        {
+          "who": "ЗЕЛЕНИН",
+          "color": "#a9c8ff",
+          "text": "Тогда иди. Крыши, книги и старый смартфон помогут добраться до Троцкого. А я удержу время, пока ты не вернёшься."
+        }
+      ]
+    ]
+  },
+  "10": {
+    "title": "ВОЗВРАЩЕНИЕ ИЗ 1918-ГО",
+    "pages": [
+      [
+        {
+          "who": "ТРОЦКИЙ · ЗАПИСЬ ШВА",
+          "color": "#ffd84a",
+          "text": "Ты открыл головной поезд и не сделал из меня знамя. Теперь возвращайся: живой человек важнее любого маршрута."
+        },
+        {
+          "who": "ЗЕЛЕНИН",
+          "color": "#a9c8ff",
+          "text": "Шов закрывается. Югатн, я снова чувствую руки. Ты вернул мне тело — и не оставил себе чужую жизнь."
+        },
+        {
+          "who": "МИРА",
+          "color": "#ff8ad8",
+          "text": "Комиссар хотел отменить трансперсональную революцию одной волей. Но спасение Троцкого показало другое: революция начинается там, где другой перестаёт быть мишенью."
+        }
+      ],
       [
         {
           "who": "ХОР · ЭХО",
@@ -559,6 +615,8 @@ function startNewGame() {
 function startLevel(i, fromCheckpoint) {
   G.stage = i;
   Level.load(i);
+  G.identity = Level.def.identity || 'yugatn';
+  if (typeof Phone !== 'undefined') Phone.reset();
   let ck = null;
   if (fromCheckpoint && G.checkpoint && G.checkpoint.stage === i) ck = G.checkpoint;
   else G.checkpoint = null;
@@ -593,6 +651,11 @@ function startLevel(i, fromCheckpoint) {
     const gy = Level.groundTopAt(c.x);
     if (gy > 0) items.push({ kind: 'w', w: c.w, cache: true, x: c.x, y: gy - 2, t: 0, vx: 0, vy: 0, onGround: true, dead: false });
   }
+  // Книги на пути: текст остаётся частью уровня, а не заменяет осколки памяти.
+  for (const b of Level.def.books || []) {
+    const gy = b.y !== undefined ? b.y : Level.groundTopAt(b.x) - 2;
+    if (gy > 0) items.push({ kind: 'book', book: { ...b }, x: b.x, y: gy, t: 0, vx: 0, vy: 0, onGround: true, dead: false });
+  }
   // Осколки памяти необязательны: пропущенные можно найти в следующем цикле.
   // У ветвей реальностей может быть собственный архив (memories: false).
   const episode = SX.currentEpisode();
@@ -602,7 +665,9 @@ function startLevel(i, fromCheckpoint) {
     const gy = Level.groundTopAt(mem.x);
     if (gy >= 0) items.push({ kind: 'memory', mem, x: mem.x, y: gy - 24, t: 0, vx: 0, vy: 0, onGround: true, dead: false });
   }
-  if (i === 0 && episode.id === 'main' && SX.getBranch('merged') === 'linked') {
+  if (i === 11 && episode.id === 'main' && SX.getBranch('trainTrotsky') === 'rescued') {
+    toast('ПАМЯТЬ 1918-ГО: ТРОЦКИЙ СВОБОДЕН · ПРОШЛОЕ НЕ СТАЛО КЛЕТКОЙ', 4.5, '#ffd84a');
+  } else if (i === 0 && episode.id === 'main' && SX.getBranch('merged') === 'linked') {
     toast('ПАМЯТЬ МОСТА: ДВА НЕБА ОСТАЛИСЬ В ПОЛЕ', 4.5, '#7dff8e');
   } else if (i === 0 && memoryCount() === 0) {
     toast('ОСКОЛКИ ПАМЯТИ РАСКРЫВАЮТ ИСТОРИЮ ПОЛЯ', 3.8, '#ff8ad8');
@@ -1007,6 +1072,7 @@ function onBackButton() {
   else if (G.mode === 'weapon') { G.mode = SCENES.weaponFrom || 'pause'; Sound.sfx.select(); }
   else if (G.mode === 'episodeComplete') SX.goToHub();
   else if (G.mode === 'hack') Hack.abort();
+  else if (G.mode === 'phone') Phone.close();
 }
 function pauseItems() {
   const a = ['ПРОДОЛЖИТЬ', 'ЗАНОВО', 'ОРУЖИЕ', 'АРХИВ ПОЛЯ', 'ПОЛНЫЙ ЭКРАН', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ'), 'НА ГЛАВНУЮ'];
@@ -1083,6 +1149,8 @@ function drawHUD() {
   if (m) {
     const s = 'МАТРИЦА // ЦИКЛ ' + G.cycle;
     if ((G.tick * 2 | 0) % 3 !== 0) Font.draw(s, 6, 26, '#3dff7a', { scale: 1 });
+  } else if (G.identity === 'zelenin') {
+    Font.draw('СОЗНАНИЕ: ЮГАТН · ТЕЛО: ЗЕЛЕНИН', 6, 26, '#a9c8ff', { scale: 1 });
   } else {
     const aa = activeAllies();
     Font.draw('ПОЛЕ: ЮГАТН' + (aa.length ? ' +' + aa.length : '') + ' · ЦИКЛ ' + G.cycle, 6, 26, '#5a5a70', { scale: 1 });
@@ -1125,7 +1193,8 @@ function drawHUD() {
   // Текущее правило слоя — коротко и всегда на экране.
   if (G.mode === 'play' && Level.def) {
     let rule = '';
-    if (Level.def.layers) rule = 'СЛОЙ: ' + Level.layerName() + ' · ↑ У ШВА · ПЛАТФОРМЫ МЕНЯЮТ ПЛОТЬ';
+    if (Level.def.train) rule = 'ПОЕЗД ИДЁТ · КНИГИ ' + Level.booksRead + '/' + (Level.def.books || []).length + ' · O: ТЕЛЕФОН';
+    else if (Level.def.layers) rule = 'СЛОЙ: ' + Level.layerName() + ' · ↑ У ШВА · ПЛАТФОРМЫ МЕНЯЮТ ПЛОТЬ';
     else if (Level.def.chase) rule = Boss.active ? 'ГОЛОВНОЙ ВАГОН · РАЗРЫВ ОСТАНОВЛЕН' : 'РАЗРЫВ СЛЕВА · НЕ ОСТАНАВЛИВАЙСЯ';
     else if (Level.def.beacons) {
       const ch = Level.channeling !== null ? Level.beacons[Level.channeling] : null;
@@ -1141,6 +1210,7 @@ function drawHUD() {
       if (ht) Font.draw((Input.touchUsed ? 'ВЗЛОМ: ' : 'V: ') + Hack.targetName(ht), W / 2, G.viewH - (touchBottomReserve() ? touchBottomReserve() + 13 : 18), '#ffd84a', { align: 'center', scale: 1, shadow: '#000' });
       else if (Player.stealth) Font.draw('B: ТИХО ОСВОБОДИТЬ СЗАДИ · ' + (Input.touchUsed ? 'ТЕНЬ: ВЫЙТИ' : 'H: ВЫЙТИ'), W / 2, G.viewH - (touchBottomReserve() ? touchBottomReserve() + 13 : 18), '#a9c8ff', { align: 'center', scale: 1, shadow: '#000' });
       else if (Player.holstered) Font.draw('B: ТИХО ОСВОБОДИТЬ · ' + (Input.touchUsed ? 'УБРАТЬ: ДОСТАТЬ' : 'U: ДОСТАТЬ'), W / 2, G.viewH - (touchBottomReserve() ? touchBottomReserve() + 13 : 18), '#a9c8ff', { align: 'center', scale: 1, shadow: '#000' });
+      else if (Level.def.phone) Font.draw(Input.touchUsed ? 'ТЕЛЕФОН: ЗВОНОК · ОРУЖИЕ: СМЕНА' : 'O: ТЕЛЕФОН · Q/E: ОРУЖИЕ · U: УБРАТЬ · H: ТЕНЬ', W / 2, G.viewH - (touchBottomReserve() ? touchBottomReserve() + 13 : 18), '#5a5a70', { align: 'center', scale: 1, shadow: '#000' });
       else Font.draw(Input.touchUsed ? 'ОРУЖИЕ: СМЕНА · УБРАТЬ: РУКИ' : 'Q/E: ОРУЖИЕ · U: УБРАТЬ · H: ТЕНЬ · V: ВЗЛОМ', W / 2, G.viewH - (touchBottomReserve() ? touchBottomReserve() + 13 : 18), '#5a5a70', { align: 'center', scale: 1, shadow: '#000' });
     }
   }
@@ -1469,6 +1539,11 @@ function briefScene(dt) {
   Font.draw(d.sub, W / 2, y + 20, '#a9c8ff', { align: 'center', scale: 1 });
   Font.draw('ЦИКЛ ' + G.cycle + (G.cycle > 1 ? ' · ВРАГИ ЗЛЕЕ' : '') + ' · ПЕРЕРОЖДЕНИЙ ' + save.rebirths, W / 2, y + 34, '#5a5a70', { align: 'center', scale: 1 });
   let yy = y + 50;
+  if (d.identity === 'zelenin') {
+    Font.draw('ПРОБУЖДЕНИЕ В ПРОШЛОМ', W / 2, yy, '#ffd84a', { align: 'center', scale: 1 }); yy += 11;
+    for (const ln of Font.wrap('СОЗНАНИЕ ЮГАТНА · ТЕЛО ЗЕЛЕНИНА', W - 34, 1)) { Font.draw(ln, W / 2, yy, '#eaffea', { align: 'center', scale: 1 }); yy += 10; }
+    yy += 4;
+  }
   for (const ln of Font.wrap(d.objective || '', W - 34, 1)) { Font.draw(ln, W / 2, yy, '#7dff8e', { align: 'center', scale: 1 }); yy += 10; }
   yy += 4;
   if (d.tip) {
@@ -1691,6 +1766,7 @@ function updateGame(dt) {
     case 'pause': pauseScene(); break;
     case 'weapon': weaponScene(dt); break;
     case 'hack': Hack.update(dt); updateParticles(dt); break;
+    case 'phone': Phone.update(dt); updateParticles(dt); break;
     case 'law': lawScene(dt); break;
     case 'choice': choiceScene(dt); break;
     case 'episodeComplete': episodeCompleteScene(dt); break;
@@ -1749,7 +1825,7 @@ function render() {
     DC.save(); Hack.draw(); DC.restore();
     RENDER_ONLY = false; return;
   }
-  if (G.mode === 'play' || G.mode === 'portal' || G.mode === 'dying' || G.mode === 'pause' || G.mode === 'clear') {
+  if (G.mode === 'play' || G.mode === 'portal' || G.mode === 'dying' || G.mode === 'pause' || G.mode === 'clear' || G.mode === 'phone') {
     const sx = Math.round(G.camX + G.shakeX), sy = Math.round(G.camY + G.shakeY);
     DC.save();
     // дождь за миром
@@ -1776,6 +1852,7 @@ function render() {
       DC.globalAlpha = 1;
     }
     drawHUD();
+    if (G.mode === 'phone') Phone.draw();
     if (G.mode === 'pause') pauseScene();
     if (G.mode === 'dying') {
       const a = clamp((SCENES.dieT - 0.5) / 1.2, 0, 0.75);

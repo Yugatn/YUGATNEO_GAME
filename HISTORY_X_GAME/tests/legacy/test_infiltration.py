@@ -65,7 +65,7 @@ with sync_playwright() as p:
     ck('failed hack has a cost', page.evaluate('!Hack.active && G.mode==="play" && Player.hp<4'), page.evaluate('({mode:G.mode,hp:Player.hp})'))
 
     # Final core: nodes must be answered first, then the Protocol itself.
-    page.evaluate("startLevel(10);G.mode='play';__SX.god();Player.x=Level.bossDef.x-160;Player.y=100;")
+    page.evaluate("startLevel(LEVELS.length-1);G.mode='play';__SX.god();Player.x=Level.bossDef.x-160;Player.y=100;")
     page.wait_for_timeout(1000)
     ck('final boss active', page.evaluate('Boss.active'))
     page.evaluate("for(const n of Boss.nodes)n.dead=true;Player.x=Boss.x-70;Player.y=Boss.y-20;")

@@ -34,6 +34,8 @@
     echoA: "opened",
     bridge: "linked",
     merged: "linked",
+    trainCall: "done",
+    trainTrotsky: "rescued",
     law: "installed",
     matrix: "cured",
     wars: "ended"

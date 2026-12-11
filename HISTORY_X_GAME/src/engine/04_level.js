@@ -64,7 +64,7 @@ const MEMORIES = [
     text: 'В архиве тишины Господин Никто увидел свою несостоявшуюся жизнь: он мог остаться неподвижным и никогда больше не предать. Но пауза не вернула тех, кого он не услышал. Теперь он знает: безопасность без действия — ещё одна форма исчезновения. Он не просит других двигаться за него; он встаёт рядом, когда кто-то выбирает шаг.',
   },
   {
-    id: 'm11', level: 10, x: 360, who: 'ПОЛЕ', color: '#7dff8e', title: 'НЕВНЕДРЁННЫЙ МИР',
+    id: 'm11', level: 11, x: 360, who: 'ПОЛЕ', color: '#7dff8e', title: 'НЕВНЕДРЁННЫЙ МИР',
     short: 'Поле: Закон защищает здоровье и развитие. Поэтому ИИ не может участвовать в войне.',
     text: 'Последний осколок не называет реальность по имени. Город может быть кодом, сон — способом войти в него, а пробуждение — ещё одним слоем. Но Югатн знает лекарство: Закон развития Амбивалентного Солипсизма. Можно лишь то, что не вредит здоровью и развитию Субъекта. Внедрённый в архитектуру ИИ Закон запрещает машине участвовать в войне. Поэтому предельное изменение заканчивается не новым приказом, а исцелением Матрицы и прекращением всех войн.',
   },
@@ -97,14 +97,23 @@ const Level = {
   cur: null, def: null, solids: [], plats: [], propMap: {}, anchors: [], kicks: [], beacons: [],
   foldT: 0, foldPhase: 0, foldPulse: 0, foldHold: 0, checkpoint: null, interaction: null,
   layer: 0, layerPulse: 0, channeling: null, chaseX: 0, terminals: [],
+  ladders: [], blocks: [], rescue: null, booksRead: 0, trainDistance: 0,
   load(i) {
     this.def = LEVELS[i % LEVELS.length];
     this.cur = i;
     this.solids = this.def.grounds.map(g => ({ x: g[0], y: g[2] * 16, w: g[1] - g[0], h: (ROWS - g[2]) * 16 + 32 }));
+    // Блоки броневагонов: пожар и заслонки перекрывают низ, но оставляют
+    // верхний путь по крыше. Это геометрия уровня, а не декорация.
+    this.blocks = (this.def.blocks || []).map(b => ({ ...b }));
+    for (const b of this.blocks) this.solids.push({ x: b.x, y: b.y, w: b.w, h: b.h, block: true });
     // Обычные разрывы остаются короткими. Исключения (Лимб) сознательно
     // требуют включить мосты тотемами — это не ошибка геометрии.
     if (!this.def.preserveGaps) {
-      for (let j = 0; j < this.solids.length - 1; j++) {
+      // Заслонки — вертикальные препятствия, а не соседи земли в массиве.
+      // Нельзя выравнивать их как участки пола: иначе пожарная полоса
+      // вытягивается на сотни пикселей и перекрывает весь вагон.
+      const groundCount = this.def.grounds.length;
+      for (let j = 0; j < groundCount - 1; j++) {
         const s = this.solids[j], n = this.solids[j + 1];
         const gap = n.x - (s.x + s.w);
         const maxGap = (this.cur === 0 && j === 0) ? 12 : 32;
@@ -124,6 +133,9 @@ const Level = {
       const tx = Math.floor(this.def.width * f), gy = this.groundTopAt(tx);
       if (gy > 0) this.terminals.push({ x: tx, y: gy, hacked: false });
     }
+    this.ladders = (this.def.ladders || []).map((l, idx) => ({ ...l, idx }));
+    this.rescue = this.def.rescue ? { ...this.def.rescue, done: false, t: 0 } : null;
+    this.booksRead = 0; this.trainDistance = 0;
     this.anchors = (this.def.anchors || []).map((a, idx) => ({ ...a, idx, active: false, t: 0 }));
     this.kicks = (this.def.kicks || []).map(k => ({ ...k, t: 0 }));
     this.beacons = (this.def.beacons || []).map((b, idx) => ({ ...b, idx, active: false, charge: 0, need: b.need || 4, waveT: 0, t: 0 }));
@@ -233,6 +245,34 @@ const Level = {
     toast('ХОР ОТВЕЧАЕТ ВОЛНОЙ', 1, '#ff8b7a');
   },
   tryInteract() {
+    // Бронепоезд: люк между вагоном и крышей, затем освобождение Троцкого.
+    for (const l of this.ladders) {
+      if (Math.abs(Player.x - l.x) > 18) continue;
+      const top = l.top * 16, bottom = l.bottom * 16;
+      const nearTop = Math.abs(Player.y - top) < 18;
+      const nearBottom = Math.abs(Player.y - bottom) < 18;
+      if (!nearTop && !nearBottom) continue;
+      const toTop = nearBottom;
+      Player.x = l.x; Player.y = toTop ? top : bottom;
+      Player.vy = 0; Player.vx = 0; Player.onGround = false; Player.jumps = 0;
+      toast(toTop ? 'ЛЮК: НА КРЫШУ' : 'ЛЮК: В ВАГОН', 1.2, '#a9c8ff');
+      Sound.sfx.jump(); spawnDust(Player.x, Player.y, 4);
+      return true;
+    }
+    if (this.rescue && !this.rescue.done && G.bossDefeated) {
+      const gy = this.rescue.y || this.groundTopAt(this.rescue.x);
+      if (Math.abs(Player.x - this.rescue.x) < 36 && Math.abs(Player.y - gy) < 48) {
+        this.rescue.done = true; this.rescue.t = 0;
+        G.bossDefeated = true;
+        Player.invuln = 99;
+        addScore(2500, this.rescue.x, gy - 40);
+        SX.setBranch('trainTrotsky', 'rescued');
+        say('ТРОЦКИЙ', 'ТЫ ПРИШЁЛ НЕ ЗА МОИМ ИМЕНЕМ. ТЫ ВЕРНУЛ МНЕ ПРАВО НЕ БЫТЬ МАТЕРИАЛОМ. ВОЗВРАЩАЙСЯ В СВОЁ ВРЕМЯ — МАТРИЦУ НЕЛЬЗЯ ВЫЛЕЧИТЬ ИЗ ПРОШЛОГО.', '#ffd84a', 6, 2);
+        toast('ТРОЦКИЙ СПАСЁН · ГОЛОВНОЙ ПОЕЗД СВОБОДЕН', 3.4, '#7dff8e');
+        Sound.sfx.power(); Haptic.notify('success');
+        return true;
+      }
+    }
     // Резонансные голоса: начать удержание, затем защищать круг.
     let bestB = null, bd = 44;
     for (const b of this.beacons) {
@@ -295,6 +335,11 @@ const Level = {
     for (const k of this.kicks) k.t = Math.max(0, k.t - dt);
     for (const b of this.beacons) b.t += dt;
     this.layerPulse = Math.max(0, this.layerPulse - dt);
+    if (this.def.train) this.trainDistance += dt * (this.def.train.speed || 80);
+    if (this.rescue && this.rescue.done) {
+      this.rescue.t += dt;
+      if (this.rescue.t > 4.2 && G.mode === 'play') levelClear();
+    }
     if (this.channeling !== null) {
       const b = this.beacons[this.channeling];
       const gy = b ? this.groundTopAt(b.x) : -1;
@@ -327,6 +372,15 @@ const Level = {
     // Подсказка взаимодействия всегда относится к ближайшему объекту.
     this.interaction = null;
     let bd = 34;
+    for (const l of this.ladders) {
+      if (Math.abs(Player.x - l.x) > 18) continue;
+      const top = l.top * 16, bottom = l.bottom * 16;
+      if (Math.abs(Player.y - top) < 18 || Math.abs(Player.y - bottom) < 18) this.interaction = { ladder: l };
+    }
+    if (this.rescue && !this.rescue.done && G.bossDefeated) {
+      const gy = this.rescue.y || this.groundTopAt(this.rescue.x);
+      if (Math.abs(Player.x - this.rescue.x) < 42 && Math.abs(Player.y - gy) < 48) this.interaction = { rescue: this.rescue };
+    }
     for (const b of this.beacons) {
       if (b.active) continue;
       const gy = this.groundTopAt(b.x);
@@ -513,6 +567,10 @@ function bgSky(theme, m, camX, camY) {
     for (let i = -1; i < W / 96 + 2; i++) rr(i * 96 + drift, 54 + Math.sin(i + G.tick * 0.4) * 8, 54, 1, m ? '#3dff7a' : '#c9b8ff');
     DC.globalAlpha = 1;
   } else if (theme === 'rail') {
+    if (Level.def && Level.def.train) {
+      TrainFX.drawBackground(m, camX, camY);
+      return;
+    }
     // Поезд-кик: рельсы, столбы и приближающийся разрыв.
     const off = -((camX * 0.4) % 88);
     for (let i = -1; i < W / 88 + 2; i++) {
@@ -562,7 +620,16 @@ function drawGround(s, m, camX) {
   const x0 = Math.max(s.x, Math.floor(camX / 16) * 16 - 16), x1 = Math.min(s.x + s.w, camX + W + 32);
   for (let x = x0; x < x1; x += 16) {
     const row = s.y, depth = Math.min(3, ROWS - Math.floor(row / 16));
-    if (Level.theme() === 'city') {
+    const armoredTrain = !!(Level.def && Level.def.train);
+    if (armoredTrain) {
+      rr(x, row, 16, 16, m ? '#06130a' : '#252532');
+      rr(x, row, 16, 2, m ? '#178a3c' : '#9a92a8');
+      rr(x, row + 2, 16, 14, m ? '#08240f' : '#191923');
+      rr(x + 7, row + 2, 1, 14, m ? '#0f5c28' : '#363648');
+      rr(x + 2, row + 5, 2, 2, m ? '#3dff7a' : '#b5a88a');
+      rr(x + 12, row + 11, 2, 2, m ? '#3dff7a' : '#b5a88a');
+      if (((x / 16) | 0) % 5 === 0) Font.draw('БРО', x + 1, row + 7, m ? '#178a3c' : '#705064', { scale: 1 });
+    } else if (Level.theme() === 'city') {
       rr(x, row, 16, 3, m ? '#0c3a1a' : '#3c3c52');
       rr(x, row, 16, 1, m ? '#176a30' : '#7a7a98');
       rr(x, row + 3, 16, 13, m ? '#08240f' : '#1b1b2c');
@@ -641,7 +708,14 @@ function drawPlatform(p, m) {
     DC.globalAlpha = 1;
     return;
   }
-  if (theme === 'fold') {
+  if (theme === 'rail' && Level.def && Level.def.train) {
+    rr(p.x, p.y, p.w, 3, m ? '#178a3c' : '#b0a8b5');
+    rr(p.x, p.y + 3, p.w, 3, m ? '#08240f' : '#2b2b39');
+    for (let x = p.x + 4; x < p.x + p.w; x += 10) {
+      rr(x, p.y + 1, 2, 2, m ? '#7dff8e' : '#e0d6bd');
+      rr(x + 3, p.y + 3, 1, 3, m ? '#0f5c28' : '#44445a');
+    }
+  } else if (theme === 'fold') {
     rr(p.x, p.y, p.w, 2, m ? '#178a3c' : (p.phase === 1 ? '#7a3ad1' : '#b05ac8'));
     rr(p.x, p.y + 2, p.w, 4, m ? '#08240f' : '#1c0b30');
     for (let x = p.x + 4; x < p.x + p.w; x += 8) rr(x, p.y + 2, 1, 4, m ? '#0b2e16' : '#3d1758');
@@ -893,6 +967,12 @@ function drawWater(camX, m) {
 
 // ---------------------- ШВЫ, ТОТЕМЫ И КИКИ ----------------------
 function drawLevelMechanics() {
+  if (Level.interaction && Level.interaction.ladder && !Player.dead) {
+    const l = Level.interaction.ladder;
+    const top = l.top * 16, bottom = l.bottom * 16;
+    const onTop = Math.abs(Player.y - top) < 18;
+    Font.draw(onTop ? '↑: СПУСТИТЬСЯ В ВАГОН' : '↑: ПОДНЯТЬСЯ НА КРЫШУ', l.x, top - 25, '#fff3c4', { align: 'center', scale: 1 });
+  }
   for (const a of Level.anchors) {
     const gy = Level.groundTopAt(a.x);
     if (gy < 0) continue;
@@ -987,6 +1067,7 @@ function drawWorld(camX, camY) {
   // земля
   for (const s of Level.solids) if (s.x + s.w > camX - 32 && s.x < camX + W + 32) drawGround(s, m, camX);
   for (const p of Level.plats) if (p.x + p.w > camX - 16 && p.x < camX + W + 16) drawPlatform(p, m);
+  if (Level.def.train) TrainFX.drawStructures();
   drawLevelMechanics();
   Stealth.drawSenses();
   Hack.drawWorld();
@@ -996,6 +1077,8 @@ function drawWorld(camX, camY) {
   for (const e of Enemies.list) drawEnemy(e);
   Boss.draw();
   drawChaseWall();
+  if (Level.def.train) TrainFX.drawRescue();
+  drawItems();
   Player.draw();
   drawBullets();
   drawParticles();

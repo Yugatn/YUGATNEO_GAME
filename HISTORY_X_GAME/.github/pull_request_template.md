@@ -14,5 +14,5 @@
 - [ ] `npm run test:story`
 - [ ] `npm run test:mobile`
 - [ ] keyboard + Telegram touch, portrait/landscape
-- [ ] opening 12 px, 11 уровней и финалы не сломаны
+- [ ] opening 12 px, 12 уровней и финалы не сломаны
 - [ ] сгенерированные HTML закоммичены вместе с `src/`
