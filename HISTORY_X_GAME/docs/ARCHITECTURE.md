@@ -123,3 +123,7 @@ node tools/build.mjs --list      # список страниц и статист
 ## GitHub Pages
 
 `ci.yml` проверяет архитектуру и браузерные переходы. `pages.yml` выполняет ту же проверку, собирает `_site` и публикует через официальные `configure-pages`, `upload-pages-artifact`, `deploy-pages`.
+
+## Городская игра (Ульяновск 16-bit)
+
+План развития города, решения, география и этапы — в [`CITY_ROADMAP.md`](CITY_ROADMAP.md). Социальная система — `STREET_GROUPS_PLAN.md`, `STREET_HISTORY.md`.
