@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.soft-skills",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.soft-skills",
+      "title": "Soft Skills и управление",
+      "description": "Слушание, обратная связь, переговоры, конфликты, решения и базовые навыки управления.",
+      "categoryIds": [
+        "category.soft-skills"
+      ],
+      "cover": "faculty-soft-skills"
+    },
+    {
+      "type": "direction",
+      "id": "direction.soft-skills",
+      "title": "Коммуникация, решения и командная работа",
+      "facultyId": "faculty.soft-skills",
+      "categoryIds": [
+        "category.soft-skills"
+      ],
+      "description": "Слушание, обратная связь, переговоры, конфликты, решения и базовые навыки управления."
+    }
+  ]
+}

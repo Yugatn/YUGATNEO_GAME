@@ -1,0 +1,96 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.program.video-language",
+  "version": "1.0.0",
+  "kind": "program",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.faculty.video",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.video-edit",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.video-director",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.video-camera",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.video-sound",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "id": "program.video.language",
+      "type": "program",
+      "title": "Киноязык: от кадра до монтажа",
+      "description": "Четыре курса о том, как выстроить сцену, снять, смонтировать и озвучить её.",
+      "directionId": "direction.video.edit",
+      "outcomes": [
+        "Спланировать и собрать короткую аудиовизуальную сцену, объяснить выбор ракурсов, звуков и склеек."
+      ],
+      "prerequisites": [],
+      "courseIds": [
+        "course.video.edit",
+        "course.video.director",
+        "course.video.camera",
+        "course.video.sound"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "moduleIds": [
+            "module.video.edit.m1",
+            "module.video.director.m1",
+            "module.video.camera.m1",
+            "module.video.sound.m1"
+          ]
+        },
+        {
+          "level": 2,
+          "moduleIds": [
+            "module.video.edit.m2",
+            "module.video.director.m2",
+            "module.video.camera.m2",
+            "module.video.sound.m2"
+          ]
+        },
+        {
+          "level": 3,
+          "moduleIds": [
+            "module.video.edit.m3",
+            "module.video.camera.m3",
+            "module.video.sound.m3"
+          ]
+        },
+        {
+          "level": 4,
+          "moduleIds": [
+            "module.video.edit.m4",
+            "module.video.director.m3",
+            "module.video.sound.m4"
+          ]
+        },
+        {
+          "level": 5,
+          "moduleIds": [
+            "module.video.director.m4",
+            "module.video.camera.m4",
+            "module.video.sound.m5"
+          ]
+        }
+      ],
+      "controlIds": []
+    }
+  ]
+}

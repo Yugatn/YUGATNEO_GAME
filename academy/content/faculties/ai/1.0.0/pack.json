@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.ai",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.ai",
+      "title": "Искусственный интеллект",
+      "description": "Базовые понятия, промптинг, оценка ответов, автоматизация и безопасность данных.",
+      "categoryIds": [
+        "category.ai"
+      ],
+      "cover": "faculty-ai"
+    },
+    {
+      "type": "direction",
+      "id": "direction.ai",
+      "title": "Практическое и ответственное применение ИИ",
+      "facultyId": "faculty.ai",
+      "categoryIds": [
+        "category.ai"
+      ],
+      "description": "Базовые понятия, промптинг, оценка ответов, автоматизация и безопасность данных."
+    }
+  ]
+}

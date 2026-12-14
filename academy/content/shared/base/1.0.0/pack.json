@@ -1,0 +1,109 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.shared.base",
+  "version": "1.0.0",
+  "kind": "shared",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "category",
+      "id": "category.video",
+      "title": "Видеопроизводство",
+      "description": "Практика режиссуры, монтажа, операторского дела и саунд-дизайна."
+    },
+    {
+      "type": "category",
+      "id": "category.software-development",
+      "title": "Программирование",
+      "description": "От простых скриптов к веб-приложению с тестами, API, Git и публикацией."
+    },
+    {
+      "type": "category",
+      "id": "category.vibe-coding",
+      "title": "Vibe Coding",
+      "description": "Формулируйте требования, ведите итерации с AI, проверяйте код, безопасность и релиз."
+    },
+    {
+      "type": "category",
+      "id": "category.linux",
+      "title": "Linux и среды разработки",
+      "description": "Командная строка, права, процессы, сеть, скрипты, сервисы и резервные копии."
+    },
+    {
+      "type": "category",
+      "id": "category.spreadsheets",
+      "title": "Excel и Google Таблицы",
+      "description": "Формулы, таблицы, проверка данных, сводные отчёты и типичные ошибки локали."
+    },
+    {
+      "type": "category",
+      "id": "category.ai",
+      "title": "Искусственный интеллект",
+      "description": "Базовые понятия, промптинг, оценка ответов, автоматизация и безопасность данных."
+    },
+    {
+      "type": "category",
+      "id": "category.psychology",
+      "title": "Психология и мышление",
+      "description": "Психологические понятия, качество доказательств, наблюдение и безопасная рефлексия."
+    },
+    {
+      "type": "category",
+      "id": "category.soft-skills",
+      "title": "Soft Skills и управление",
+      "description": "Слушание, обратная связь, переговоры, конфликты, решения и базовые навыки управления."
+    },
+    {
+      "type": "category",
+      "id": "category.design",
+      "title": "Дизайн и UX/UI",
+      "description": "Исследование задачи, структура интерфейса, визуальная система, прототипирование и тестирование."
+    },
+    {
+      "type": "category",
+      "id": "category.business",
+      "title": "Предпринимательство и бизнес",
+      "description": "Клиентская проблема, гипотезы, минимальный тест, экономика, продажи и операционная модель."
+    },
+    {
+      "type": "category",
+      "id": "category.analytics",
+      "title": "Аналитика данных и статистика",
+      "description": "Сбор и очистка данных, описательная статистика, визуализация и осторожная интерпретация."
+    },
+    {
+      "type": "category",
+      "id": "category.cybersecurity",
+      "title": "Кибербезопасность и цифровая грамотность",
+      "description": "Моделирование угроз, защита аккаунтов, фишинг, приватность, резервирование и реагирование."
+    },
+    {
+      "type": "category",
+      "id": "category.languages",
+      "title": "Иностранные языки",
+      "description": "Понятный план для словаря, аудирования, чтения, грамматики, речи и письма."
+    },
+    {
+      "type": "category",
+      "id": "category.engineering",
+      "title": "Инженерия, электроника и робототехника",
+      "description": "Электрические основы, датчики, микроконтроллеры, управление и безопасные испытания."
+    },
+    {
+      "type": "category",
+      "id": "category.effectiveness",
+      "title": "Личная эффективность и развитие",
+      "description": "Цели, приоритеты, внимание, планирование, обзор прогресса и реалистичные корректировки."
+    },
+    {
+      "type": "category",
+      "id": "category.cognitive-safety",
+      "title": "Когнитивная и информационная безопасность",
+      "description": "Развитие ребёнка, семейная среда, медиаграмотность и цифровая безопасность."
+    }
+  ]
+}

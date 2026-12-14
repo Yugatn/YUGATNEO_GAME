@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.vibe-coding",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.vibe-coding",
+      "title": "Vibe Coding",
+      "description": "Формулируйте требования, ведите итерации с AI, проверяйте код, безопасность и релиз.",
+      "categoryIds": [
+        "category.vibe-coding"
+      ],
+      "cover": "faculty-vibe-coding"
+    },
+    {
+      "type": "direction",
+      "id": "direction.vibe-coding",
+      "title": "Создание приложений с AI-помощником",
+      "facultyId": "faculty.vibe-coding",
+      "categoryIds": [
+        "category.vibe-coding"
+      ],
+      "description": "Формулируйте требования, ведите итерации с AI, проверяйте код, безопасность и релиз."
+    }
+  ]
+}

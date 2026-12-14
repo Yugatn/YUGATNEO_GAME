@@ -1,0 +1,69 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.program.languages",
+  "version": "1.0.0",
+  "kind": "program",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.faculty.languages",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.languages",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "program",
+      "id": "program.languages.path",
+      "title": "Иностранные языки: пятиуровневая программа",
+      "directionId": "direction.languages",
+      "description": "Пять уровней от знакомства до самостоятельного проекта. Переход к следующему уровню опирается на практические свидетельства, а не только на тест.",
+      "outcomes": [
+        "Составить реалистичный недельный план практики и выполнить короткую коммуникационную задачу с самооценкой."
+      ],
+      "prerequisites": [],
+      "controlIds": [],
+      "courseIds": [
+        "course.languages.core"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "moduleIds": [
+            "module.languages.l1"
+          ]
+        },
+        {
+          "level": 2,
+          "moduleIds": [
+            "module.languages.l2"
+          ]
+        },
+        {
+          "level": 3,
+          "moduleIds": [
+            "module.languages.l3"
+          ]
+        },
+        {
+          "level": 4,
+          "moduleIds": [
+            "module.languages.l4"
+          ]
+        },
+        {
+          "level": 5,
+          "moduleIds": [
+            "module.languages.l5"
+          ]
+        }
+      ]
+    }
+  ]
+}

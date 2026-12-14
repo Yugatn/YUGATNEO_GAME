@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.cybersecurity",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.cybersecurity",
+      "title": "Кибербезопасность и цифровая грамотность",
+      "description": "Моделирование угроз, защита аккаунтов, фишинг, приватность, резервирование и реагирование.",
+      "categoryIds": [
+        "category.cybersecurity"
+      ],
+      "cover": "faculty-cybersecurity"
+    },
+    {
+      "type": "direction",
+      "id": "direction.cybersecurity",
+      "title": "Защита аккаунтов, данных и устройств",
+      "facultyId": "faculty.cybersecurity",
+      "categoryIds": [
+        "category.cybersecurity"
+      ],
+      "description": "Моделирование угроз, защита аккаунтов, фишинг, приватность, резервирование и реагирование."
+    }
+  ]
+}

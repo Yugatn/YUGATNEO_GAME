@@ -1,0 +1,69 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.program.soft-skills",
+  "version": "1.0.0",
+  "kind": "program",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.faculty.soft-skills",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.soft-skills",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "program",
+      "id": "program.soft-skills.path",
+      "title": "Soft Skills и управление: пятиуровневая программа",
+      "directionId": "direction.soft-skills",
+      "description": "Пять уровней от знакомства до самостоятельного проекта. Переход к следующему уровню опирается на практические свидетельства, а не только на тест.",
+      "outcomes": [
+        "Провести структурированный разговор, договориться о следующем шаге и проверить понимание без давления."
+      ],
+      "prerequisites": [],
+      "controlIds": [],
+      "courseIds": [
+        "course.soft-skills.core"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "moduleIds": [
+            "module.soft-skills.l1"
+          ]
+        },
+        {
+          "level": 2,
+          "moduleIds": [
+            "module.soft-skills.l2"
+          ]
+        },
+        {
+          "level": 3,
+          "moduleIds": [
+            "module.soft-skills.l3"
+          ]
+        },
+        {
+          "level": 4,
+          "moduleIds": [
+            "module.soft-skills.l4"
+          ]
+        },
+        {
+          "level": 5,
+          "moduleIds": [
+            "module.soft-skills.l5"
+          ]
+        }
+      ]
+    }
+  ]
+}

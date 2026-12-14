@@ -1,0 +1,96 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.program.cognitive-safety",
+  "version": "1.0.0",
+  "kind": "program",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.faculty.cognitive-safety",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.parenting-safe-environment",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "program",
+      "id": "program.cognitive-safety.parenting",
+      "title": "Родитель: архитектор безопасной среды — практическая программа",
+      "directionId": "direction.cognitive-safety",
+      "description": "Девять последовательных модулей: от социального научения и возрастных ориентиров до семейного паспорта безопасной среды. Программа не является диагностикой и не заменяет медицинскую, психологическую или юридическую помощь.",
+      "outcomes": [
+        "Понимать роль взрослой модели и совместной деятельности.",
+        "Использовать возрастные ориентиры без жёстких норм.",
+        "Подготавливать цифровую среду и развивать информационную грамотность.",
+        "Создать пересматриваемый паспорт семейной среды."
+      ],
+      "prerequisites": [],
+      "controlIds": [],
+      "courseIds": [
+        "course.parenting.safe-environment"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "moduleIds": [
+            "module.parenting.safe.l1"
+          ]
+        },
+        {
+          "level": 2,
+          "moduleIds": [
+            "module.parenting.safe.l2"
+          ]
+        },
+        {
+          "level": 3,
+          "moduleIds": [
+            "module.parenting.safe.l3"
+          ]
+        },
+        {
+          "level": 4,
+          "moduleIds": [
+            "module.parenting.safe.l4"
+          ]
+        },
+        {
+          "level": 5,
+          "moduleIds": [
+            "module.parenting.safe.l5"
+          ]
+        },
+        {
+          "level": 6,
+          "moduleIds": [
+            "module.parenting.safe.l6"
+          ]
+        },
+        {
+          "level": 7,
+          "moduleIds": [
+            "module.parenting.safe.l7"
+          ]
+        },
+        {
+          "level": 8,
+          "moduleIds": [
+            "module.parenting.safe.l8"
+          ]
+        },
+        {
+          "level": 9,
+          "moduleIds": [
+            "module.parenting.safe.l9"
+          ]
+        }
+      ]
+    }
+  ]
+}

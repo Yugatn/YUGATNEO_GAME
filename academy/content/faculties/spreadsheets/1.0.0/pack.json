@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.spreadsheets",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.spreadsheets",
+      "title": "Excel и Google Таблицы",
+      "description": "Формулы, таблицы, проверка данных, сводные отчёты и типичные ошибки локали.",
+      "categoryIds": [
+        "category.spreadsheets"
+      ],
+      "cover": "faculty-spreadsheets"
+    },
+    {
+      "type": "direction",
+      "id": "direction.spreadsheets",
+      "title": "Формулы, анализ и отчёты",
+      "facultyId": "faculty.spreadsheets",
+      "categoryIds": [
+        "category.spreadsheets"
+      ],
+      "description": "Формулы, таблицы, проверка данных, сводные отчёты и типичные ошибки локали."
+    }
+  ]
+}

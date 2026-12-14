@@ -1,0 +1,69 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.program.psychology",
+  "version": "1.0.0",
+  "kind": "program",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.faculty.psychology",
+      "version": "1.0.0"
+    },
+    {
+      "id": "pack.course.psychology",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "program",
+      "id": "program.psychology.path",
+      "title": "Психология и мышление: пятиуровневая программа",
+      "directionId": "direction.psychology",
+      "description": "Пять уровней от знакомства до самостоятельного проекта. Переход к следующему уровню опирается на практические свидетельства, а не только на тест.",
+      "outcomes": [
+        "Различать наблюдение, интерпретацию, теорию и доказательство; использовать упражнения для обучения, а не диагностики."
+      ],
+      "prerequisites": [],
+      "controlIds": [],
+      "courseIds": [
+        "course.psychology.core"
+      ],
+      "levels": [
+        {
+          "level": 1,
+          "moduleIds": [
+            "module.psychology.l1"
+          ]
+        },
+        {
+          "level": 2,
+          "moduleIds": [
+            "module.psychology.l2"
+          ]
+        },
+        {
+          "level": 3,
+          "moduleIds": [
+            "module.psychology.l3"
+          ]
+        },
+        {
+          "level": 4,
+          "moduleIds": [
+            "module.psychology.l4"
+          ]
+        },
+        {
+          "level": 5,
+          "moduleIds": [
+            "module.psychology.l5"
+          ]
+        }
+      ]
+    }
+  ]
+}

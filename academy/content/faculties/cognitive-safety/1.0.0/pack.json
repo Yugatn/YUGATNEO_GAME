@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.cognitive-safety",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.cognitive-safety",
+      "title": "Когнитивная и информационная безопасность",
+      "description": "Как сформировать безопасную среду для развития сознания, мышления, личности и самостоятельности ребёнка — от рождения до взрослости.",
+      "categoryIds": [
+        "category.cognitive-safety"
+      ],
+      "cover": "faculty-cognitive-safety"
+    },
+    {
+      "type": "direction",
+      "id": "direction.cognitive-safety",
+      "title": "Родительское образование и безопасная среда",
+      "facultyId": "faculty.cognitive-safety",
+      "categoryIds": [
+        "category.cognitive-safety"
+      ],
+      "description": "Практические знания о развитии ребёнка, когнитивной и цифровой среде, семейных привычках и самостоятельности."
+    }
+  ]
+}

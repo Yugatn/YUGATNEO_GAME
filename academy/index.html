@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#0c0e11" />
+    <meta
+      name="description"
+      content="Практикум по видеопроизводству: наглядные разборы, примеры звука, горячие клавиши и тренажёры."
+    />
+    <title>YUGATNEO Academy</title>
+    <link rel="icon" href="/YUGATNEO-ACADEMY/academy/icons/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/YUGATNEO-ACADEMY/academy/icons/192.png" />
+    <link rel="manifest" href="/YUGATNEO-ACADEMY/academy/manifest.webmanifest" />
+    <link rel="preload" href="/YUGATNEO-ACADEMY/academy/assets/onest.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html {
+        background: #0c0e11;
+        color: #ecf4ef;
+      }
+      body {
+        margin: 0;
+      }
+      #waiting {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 28px;
+        height: 28px;
+        border: 2px solid #2a3532;
+        border-top-color: #60f797;
+        border-radius: 100%;
+        animation: spin 0.75s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+    </style>
+    <style>
+      /* The bundle's CSS arrives a moment later; this first paint keeps the popup from flashing white. */
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: #0c0e11;
+        color: #60f69b;
+        font:
+          13px/1.4 system-ui,
+          sans-serif;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .boot svg {
+        width: 42px;
+        height: 38px;
+        animation: bootpulse 1.4s ease-in-out infinite;
+      }
+      @keyframes bootpulse {
+        50% {
+          opacity: 0.45;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot svg {
+          animation: none;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/YUGATNEO-ACADEMY/academy/assets/index-BmU9xv-0.js"></script>
+    <link rel="stylesheet" crossorigin href="/YUGATNEO-ACADEMY/academy/assets/index-B_keY6vo.css">
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot" role="status" aria-label="Открываем академию">
+        <svg viewBox="0 0 44 40" aria-hidden="true">
+          <path fill="currentColor" d="M0 1h12.7L22 15 15.6 24zM31.4 1H44L27.5 25.3V39h-11V23.5z" />
+        </svg>
+        <span>YUGATNEO</span>
+      </div>
+    </div>
+    <noscript>Включите JavaScript для доступа к курсам.</noscript>
+    <script src="/YUGATNEO-ACADEMY/academy/gamification.js" defer></script>
+  </body>
+</html>

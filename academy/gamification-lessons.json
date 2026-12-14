@@ -1,0 +1,2332 @@
+[
+  {
+    "id": "lesson.ai.l1.1",
+    "courseId": "course.ai.core",
+    "title": "Данные, модель и вероятностный ответ",
+    "requiredUnits": [
+      "lesson.ai.l1.1",
+      "control.ai.l1.1",
+      "activity.ai.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l1.2",
+    "courseId": "course.ai.core",
+    "title": "Сильные стороны, ошибки и неопределённость",
+    "requiredUnits": [
+      "lesson.ai.l1.2",
+      "control.ai.l1.2",
+      "activity.ai.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l1.3",
+    "courseId": "course.ai.core",
+    "title": "Данные, обучение и применение модели",
+    "requiredUnits": [
+      "lesson.ai.l1.3",
+      "control.ai.l1.3",
+      "activity.ai.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l2.1",
+    "courseId": "course.ai.core",
+    "title": "Роль, задача, ограничения и формат",
+    "requiredUnits": [
+      "lesson.ai.l2.1",
+      "control.ai.l2.1",
+      "activity.ai.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l2.2",
+    "courseId": "course.ai.core",
+    "title": "Примеры, уточнение и проверка запроса",
+    "requiredUnits": [
+      "lesson.ai.l2.2",
+      "control.ai.l2.2",
+      "activity.ai.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l3.1",
+    "courseId": "course.ai.core",
+    "title": "Фактическая проверка и первоисточники",
+    "requiredUnits": [
+      "lesson.ai.l3.1",
+      "control.ai.l3.1",
+      "activity.ai.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l3.2",
+    "courseId": "course.ai.core",
+    "title": "Сравнение вариантов и критерии качества",
+    "requiredUnits": [
+      "lesson.ai.l3.2",
+      "control.ai.l3.2",
+      "activity.ai.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l3.3",
+    "courseId": "course.ai.core",
+    "title": "Сверка фактов и точность цитат",
+    "requiredUnits": [
+      "lesson.ai.l3.3",
+      "control.ai.l3.3",
+      "activity.ai.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l4.1",
+    "courseId": "course.ai.core",
+    "title": "AI в текстах, таблицах и разработке",
+    "requiredUnits": [
+      "lesson.ai.l4.1",
+      "control.ai.l4.1",
+      "activity.ai.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l4.2",
+    "courseId": "course.ai.core",
+    "title": "Рабочий процесс: человек проверяет результат",
+    "requiredUnits": [
+      "lesson.ai.l4.2",
+      "control.ai.l4.2",
+      "activity.ai.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l5.1",
+    "courseId": "course.ai.core",
+    "title": "Приватность, авторские права и предвзятость",
+    "requiredUnits": [
+      "lesson.ai.l5.1",
+      "control.ai.l5.1",
+      "activity.ai.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l5.2",
+    "courseId": "course.ai.core",
+    "title": "Документирование решений и границы применения",
+    "requiredUnits": [
+      "lesson.ai.l5.2",
+      "control.ai.l5.2",
+      "activity.ai.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.ai.l5.3",
+    "courseId": "course.ai.core",
+    "title": "Ответственность и аудит решения",
+    "requiredUnits": [
+      "lesson.ai.l5.3",
+      "control.ai.l5.3",
+      "activity.ai.l5.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l1.1",
+    "courseId": "course.analytics.core",
+    "title": "Аналитический вопрос и операционализация",
+    "requiredUnits": [
+      "lesson.analytics.l1.1",
+      "control.analytics.l1.1",
+      "activity.analytics.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l1.2",
+    "courseId": "course.analytics.core",
+    "title": "Источники, единицы наблюдения и качество",
+    "requiredUnits": [
+      "lesson.analytics.l1.2",
+      "control.analytics.l1.2",
+      "activity.analytics.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l1.3",
+    "courseId": "course.analytics.core",
+    "title": "Словарь показателей и единицы наблюдения",
+    "requiredUnits": [
+      "lesson.analytics.l1.3",
+      "control.analytics.l1.3",
+      "activity.analytics.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l2.1",
+    "courseId": "course.analytics.core",
+    "title": "Пропуски, дубликаты и типы значений",
+    "requiredUnits": [
+      "lesson.analytics.l2.1",
+      "control.analytics.l2.1",
+      "activity.analytics.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l2.2",
+    "courseId": "course.analytics.core",
+    "title": "Среднее, медиана, разброс и выбросы",
+    "requiredUnits": [
+      "lesson.analytics.l2.2",
+      "control.analytics.l2.2",
+      "activity.analytics.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l2.3",
+    "courseId": "course.analytics.core",
+    "title": "Выбросы и проверка качества",
+    "requiredUnits": [
+      "lesson.analytics.l2.3",
+      "control.analytics.l2.3",
+      "activity.analytics.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l3.1",
+    "courseId": "course.analytics.core",
+    "title": "Выбор графика под сравнение или тренд",
+    "requiredUnits": [
+      "lesson.analytics.l3.1",
+      "control.analytics.l3.1",
+      "activity.analytics.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l3.2",
+    "courseId": "course.analytics.core",
+    "title": "Сегментация и сводный отчёт",
+    "requiredUnits": [
+      "lesson.analytics.l3.2",
+      "control.analytics.l3.2",
+      "activity.analytics.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l3.3",
+    "courseId": "course.analytics.core",
+    "title": "Оси, подписи и честный график",
+    "requiredUnits": [
+      "lesson.analytics.l3.3",
+      "control.analytics.l3.3",
+      "activity.analytics.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l4.1",
+    "courseId": "course.analytics.core",
+    "title": "Выборка, погрешность и причинность",
+    "requiredUnits": [
+      "lesson.analytics.l4.1",
+      "control.analytics.l4.1",
+      "activity.analytics.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l4.2",
+    "courseId": "course.analytics.core",
+    "title": "Гипотезы, альтернативы и повторная проверка",
+    "requiredUnits": [
+      "lesson.analytics.l4.2",
+      "control.analytics.l4.2",
+      "activity.analytics.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l5.1",
+    "courseId": "course.analytics.core",
+    "title": "Повторяемый pipeline и журнал преобразований",
+    "requiredUnits": [
+      "lesson.analytics.l5.1",
+      "control.analytics.l5.1",
+      "activity.analytics.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.analytics.l5.2",
+    "courseId": "course.analytics.core",
+    "title": "Рекомендация с ограничениями и проверкой эффекта",
+    "requiredUnits": [
+      "lesson.analytics.l5.2",
+      "control.analytics.l5.2",
+      "activity.analytics.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l1.1",
+    "courseId": "course.business.core",
+    "title": "Сегмент, контекст и задача клиента",
+    "requiredUnits": [
+      "lesson.business.l1.1",
+      "control.business.l1.1",
+      "activity.business.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l1.2",
+    "courseId": "course.business.core",
+    "title": "Проблемное интервью без продажи идеи",
+    "requiredUnits": [
+      "lesson.business.l1.2",
+      "control.business.l1.2",
+      "activity.business.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l1.3",
+    "courseId": "course.business.core",
+    "title": "Проверка проблемы по реальным примерам",
+    "requiredUnits": [
+      "lesson.business.l1.3",
+      "control.business.l1.3",
+      "activity.business.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l2.1",
+    "courseId": "course.business.core",
+    "title": "Ценностное предложение и альтернативы",
+    "requiredUnits": [
+      "lesson.business.l2.1",
+      "control.business.l2.1",
+      "activity.business.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l2.2",
+    "courseId": "course.business.core",
+    "title": "MVP как проверка конкретной гипотезы",
+    "requiredUnits": [
+      "lesson.business.l2.2",
+      "control.business.l2.2",
+      "activity.business.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l2.3",
+    "courseId": "course.business.core",
+    "title": "Метрика MVP и критерий остановки",
+    "requiredUnits": [
+      "lesson.business.l2.3",
+      "control.business.l2.3",
+      "activity.business.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l3.1",
+    "courseId": "course.business.core",
+    "title": "Выручка, переменные и постоянные затраты",
+    "requiredUnits": [
+      "lesson.business.l3.1",
+      "control.business.l3.1",
+      "activity.business.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l3.2",
+    "courseId": "course.business.core",
+    "title": "Маржа, безубыточность и допущения",
+    "requiredUnits": [
+      "lesson.business.l3.2",
+      "control.business.l3.2",
+      "activity.business.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l4.1",
+    "courseId": "course.business.core",
+    "title": "Канал привлечения и измеримый этап воронки",
+    "requiredUnits": [
+      "lesson.business.l4.1",
+      "control.business.l4.1",
+      "activity.business.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l4.2",
+    "courseId": "course.business.core",
+    "title": "Процесс оказания услуги и контроль качества",
+    "requiredUnits": [
+      "lesson.business.l4.2",
+      "control.business.l4.2",
+      "activity.business.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l4.3",
+    "courseId": "course.business.core",
+    "title": "Воронка продаж и удержание клиентов",
+    "requiredUnits": [
+      "lesson.business.l4.3",
+      "control.business.l4.3",
+      "activity.business.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l5.1",
+    "courseId": "course.business.core",
+    "title": "Юридические, финансовые и этические риски",
+    "requiredUnits": [
+      "lesson.business.l5.1",
+      "control.business.l5.1",
+      "activity.business.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.business.l5.2",
+    "courseId": "course.business.core",
+    "title": "План следующего цикла на основании данных",
+    "requiredUnits": [
+      "lesson.business.l5.2",
+      "control.business.l5.2",
+      "activity.business.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l1.1",
+    "courseId": "course.cybersecurity.core",
+    "title": "Активы, угрозы и вероятный ущерб",
+    "requiredUnits": [
+      "lesson.cybersecurity.l1.1",
+      "control.cybersecurity.l1.1",
+      "activity.cybersecurity.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l1.2",
+    "courseId": "course.cybersecurity.core",
+    "title": "Уникальные пароли, менеджер и MFA",
+    "requiredUnits": [
+      "lesson.cybersecurity.l1.2",
+      "control.cybersecurity.l1.2",
+      "activity.cybersecurity.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l1.3",
+    "courseId": "course.cybersecurity.core",
+    "title": "Модель угроз аккаунта и MFA",
+    "requiredUnits": [
+      "lesson.cybersecurity.l1.3",
+      "control.cybersecurity.l1.3",
+      "activity.cybersecurity.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l2.1",
+    "courseId": "course.cybersecurity.core",
+    "title": "Проверка ссылок, вложений и запросов",
+    "requiredUnits": [
+      "lesson.cybersecurity.l2.1",
+      "control.cybersecurity.l2.1",
+      "activity.cybersecurity.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l2.2",
+    "courseId": "course.cybersecurity.core",
+    "title": "Обновления, права и безопасные настройки",
+    "requiredUnits": [
+      "lesson.cybersecurity.l2.2",
+      "control.cybersecurity.l2.2",
+      "activity.cybersecurity.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l2.3",
+    "courseId": "course.cybersecurity.core",
+    "title": "Фишинг: отправитель, ссылка и вложение",
+    "requiredUnits": [
+      "lesson.cybersecurity.l2.3",
+      "control.cybersecurity.l2.3",
+      "activity.cybersecurity.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l3.1",
+    "courseId": "course.cybersecurity.core",
+    "title": "Минимизация персональных данных",
+    "requiredUnits": [
+      "lesson.cybersecurity.l3.1",
+      "control.cybersecurity.l3.1",
+      "activity.cybersecurity.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l3.2",
+    "courseId": "course.cybersecurity.core",
+    "title": "Резервные копии и контроль доступа",
+    "requiredUnits": [
+      "lesson.cybersecurity.l3.2",
+      "control.cybersecurity.l3.2",
+      "activity.cybersecurity.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l4.1",
+    "courseId": "course.cybersecurity.core",
+    "title": "Секреты, зависимости и проверка входа",
+    "requiredUnits": [
+      "lesson.cybersecurity.l4.1",
+      "control.cybersecurity.l4.1",
+      "activity.cybersecurity.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l4.2",
+    "courseId": "course.cybersecurity.core",
+    "title": "HTTPS, ошибки и минимальные привилегии",
+    "requiredUnits": [
+      "lesson.cybersecurity.l4.2",
+      "control.cybersecurity.l4.2",
+      "activity.cybersecurity.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l5.1",
+    "courseId": "course.cybersecurity.core",
+    "title": "Изоляция, фиксация и эскалация инцидента",
+    "requiredUnits": [
+      "lesson.cybersecurity.l5.1",
+      "control.cybersecurity.l5.1",
+      "activity.cybersecurity.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l5.2",
+    "courseId": "course.cybersecurity.core",
+    "title": "Восстановление, смена доступов и разбор",
+    "requiredUnits": [
+      "lesson.cybersecurity.l5.2",
+      "control.cybersecurity.l5.2",
+      "activity.cybersecurity.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.cybersecurity.l5.3",
+    "courseId": "course.cybersecurity.core",
+    "title": "Журнал инцидента и разбор без обвинения",
+    "requiredUnits": [
+      "lesson.cybersecurity.l5.3",
+      "control.cybersecurity.l5.3",
+      "activity.cybersecurity.l5.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l1.1",
+    "courseId": "course.design.core",
+    "title": "Сценарий, контекст и критерий успеха",
+    "requiredUnits": [
+      "lesson.design.l1.1",
+      "control.design.l1.1",
+      "activity.design.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l1.2",
+    "courseId": "course.design.core",
+    "title": "Интервью без наводящих вопросов",
+    "requiredUnits": [
+      "lesson.design.l1.2",
+      "control.design.l1.2",
+      "activity.design.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l2.1",
+    "courseId": "course.design.core",
+    "title": "Информационная архитектура и навигация",
+    "requiredUnits": [
+      "lesson.design.l2.1",
+      "control.design.l2.1",
+      "activity.design.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l2.2",
+    "courseId": "course.design.core",
+    "title": "Контраст, типографика и сетка",
+    "requiredUnits": [
+      "lesson.design.l2.2",
+      "control.design.l2.2",
+      "activity.design.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l2.3",
+    "courseId": "course.design.core",
+    "title": "Типографика, контраст и визуальная иерархия",
+    "requiredUnits": [
+      "lesson.design.l2.3",
+      "control.design.l2.3",
+      "activity.design.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l3.1",
+    "courseId": "course.design.core",
+    "title": "Поток экранов и интерактивный прототип",
+    "requiredUnits": [
+      "lesson.design.l3.1",
+      "control.design.l3.1",
+      "activity.design.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l3.2",
+    "courseId": "course.design.core",
+    "title": "Ошибки, загрузка, пустое и успешное состояния",
+    "requiredUnits": [
+      "lesson.design.l3.2",
+      "control.design.l3.2",
+      "activity.design.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l3.3",
+    "courseId": "course.design.core",
+    "title": "Черновой и детальный прототип",
+    "requiredUnits": [
+      "lesson.design.l3.3",
+      "control.design.l3.3",
+      "activity.design.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l4.1",
+    "courseId": "course.design.core",
+    "title": "Клавиатура, подписи и цветовой контраст",
+    "requiredUnits": [
+      "lesson.design.l4.1",
+      "control.design.l4.1",
+      "activity.design.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l4.2",
+    "courseId": "course.design.core",
+    "title": "Тестирование задания и запись наблюдений",
+    "requiredUnits": [
+      "lesson.design.l4.2",
+      "control.design.l4.2",
+      "activity.design.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l4.3",
+    "courseId": "course.design.core",
+    "title": "Проверка сценария и успешное выполнение задачи",
+    "requiredUnits": [
+      "lesson.design.l4.3",
+      "control.design.l4.3",
+      "activity.design.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l5.1",
+    "courseId": "course.design.core",
+    "title": "Компоненты и согласованность дизайн-системы",
+    "requiredUnits": [
+      "lesson.design.l5.1",
+      "control.design.l5.1",
+      "activity.design.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.design.l5.2",
+    "courseId": "course.design.core",
+    "title": "Спецификация, ограничения и портфолио-кейс",
+    "requiredUnits": [
+      "lesson.design.l5.2",
+      "control.design.l5.2",
+      "activity.design.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l1.1",
+    "courseId": "course.effectiveness.core",
+    "title": "Ценность, ограничение и наблюдаемый результат",
+    "requiredUnits": [
+      "lesson.effectiveness.l1.1",
+      "control.effectiveness.l1.1",
+      "activity.effectiveness.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l1.2",
+    "courseId": "course.effectiveness.core",
+    "title": "Разбиение цели на следующий шаг",
+    "requiredUnits": [
+      "lesson.effectiveness.l1.2",
+      "control.effectiveness.l1.2",
+      "activity.effectiveness.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l1.3",
+    "courseId": "course.effectiveness.core",
+    "title": "Намерение реализации: когда и где действовать",
+    "requiredUnits": [
+      "lesson.effectiveness.l1.3",
+      "control.effectiveness.l1.3",
+      "activity.effectiveness.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l2.1",
+    "courseId": "course.effectiveness.core",
+    "title": "Календарь, оценка времени и буфер",
+    "requiredUnits": [
+      "lesson.effectiveness.l2.1",
+      "control.effectiveness.l2.1",
+      "activity.effectiveness.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l2.2",
+    "courseId": "course.effectiveness.core",
+    "title": "Среда, отвлечения и фокус-блок",
+    "requiredUnits": [
+      "lesson.effectiveness.l2.2",
+      "control.effectiveness.l2.2",
+      "activity.effectiveness.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l2.3",
+    "courseId": "course.effectiveness.core",
+    "title": "Переключения контекста и цена отвлечения",
+    "requiredUnits": [
+      "lesson.effectiveness.l2.3",
+      "control.effectiveness.l2.3",
+      "activity.effectiveness.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l3.1",
+    "courseId": "course.effectiveness.core",
+    "title": "Сигнал, действие и удобная среда",
+    "requiredUnits": [
+      "lesson.effectiveness.l3.1",
+      "control.effectiveness.l3.1",
+      "activity.effectiveness.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l3.2",
+    "courseId": "course.effectiveness.core",
+    "title": "Отслеживание поведения без самообвинения",
+    "requiredUnits": [
+      "lesson.effectiveness.l3.2",
+      "control.effectiveness.l3.2",
+      "activity.effectiveness.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l4.1",
+    "courseId": "course.effectiveness.core",
+    "title": "Срочность, важность и стоимость переключения",
+    "requiredUnits": [
+      "lesson.effectiveness.l4.1",
+      "control.effectiveness.l4.1",
+      "activity.effectiveness.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l4.2",
+    "courseId": "course.effectiveness.core",
+    "title": "Планирование недели с резервом",
+    "requiredUnits": [
+      "lesson.effectiveness.l4.2",
+      "control.effectiveness.l4.2",
+      "activity.effectiveness.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l4.3",
+    "courseId": "course.effectiveness.core",
+    "title": "Недельный обзор и резерв времени",
+    "requiredUnits": [
+      "lesson.effectiveness.l4.3",
+      "control.effectiveness.l4.3",
+      "activity.effectiveness.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l5.1",
+    "courseId": "course.effectiveness.core",
+    "title": "Обзор результата и причины отклонений",
+    "requiredUnits": [
+      "lesson.effectiveness.l5.1",
+      "control.effectiveness.l5.1",
+      "activity.effectiveness.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l5.2",
+    "courseId": "course.effectiveness.core",
+    "title": "Корректировка плана и поддержание прогресса",
+    "requiredUnits": [
+      "lesson.effectiveness.l5.2",
+      "control.effectiveness.l5.2",
+      "activity.effectiveness.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.effectiveness.l5.3",
+    "courseId": "course.effectiveness.core",
+    "title": "Коррекция без самообвинения",
+    "requiredUnits": [
+      "lesson.effectiveness.l5.3",
+      "control.effectiveness.l5.3",
+      "activity.effectiveness.l5.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l1.1",
+    "courseId": "course.engineering.core",
+    "title": "Система, входы, выходы и ограничения",
+    "requiredUnits": [
+      "lesson.engineering.l1.1",
+      "control.engineering.l1.1",
+      "activity.engineering.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l1.2",
+    "courseId": "course.engineering.core",
+    "title": "Напряжение, ток и безопасная схема",
+    "requiredUnits": [
+      "lesson.engineering.l1.2",
+      "control.engineering.l1.2",
+      "activity.engineering.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l1.3",
+    "courseId": "course.engineering.core",
+    "title": "Мультиметр, измерение и безопасность",
+    "requiredUnits": [
+      "lesson.engineering.l1.3",
+      "control.engineering.l1.3",
+      "activity.engineering.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l2.1",
+    "courseId": "course.engineering.core",
+    "title": "Резистор, LED и чтение схемы",
+    "requiredUnits": [
+      "lesson.engineering.l2.1",
+      "control.engineering.l2.1",
+      "activity.engineering.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l2.2",
+    "courseId": "course.engineering.core",
+    "title": "Датчик и измерение сигнала",
+    "requiredUnits": [
+      "lesson.engineering.l2.2",
+      "control.engineering.l2.2",
+      "activity.engineering.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l2.3",
+    "courseId": "course.engineering.core",
+    "title": "Подтяжка входа и защита компонента",
+    "requiredUnits": [
+      "lesson.engineering.l2.3",
+      "control.engineering.l2.3",
+      "activity.engineering.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l3.1",
+    "courseId": "course.engineering.core",
+    "title": "Вход, выход и простая программа",
+    "requiredUnits": [
+      "lesson.engineering.l3.1",
+      "control.engineering.l3.1",
+      "activity.engineering.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l3.2",
+    "courseId": "course.engineering.core",
+    "title": "Событие, состояние и управление исполнительным элементом",
+    "requiredUnits": [
+      "lesson.engineering.l3.2",
+      "control.engineering.l3.2",
+      "activity.engineering.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l3.3",
+    "courseId": "course.engineering.core",
+    "title": "Состояния, debounce и ложные срабатывания",
+    "requiredUnits": [
+      "lesson.engineering.l3.3",
+      "control.engineering.l3.3",
+      "activity.engineering.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l4.1",
+    "courseId": "course.engineering.core",
+    "title": "Привод, передача и ограничения механизма",
+    "requiredUnits": [
+      "lesson.engineering.l4.1",
+      "control.engineering.l4.1",
+      "activity.engineering.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l4.2",
+    "courseId": "course.engineering.core",
+    "title": "Контур управления и калибровка",
+    "requiredUnits": [
+      "lesson.engineering.l4.2",
+      "control.engineering.l4.2",
+      "activity.engineering.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l4.3",
+    "courseId": "course.engineering.core",
+    "title": "Повторяемость механизма и калибровка",
+    "requiredUnits": [
+      "lesson.engineering.l4.3",
+      "control.engineering.l4.3",
+      "activity.engineering.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l5.1",
+    "courseId": "course.engineering.core",
+    "title": "План теста, погрешность и журнал наблюдений",
+    "requiredUnits": [
+      "lesson.engineering.l5.1",
+      "control.engineering.l5.1",
+      "activity.engineering.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.engineering.l5.2",
+    "courseId": "course.engineering.core",
+    "title": "Итерация прототипа и техническая документация",
+    "requiredUnits": [
+      "lesson.engineering.l5.2",
+      "control.engineering.l5.2",
+      "activity.engineering.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l1.1",
+    "courseId": "course.languages.core",
+    "title": "Определение ситуации и стартового уровня",
+    "requiredUnits": [
+      "lesson.languages.l1.1",
+      "control.languages.l1.1",
+      "activity.languages.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l1.2",
+    "courseId": "course.languages.core",
+    "title": "Ежедневный словарь с интервальным повторением",
+    "requiredUnits": [
+      "lesson.languages.l1.2",
+      "control.languages.l1.2",
+      "activity.languages.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l2.1",
+    "courseId": "course.languages.core",
+    "title": "Аудирование с повтором и ключевыми словами",
+    "requiredUnits": [
+      "lesson.languages.l2.1",
+      "control.languages.l2.1",
+      "activity.languages.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l2.2",
+    "courseId": "course.languages.core",
+    "title": "Чтение по смыслу и работа с контекстом",
+    "requiredUnits": [
+      "lesson.languages.l2.2",
+      "control.languages.l2.2",
+      "activity.languages.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l2.3",
+    "courseId": "course.languages.core",
+    "title": "Интервальное повторение и извлечение из памяти",
+    "requiredUnits": [
+      "lesson.languages.l2.3",
+      "control.languages.l2.3",
+      "activity.languages.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l3.1",
+    "courseId": "course.languages.core",
+    "title": "Шаблон фразы и грамматическое значение",
+    "requiredUnits": [
+      "lesson.languages.l3.1",
+      "control.languages.l3.1",
+      "activity.languages.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l3.2",
+    "courseId": "course.languages.core",
+    "title": "Типичные ошибки и самокоррекция",
+    "requiredUnits": [
+      "lesson.languages.l3.2",
+      "control.languages.l3.2",
+      "activity.languages.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l4.1",
+    "courseId": "course.languages.core",
+    "title": "Короткий монолог и уточняющий вопрос",
+    "requiredUnits": [
+      "lesson.languages.l4.1",
+      "control.languages.l4.1",
+      "activity.languages.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l4.2",
+    "courseId": "course.languages.core",
+    "title": "Письмо с адресатом и целью",
+    "requiredUnits": [
+      "lesson.languages.l4.2",
+      "control.languages.l4.2",
+      "activity.languages.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l4.3",
+    "courseId": "course.languages.core",
+    "title": "Произношение и shadowing",
+    "requiredUnits": [
+      "lesson.languages.l4.3",
+      "control.languages.l4.3",
+      "activity.languages.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l5.1",
+    "courseId": "course.languages.core",
+    "title": "Симуляция бытового или рабочего сценария",
+    "requiredUnits": [
+      "lesson.languages.l5.1",
+      "control.languages.l5.1",
+      "activity.languages.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l5.2",
+    "courseId": "course.languages.core",
+    "title": "Портфолио, рефлексия и план повторения",
+    "requiredUnits": [
+      "lesson.languages.l5.2",
+      "control.languages.l5.2",
+      "activity.languages.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.languages.l5.3",
+    "courseId": "course.languages.core",
+    "title": "Стратегии уточнения и перефразирования",
+    "requiredUnits": [
+      "lesson.languages.l5.3",
+      "control.languages.l5.3",
+      "activity.languages.l5.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l1.1",
+    "courseId": "course.linux.core",
+    "title": "Терминал, команды и справка",
+    "requiredUnits": [
+      "lesson.linux.l1.1",
+      "control.linux.l1.1",
+      "activity.linux.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l1.2",
+    "courseId": "course.linux.core",
+    "title": "Пути, файлы, поиск и конвейеры",
+    "requiredUnits": [
+      "lesson.linux.l1.2",
+      "control.linux.l1.2",
+      "activity.linux.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l2.1",
+    "courseId": "course.linux.core",
+    "title": "Пользователи, группы и права",
+    "requiredUnits": [
+      "lesson.linux.l2.1",
+      "control.linux.l2.1",
+      "activity.linux.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l2.2",
+    "courseId": "course.linux.core",
+    "title": "Пакеты и изолированные среды",
+    "requiredUnits": [
+      "lesson.linux.l2.2",
+      "control.linux.l2.2",
+      "activity.linux.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l3.1",
+    "courseId": "course.linux.core",
+    "title": "Процессы, службы и журналы",
+    "requiredUnits": [
+      "lesson.linux.l3.1",
+      "control.linux.l3.1",
+      "activity.linux.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l3.2",
+    "courseId": "course.linux.core",
+    "title": "Порты, DNS и диагностика сети",
+    "requiredUnits": [
+      "lesson.linux.l3.2",
+      "control.linux.l3.2",
+      "activity.linux.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l3.3",
+    "courseId": "course.linux.core",
+    "title": "Сигналы и завершение процесса",
+    "requiredUnits": [
+      "lesson.linux.l3.3",
+      "control.linux.l3.3",
+      "activity.linux.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l4.1",
+    "courseId": "course.linux.core",
+    "title": "Shell-скрипт и безопасные параметры",
+    "requiredUnits": [
+      "lesson.linux.l4.1",
+      "control.linux.l4.1",
+      "activity.linux.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l4.2",
+    "courseId": "course.linux.core",
+    "title": "Служба, расписание и резервная копия",
+    "requiredUnits": [
+      "lesson.linux.l4.2",
+      "control.linux.l4.2",
+      "activity.linux.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l4.3",
+    "courseId": "course.linux.core",
+    "title": "Ротация логов и права на бэкап",
+    "requiredUnits": [
+      "lesson.linux.l4.3",
+      "control.linux.l4.3",
+      "activity.linux.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l5.1",
+    "courseId": "course.linux.core",
+    "title": "SSH, обновления и минимальные привилегии",
+    "requiredUnits": [
+      "lesson.linux.l5.1",
+      "control.linux.l5.1",
+      "activity.linux.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l5.2",
+    "courseId": "course.linux.core",
+    "title": "План восстановления и проверка бэкапа",
+    "requiredUnits": [
+      "lesson.linux.l5.2",
+      "control.linux.l5.2",
+      "activity.linux.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.linux.l5.3",
+    "courseId": "course.linux.core",
+    "title": "Проверка восстановления и целевые сроки",
+    "requiredUnits": [
+      "lesson.linux.l5.3",
+      "control.linux.l5.3",
+      "activity.linux.l5.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l1.1",
+    "courseId": "course.psychology.core",
+    "title": "Наблюдение, гипотеза и измерение",
+    "requiredUnits": [
+      "lesson.psychology.l1.1",
+      "control.psychology.l1.1",
+      "activity.psychology.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l1.2",
+    "courseId": "course.psychology.core",
+    "title": "Корреляция, причинность и выборка",
+    "requiredUnits": [
+      "lesson.psychology.l1.2",
+      "control.psychology.l1.2",
+      "activity.psychology.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l1.3",
+    "courseId": "course.psychology.core",
+    "title": "Качество исследования, дизайн и выборка",
+    "requiredUnits": [
+      "lesson.psychology.l1.3",
+      "control.psychology.l1.3",
+      "activity.psychology.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l2.1",
+    "courseId": "course.psychology.core",
+    "title": "Ограничения памяти и эффект контекста",
+    "requiredUnits": [
+      "lesson.psychology.l2.1",
+      "control.psychology.l2.1",
+      "activity.psychology.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l2.2",
+    "courseId": "course.psychology.core",
+    "title": "Эмоция как сигнал, а не диагноз",
+    "requiredUnits": [
+      "lesson.psychology.l2.2",
+      "control.psychology.l2.2",
+      "activity.psychology.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l3.1",
+    "courseId": "course.psychology.core",
+    "title": "Когнитивные искажения: модель и ограничения",
+    "requiredUnits": [
+      "lesson.psychology.l3.1",
+      "control.psychology.l3.1",
+      "activity.psychology.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l3.2",
+    "courseId": "course.psychology.core",
+    "title": "Гипотеза, альтернативы и проверяемые данные",
+    "requiredUnits": [
+      "lesson.psychology.l3.2",
+      "control.psychology.l3.2",
+      "activity.psychology.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l3.3",
+    "courseId": "course.psychology.core",
+    "title": "Проверка альтернативных объяснений",
+    "requiredUnits": [
+      "lesson.psychology.l3.3",
+      "control.psychology.l3.3",
+      "activity.psychology.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l4.1",
+    "courseId": "course.psychology.core",
+    "title": "Дневник наблюдений без самооценочных ярлыков",
+    "requiredUnits": [
+      "lesson.psychology.l4.1",
+      "control.psychology.l4.1",
+      "activity.psychology.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l4.2",
+    "courseId": "course.psychology.core",
+    "title": "Границы, контекст и уважение различий",
+    "requiredUnits": [
+      "lesson.psychology.l4.2",
+      "control.psychology.l4.2",
+      "activity.psychology.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l5.1",
+    "courseId": "course.psychology.core",
+    "title": "Как читать результаты методик и тестов",
+    "requiredUnits": [
+      "lesson.psychology.l5.1",
+      "control.psychology.l5.1",
+      "activity.psychology.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l5.2",
+    "courseId": "course.psychology.core",
+    "title": "Когда обратиться за профессиональной помощью",
+    "requiredUnits": [
+      "lesson.psychology.l5.2",
+      "control.psychology.l5.2",
+      "activity.psychology.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.psychology.l5.3",
+    "courseId": "course.psychology.core",
+    "title": "Границы самоисследования и помощь специалиста",
+    "requiredUnits": [
+      "lesson.psychology.l5.3",
+      "control.psychology.l5.3",
+      "activity.psychology.l5.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l1.1",
+    "courseId": "course.soft-skills.core",
+    "title": "Активное слушание и уточняющий вопрос",
+    "requiredUnits": [
+      "lesson.soft-skills.l1.1",
+      "control.soft-skills.l1.1",
+      "activity.soft-skills.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l1.2",
+    "courseId": "course.soft-skills.core",
+    "title": "Кратко изложить цель и контекст",
+    "requiredUnits": [
+      "lesson.soft-skills.l1.2",
+      "control.soft-skills.l1.2",
+      "activity.soft-skills.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l2.1",
+    "courseId": "course.soft-skills.core",
+    "title": "Наблюдение, эффект и конкретная просьба",
+    "requiredUnits": [
+      "lesson.soft-skills.l2.1",
+      "control.soft-skills.l2.1",
+      "activity.soft-skills.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l2.2",
+    "courseId": "course.soft-skills.core",
+    "title": "Получение обратной связи без защиты",
+    "requiredUnits": [
+      "lesson.soft-skills.l2.2",
+      "control.soft-skills.l2.2",
+      "activity.soft-skills.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l2.3",
+    "courseId": "course.soft-skills.core",
+    "title": "Я-сообщение, просьба и границы",
+    "requiredUnits": [
+      "lesson.soft-skills.l2.3",
+      "control.soft-skills.l2.3",
+      "activity.soft-skills.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l3.1",
+    "courseId": "course.soft-skills.core",
+    "title": "Интересы сторон и варианты решения",
+    "requiredUnits": [
+      "lesson.soft-skills.l3.1",
+      "control.soft-skills.l3.1",
+      "activity.soft-skills.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l3.2",
+    "courseId": "course.soft-skills.core",
+    "title": "Границы, несогласие и деэскалация",
+    "requiredUnits": [
+      "lesson.soft-skills.l3.2",
+      "control.soft-skills.l3.2",
+      "activity.soft-skills.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l3.3",
+    "courseId": "course.soft-skills.core",
+    "title": "Варианты переговоров и BATNA",
+    "requiredUnits": [
+      "lesson.soft-skills.l3.3",
+      "control.soft-skills.l3.3",
+      "activity.soft-skills.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l4.1",
+    "courseId": "course.soft-skills.core",
+    "title": "Роли, ответственность и ясная договорённость",
+    "requiredUnits": [
+      "lesson.soft-skills.l4.1",
+      "control.soft-skills.l4.1",
+      "activity.soft-skills.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l4.2",
+    "courseId": "course.soft-skills.core",
+    "title": "Делегирование, статус и конструктивный контроль",
+    "requiredUnits": [
+      "lesson.soft-skills.l4.2",
+      "control.soft-skills.l4.2",
+      "activity.soft-skills.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l4.3",
+    "courseId": "course.soft-skills.core",
+    "title": "Контроль договорённостей и обратная связь",
+    "requiredUnits": [
+      "lesson.soft-skills.l4.3",
+      "control.soft-skills.l4.3",
+      "activity.soft-skills.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l5.1",
+    "courseId": "course.soft-skills.core",
+    "title": "Решение в условиях неполной информации",
+    "requiredUnits": [
+      "lesson.soft-skills.l5.1",
+      "control.soft-skills.l5.1",
+      "activity.soft-skills.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.soft-skills.l5.2",
+    "courseId": "course.soft-skills.core",
+    "title": "Разбор разговора и перенос навыка",
+    "requiredUnits": [
+      "lesson.soft-skills.l5.2",
+      "control.soft-skills.l5.2",
+      "activity.soft-skills.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l1.1",
+    "courseId": "course.software-development.core",
+    "title": "Постановка задачи и критерий готовности",
+    "requiredUnits": [
+      "lesson.software-development.l1.1",
+      "control.software-development.l1.1",
+      "activity.software-development.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l1.2",
+    "courseId": "course.software-development.core",
+    "title": "Переменные, типы и ввод/вывод",
+    "requiredUnits": [
+      "lesson.software-development.l1.2",
+      "control.software-development.l1.2",
+      "activity.software-development.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l1.3",
+    "courseId": "course.software-development.core",
+    "title": "Ошибки, сообщения и отладчик",
+    "requiredUnits": [
+      "lesson.software-development.l1.3",
+      "control.software-development.l1.3",
+      "activity.software-development.l1.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l2.1",
+    "courseId": "course.software-development.core",
+    "title": "Условия и логические выражения",
+    "requiredUnits": [
+      "lesson.software-development.l2.1",
+      "control.software-development.l2.1",
+      "activity.software-development.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l2.2",
+    "courseId": "course.software-development.core",
+    "title": "Циклы, коллекции и функции",
+    "requiredUnits": [
+      "lesson.software-development.l2.2",
+      "control.software-development.l2.2",
+      "activity.software-development.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l2.3",
+    "courseId": "course.software-development.core",
+    "title": "Списки, словари и выбор структуры",
+    "requiredUnits": [
+      "lesson.software-development.l2.3",
+      "control.software-development.l2.3",
+      "activity.software-development.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l3.1",
+    "courseId": "course.software-development.core",
+    "title": "Файлы, JSON и обработка ошибок",
+    "requiredUnits": [
+      "lesson.software-development.l3.1",
+      "control.software-development.l3.1",
+      "activity.software-development.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l3.2",
+    "courseId": "course.software-development.core",
+    "title": "HTML, CSS, JavaScript и форма",
+    "requiredUnits": [
+      "lesson.software-development.l3.2",
+      "control.software-development.l3.2",
+      "activity.software-development.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l4.1",
+    "courseId": "course.software-development.core",
+    "title": "Модули, тесты и отладка",
+    "requiredUnits": [
+      "lesson.software-development.l4.1",
+      "control.software-development.l4.1",
+      "activity.software-development.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l4.2",
+    "courseId": "course.software-development.core",
+    "title": "HTTP API и база данных",
+    "requiredUnits": [
+      "lesson.software-development.l4.2",
+      "control.software-development.l4.2",
+      "activity.software-development.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l4.3",
+    "courseId": "course.software-development.core",
+    "title": "Git-ветки и проверка изменений",
+    "requiredUnits": [
+      "lesson.software-development.l4.3",
+      "control.software-development.l4.3",
+      "activity.software-development.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l5.1",
+    "courseId": "course.software-development.core",
+    "title": "Безопасность, логи и производительность",
+    "requiredUnits": [
+      "lesson.software-development.l5.1",
+      "control.software-development.l5.1",
+      "activity.software-development.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.software-development.l5.2",
+    "courseId": "course.software-development.core",
+    "title": "Версионирование, документация и публикация",
+    "requiredUnits": [
+      "lesson.software-development.l5.2",
+      "control.software-development.l5.2",
+      "activity.software-development.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l1.1",
+    "courseId": "course.spreadsheets.core",
+    "title": "Табличная структура и типы значений",
+    "requiredUnits": [
+      "lesson.spreadsheets.l1.1",
+      "control.spreadsheets.l1.1",
+      "activity.spreadsheets.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l1.2",
+    "courseId": "course.spreadsheets.core",
+    "title": "Относительные и абсолютные ссылки",
+    "requiredUnits": [
+      "lesson.spreadsheets.l1.2",
+      "control.spreadsheets.l1.2",
+      "activity.spreadsheets.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l2.1",
+    "courseId": "course.spreadsheets.core",
+    "title": "СУММ/SUM, СЧЁТ/COUNT и агрегирование",
+    "requiredUnits": [
+      "lesson.spreadsheets.l2.1",
+      "control.spreadsheets.l2.1",
+      "activity.spreadsheets.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l2.2",
+    "courseId": "course.spreadsheets.core",
+    "title": "ЕСЛИ/IF и логические условия",
+    "requiredUnits": [
+      "lesson.spreadsheets.l2.2",
+      "control.spreadsheets.l2.2",
+      "activity.spreadsheets.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l2.3",
+    "courseId": "course.spreadsheets.core",
+    "title": "Ошибки формул и абсолютные ссылки",
+    "requiredUnits": [
+      "lesson.spreadsheets.l2.3",
+      "control.spreadsheets.l2.3",
+      "activity.spreadsheets.l2.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l3.1",
+    "courseId": "course.spreadsheets.core",
+    "title": "СЧЁТЕСЛИ/COUNTIF и суммирование по условию",
+    "requiredUnits": [
+      "lesson.spreadsheets.l3.1",
+      "control.spreadsheets.l3.1",
+      "activity.spreadsheets.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l3.2",
+    "courseId": "course.spreadsheets.core",
+    "title": "XLOOKUP/ПРОСМОТРX, ВПР и обработка пропусков",
+    "requiredUnits": [
+      "lesson.spreadsheets.l3.2",
+      "control.spreadsheets.l3.2",
+      "activity.spreadsheets.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l3.3",
+    "courseId": "course.spreadsheets.core",
+    "title": "ВПР/VLOOKUP: совместимость и ограничения",
+    "requiredUnits": [
+      "lesson.spreadsheets.l3.3",
+      "control.spreadsheets.l3.3",
+      "activity.spreadsheets.l3.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l4.1",
+    "courseId": "course.spreadsheets.core",
+    "title": "FILTER/ФИЛЬТР, сортировка и динамические массивы",
+    "requiredUnits": [
+      "lesson.spreadsheets.l4.1",
+      "control.spreadsheets.l4.1",
+      "activity.spreadsheets.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l4.2",
+    "courseId": "course.spreadsheets.core",
+    "title": "Сводные таблицы и визуальные проверки",
+    "requiredUnits": [
+      "lesson.spreadsheets.l4.2",
+      "control.spreadsheets.l4.2",
+      "activity.spreadsheets.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l4.3",
+    "courseId": "course.spreadsheets.core",
+    "title": "Проверка данных и контроль ввода",
+    "requiredUnits": [
+      "lesson.spreadsheets.l4.3",
+      "control.spreadsheets.l4.3",
+      "activity.spreadsheets.l4.3.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l5.1",
+    "courseId": "course.spreadsheets.core",
+    "title": "Проверка ошибок, локали и разделителей",
+    "requiredUnits": [
+      "lesson.spreadsheets.l5.1",
+      "control.spreadsheets.l5.1",
+      "activity.spreadsheets.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.spreadsheets.l5.2",
+    "courseId": "course.spreadsheets.core",
+    "title": "Сценарный отчёт и передача модели",
+    "requiredUnits": [
+      "lesson.spreadsheets.l5.2",
+      "control.spreadsheets.l5.2",
+      "activity.spreadsheets.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l1.1",
+    "courseId": "course.vibe-coding.core",
+    "title": "Пользователь, задача и критерий результата",
+    "requiredUnits": [
+      "lesson.vibe-coding.l1.1",
+      "control.vibe-coding.l1.1",
+      "activity.vibe-coding.l1.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l1.2",
+    "courseId": "course.vibe-coding.core",
+    "title": "Ограничения, данные и сценарии отказа",
+    "requiredUnits": [
+      "lesson.vibe-coding.l1.2",
+      "control.vibe-coding.l1.2",
+      "activity.vibe-coding.l1.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l2.1",
+    "courseId": "course.vibe-coding.core",
+    "title": "Контекст проекта и структура запроса",
+    "requiredUnits": [
+      "lesson.vibe-coding.l2.1",
+      "control.vibe-coding.l2.1",
+      "activity.vibe-coding.l2.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l2.2",
+    "courseId": "course.vibe-coding.core",
+    "title": "Декомпозиция и приёмка результата",
+    "requiredUnits": [
+      "lesson.vibe-coding.l2.2",
+      "control.vibe-coding.l2.2",
+      "activity.vibe-coding.l2.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l3.1",
+    "courseId": "course.vibe-coding.core",
+    "title": "Чтение diff и запуск тестов",
+    "requiredUnits": [
+      "lesson.vibe-coding.l3.1",
+      "control.vibe-coding.l3.1",
+      "activity.vibe-coding.l3.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l3.2",
+    "courseId": "course.vibe-coding.core",
+    "title": "Воспроизводимый поиск ошибки",
+    "requiredUnits": [
+      "lesson.vibe-coding.l3.2",
+      "control.vibe-coding.l3.2",
+      "activity.vibe-coding.l3.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l4.1",
+    "courseId": "course.vibe-coding.core",
+    "title": "Интерфейс и доступность с AI",
+    "requiredUnits": [
+      "lesson.vibe-coding.l4.1",
+      "control.vibe-coding.l4.1",
+      "activity.vibe-coding.l4.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l4.2",
+    "courseId": "course.vibe-coding.core",
+    "title": "Приватность, секреты и зависимости",
+    "requiredUnits": [
+      "lesson.vibe-coding.l4.2",
+      "control.vibe-coding.l4.2",
+      "activity.vibe-coding.l4.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l5.1",
+    "courseId": "course.vibe-coding.core",
+    "title": "Публикация и откат версии",
+    "requiredUnits": [
+      "lesson.vibe-coding.l5.1",
+      "control.vibe-coding.l5.1",
+      "activity.vibe-coding.l5.1.apply"
+    ]
+  },
+  {
+    "id": "lesson.vibe-coding.l5.2",
+    "courseId": "course.vibe-coding.core",
+    "title": "Документация и поддержка проекта",
+    "requiredUnits": [
+      "lesson.vibe-coding.l5.2",
+      "control.vibe-coding.l5.2",
+      "activity.vibe-coding.l5.2.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.thirds",
+    "courseId": "course.video.camera",
+    "title": "Правило третей",
+    "requiredUnits": [
+      "lesson.video.thirds",
+      "control.video.thirds",
+      "activity.video.thirds.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.scale",
+    "courseId": "course.video.camera",
+    "title": "Крупность плана",
+    "requiredUnits": [
+      "lesson.video.scale",
+      "control.video.scale",
+      "activity.video.scale.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.lead",
+    "courseId": "course.video.camera",
+    "title": "Пространство для взгляда",
+    "requiredUnits": [
+      "lesson.video.lead",
+      "control.video.lead",
+      "activity.video.lead.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.pan",
+    "courseId": "course.video.camera",
+    "title": "Панорама · Pan",
+    "requiredUnits": [
+      "lesson.video.pan",
+      "control.video.pan",
+      "activity.video.pan.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.tilt",
+    "courseId": "course.video.camera",
+    "title": "Вертикальная панорама · Tilt",
+    "requiredUnits": [
+      "lesson.video.tilt",
+      "control.video.tilt",
+      "activity.video.tilt.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.push",
+    "courseId": "course.video.camera",
+    "title": "Наезд камеры · Dolly In",
+    "requiredUnits": [
+      "lesson.video.push",
+      "control.video.push",
+      "activity.video.push.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.focus",
+    "courseId": "course.video.camera",
+    "title": "Перевод фокуса · Rack Focus",
+    "requiredUnits": [
+      "lesson.video.focus",
+      "control.video.focus",
+      "activity.video.focus.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.dollyzoom",
+    "courseId": "course.video.camera",
+    "title": "Контрзум · Dolly Zoom",
+    "requiredUnits": [
+      "lesson.video.dollyzoom",
+      "control.video.dollyzoom",
+      "activity.video.dollyzoom.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.axis",
+    "courseId": "course.video.director",
+    "title": "Правило 180 градусов",
+    "requiredUnits": [
+      "lesson.video.axis",
+      "control.video.axis",
+      "activity.video.axis.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.blocking",
+    "courseId": "course.video.director",
+    "title": "Мизансцена и блокинг",
+    "requiredUnits": [
+      "lesson.video.blocking",
+      "control.video.blocking",
+      "activity.video.blocking.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.pov",
+    "courseId": "course.video.director",
+    "title": "Субъективная камера · POV",
+    "requiredUnits": [
+      "lesson.video.pov",
+      "control.video.pov",
+      "activity.video.pov.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.reaction",
+    "courseId": "course.video.director",
+    "title": "План реакции",
+    "requiredUnits": [
+      "lesson.video.reaction",
+      "control.video.reaction",
+      "activity.video.reaction.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.suspense",
+    "courseId": "course.video.director",
+    "title": "Саспенс · преимущество зрителя",
+    "requiredUnits": [
+      "lesson.video.suspense",
+      "control.video.suspense",
+      "activity.video.suspense.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.reveal",
+    "courseId": "course.video.director",
+    "title": "Раскрытие через передний план",
+    "requiredUnits": [
+      "lesson.video.reveal",
+      "control.video.reveal",
+      "activity.video.reveal.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.straight",
+    "courseId": "course.video.edit",
+    "title": "Прямая склейка",
+    "requiredUnits": [
+      "lesson.video.straight",
+      "control.video.straight",
+      "activity.video.straight.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.jump",
+    "courseId": "course.video.edit",
+    "title": "Jump Cut · скачок во времени",
+    "requiredUnits": [
+      "lesson.video.jump",
+      "control.video.jump",
+      "activity.video.jump.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.j-cut",
+    "courseId": "course.video.edit",
+    "title": "J-cut · звуковое опережение",
+    "requiredUnits": [
+      "lesson.video.j-cut",
+      "control.video.j-cut",
+      "activity.video.j-cut.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.l-cut",
+    "courseId": "course.video.edit",
+    "title": "L-cut · звуковой хвост",
+    "requiredUnits": [
+      "lesson.video.l-cut",
+      "control.video.l-cut",
+      "activity.video.l-cut.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.match",
+    "courseId": "course.video.edit",
+    "title": "Match Cut · совпадение форм",
+    "requiredUnits": [
+      "lesson.video.match",
+      "control.video.match",
+      "activity.video.match.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.action",
+    "courseId": "course.video.edit",
+    "title": "Склейка по движению",
+    "requiredUnits": [
+      "lesson.video.action",
+      "control.video.action",
+      "activity.video.action.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.dissolve",
+    "courseId": "course.video.edit",
+    "title": "Наплыв · Cross Dissolve",
+    "requiredUnits": [
+      "lesson.video.dissolve",
+      "control.video.dissolve",
+      "activity.video.dissolve.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.parallel",
+    "courseId": "course.video.edit",
+    "title": "Параллельный монтаж",
+    "requiredUnits": [
+      "lesson.video.parallel",
+      "control.video.parallel",
+      "activity.video.parallel.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.ambience",
+    "courseId": "course.video.sound",
+    "title": "Атмосфера · Ambience",
+    "requiredUnits": [
+      "lesson.video.ambience",
+      "control.video.ambience",
+      "activity.video.ambience.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.foley",
+    "courseId": "course.video.sound",
+    "title": "Синхронные шумы · Foley",
+    "requiredUnits": [
+      "lesson.video.foley",
+      "control.video.foley",
+      "activity.video.foley.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.whoosh",
+    "courseId": "course.video.sound",
+    "title": "Свист движения · Whoosh",
+    "requiredUnits": [
+      "lesson.video.whoosh",
+      "control.video.whoosh",
+      "activity.video.whoosh.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.impact",
+    "courseId": "course.video.sound",
+    "title": "Ударный акцент · Impact",
+    "requiredUnits": [
+      "lesson.video.impact",
+      "control.video.impact",
+      "activity.video.impact.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.riser",
+    "courseId": "course.video.sound",
+    "title": "Нарастание · Riser",
+    "requiredUnits": [
+      "lesson.video.riser",
+      "control.video.riser",
+      "activity.video.riser.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.downer",
+    "courseId": "course.video.sound",
+    "title": "Снижение · Downer",
+    "requiredUnits": [
+      "lesson.video.downer",
+      "control.video.downer",
+      "activity.video.downer.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.drone",
+    "courseId": "course.video.sound",
+    "title": "Звуковая подложка · Drone",
+    "requiredUnits": [
+      "lesson.video.drone",
+      "control.video.drone",
+      "activity.video.drone.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.glitch",
+    "courseId": "course.video.sound",
+    "title": "Цифровой сбой · Glitch",
+    "requiredUnits": [
+      "lesson.video.glitch",
+      "control.video.glitch",
+      "activity.video.glitch.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.reverb",
+    "courseId": "course.video.sound",
+    "title": "Реверберация · Reverb",
+    "requiredUnits": [
+      "lesson.video.reverb",
+      "control.video.reverb",
+      "activity.video.reverb.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.delay",
+    "courseId": "course.video.sound",
+    "title": "Задержка · Delay",
+    "requiredUnits": [
+      "lesson.video.delay",
+      "control.video.delay",
+      "activity.video.delay.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.eq",
+    "courseId": "course.video.sound",
+    "title": "Эквализация · EQ",
+    "requiredUnits": [
+      "lesson.video.eq",
+      "control.video.eq",
+      "activity.video.eq.apply"
+    ]
+  },
+  {
+    "id": "lesson.video.compress",
+    "courseId": "course.video.sound",
+    "title": "Компрессия · Compressor",
+    "requiredUnits": [
+      "lesson.video.compress",
+      "control.video.compress",
+      "activity.video.compress.apply"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l1.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Социальное научение: дети наблюдают и пробуют",
+    "requiredUnits": [
+      "lesson.parenting.safe.l1.1",
+      "control.parenting.safe.l1.1",
+      "activity.parenting.safe.l1.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l1.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Поведенческие модели взрослых и семейные привычки",
+    "requiredUnits": [
+      "lesson.parenting.safe.l1.2",
+      "control.parenting.safe.l1.2",
+      "activity.parenting.safe.l1.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l2.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "От совместного действия к внутренней речи",
+    "requiredUnits": [
+      "lesson.parenting.safe.l2.1",
+      "control.parenting.safe.l2.1",
+      "activity.parenting.safe.l2.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l2.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Зона ближайшего развития: помогать ровно настолько, насколько нужно",
+    "requiredUnits": [
+      "lesson.parenting.safe.l2.2",
+      "control.parenting.safe.l2.2",
+      "activity.parenting.safe.l2.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l3.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Возрастные ориентиры от рождения до взрослости",
+    "requiredUnits": [
+      "lesson.parenting.safe.l3.1",
+      "control.parenting.safe.l3.1",
+      "activity.parenting.safe.l3.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l3.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Кризисы развития — перемены, а не диагноз",
+    "requiredUnits": [
+      "lesson.parenting.safe.l3.2",
+      "control.parenting.safe.l3.2",
+      "activity.parenting.safe.l3.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l4.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Внимание, игра и среда без лишних отвлечений",
+    "requiredUnits": [
+      "lesson.parenting.safe.l4.1",
+      "control.parenting.safe.l4.1",
+      "activity.parenting.safe.l4.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l4.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Смартфон родителя и качество совместного внимания",
+    "requiredUnits": [
+      "lesson.parenting.safe.l4.2",
+      "control.parenting.safe.l4.2",
+      "activity.parenting.safe.l4.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l5.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Готовим устройство до первого самостоятельного использования",
+    "requiredUnits": [
+      "lesson.parenting.safe.l5.1",
+      "control.parenting.safe.l5.1",
+      "activity.parenting.safe.l5.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l5.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Готовность ребёнка и семейное соглашение",
+    "requiredUnits": [
+      "lesson.parenting.safe.l5.2",
+      "control.parenting.safe.l5.2",
+      "activity.parenting.safe.l5.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l6.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Реклама, блогеры и рекомендательные ленты",
+    "requiredUnits": [
+      "lesson.parenting.safe.l6.1",
+      "control.parenting.safe.l6.1",
+      "activity.parenting.safe.l6.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l6.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Приватность, незнакомые контакты и безопасное обращение за помощью",
+    "requiredUnits": [
+      "lesson.parenting.safe.l6.2",
+      "control.parenting.safe.l6.2",
+      "activity.parenting.safe.l6.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l7.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Отбор и проверка контента для семейной медиатеки",
+    "requiredUnits": [
+      "lesson.parenting.safe.l7.1",
+      "control.parenting.safe.l7.1",
+      "activity.parenting.safe.l7.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l7.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Локальное воспроизведение, структура и резервные копии",
+    "requiredUnits": [
+      "lesson.parenting.safe.l7.2",
+      "control.parenting.safe.l7.2",
+      "activity.parenting.safe.l7.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l8.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Как складываются вкусовые предпочтения",
+    "requiredUnits": [
+      "lesson.parenting.safe.l8.1",
+      "control.parenting.safe.l8.1",
+      "activity.parenting.safe.l8.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l8.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Пример взрослых, давление за столом и семейный план",
+    "requiredUnits": [
+      "lesson.parenting.safe.l8.2",
+      "control.parenting.safe.l8.2",
+      "activity.parenting.safe.l8.2.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l9.1",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Пять контуров среды: карта без единого рейтинга",
+    "requiredUnits": [
+      "lesson.parenting.safe.l9.1",
+      "control.parenting.safe.l9.1",
+      "activity.parenting.safe.l9.1.practice"
+    ]
+  },
+  {
+    "id": "lesson.parenting.safe.l9.2",
+    "courseId": "course.parenting.safe-environment",
+    "title": "Паспорт безопасной среды: план, обратная связь и пересмотр",
+    "requiredUnits": [
+      "lesson.parenting.safe.l9.2",
+      "control.parenting.safe.l9.2",
+      "activity.parenting.safe.l9.2.practice"
+    ]
+  }
+]

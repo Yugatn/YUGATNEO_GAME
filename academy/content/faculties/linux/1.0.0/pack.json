@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.linux",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.linux",
+      "title": "Linux и среды разработки",
+      "description": "Командная строка, права, процессы, сеть, скрипты, сервисы и резервные копии.",
+      "categoryIds": [
+        "category.linux"
+      ],
+      "cover": "faculty-linux"
+    },
+    {
+      "type": "direction",
+      "id": "direction.linux",
+      "title": "Командная строка и сервер",
+      "facultyId": "faculty.linux",
+      "categoryIds": [
+        "category.linux"
+      ],
+      "description": "Командная строка, права, процессы, сеть, скрипты, сервисы и резервные копии."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.software-development",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.software-development",
+      "title": "Программирование",
+      "description": "От простых скриптов к веб-приложению с тестами, API, Git и публикацией.",
+      "categoryIds": [
+        "category.software-development"
+      ],
+      "cover": "faculty-software-development"
+    },
+    {
+      "type": "direction",
+      "id": "direction.software-development",
+      "title": "Python и веб-разработка",
+      "facultyId": "faculty.software-development",
+      "categoryIds": [
+        "category.software-development"
+      ],
+      "description": "От простых скриптов к веб-приложению с тестами, API, Git и публикацией."
+    }
+  ]
+}

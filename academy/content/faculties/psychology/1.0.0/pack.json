@@ -1,0 +1,38 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.psychology",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "type": "faculty",
+      "id": "faculty.psychology",
+      "title": "Психология и мышление",
+      "description": "Психологические понятия, качество доказательств, наблюдение и безопасная рефлексия.",
+      "categoryIds": [
+        "category.psychology"
+      ],
+      "cover": "faculty-psychology"
+    },
+    {
+      "type": "direction",
+      "id": "direction.psychology",
+      "title": "Научная грамотность и самоисследование",
+      "facultyId": "faculty.psychology",
+      "categoryIds": [
+        "category.psychology"
+      ],
+      "description": "Психологические понятия, качество доказательств, наблюдение и безопасная рефлексия."
+    }
+  ]
+}

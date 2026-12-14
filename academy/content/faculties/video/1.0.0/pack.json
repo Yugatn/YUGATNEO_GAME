@@ -1,0 +1,68 @@
+{
+  "format": "yugatneo.pack",
+  "schemaVersion": "1.0.0",
+  "id": "pack.faculty.video",
+  "version": "1.0.0",
+  "kind": "faculty",
+  "engineMajor": 1,
+  "locale": "ru-RU",
+  "requires": [
+    {
+      "id": "pack.shared.base",
+      "version": "1.0.0"
+    }
+  ],
+  "trainerAPIs": [],
+  "items": [
+    {
+      "id": "faculty.video",
+      "type": "faculty",
+      "title": "Видеопроизводство",
+      "categoryIds": [
+        "category.video"
+      ],
+      "cover": "faculty-video",
+      "description": "Освойте монтаж, режиссуру, работу со звуком и камерой на наглядных примерах."
+    },
+    {
+      "id": "direction.video.edit",
+      "type": "direction",
+      "title": "Видеомонтаж",
+      "facultyId": "faculty.video",
+      "categoryIds": [
+        "category.video"
+      ],
+      "description": "Соединяйте кадры так, чтобы зритель понимал действие и чувствовал ритм сцены."
+    },
+    {
+      "id": "direction.video.director",
+      "type": "direction",
+      "title": "Режиссура",
+      "facultyId": "faculty.video",
+      "categoryIds": [
+        "category.video"
+      ],
+      "description": "Управляйте вниманием зрителя, пространством сцены и порядком раскрытия информации."
+    },
+    {
+      "id": "direction.video.camera",
+      "type": "direction",
+      "title": "Операторское дело",
+      "facultyId": "faculty.video",
+      "categoryIds": [
+        "category.video"
+      ],
+      "description": "Стройте выразительный кадр с помощью крупности, композиции, движения и фокуса."
+    },
+    {
+      "id": "direction.video.sound",
+      "type": "direction",
+      "title": "Саунд-дизайн и звукорежиссура",
+      "facultyId": "faculty.video",
+      "categoryIds": [
+        "category.video"
+      ],
+      "description": "Создавайте выразительную звуковую драматургию: записывайте и собирайте атмосферу, Foley, акценты, переходы, голос и музыку; обрабатывайте и сводите звук под задачу сцены."
+    }
+  ]
+}
