@@ -30,19 +30,19 @@
     { id: 'yard', menu: 'Двор у дома · вечер', title: 'Двор у дома', sub: 'Ульяновск · вечер', sky: 'bg_sky', far: 'bg_far', mid: 'bg_mid', near: 'bg_near', fg: 'fg', street: 'street', midTile: true, midW: 640,
       npc: 'thug', npcName: 'Незнакомец', npcX: 735, music: 'street', after: { talk: 'title', fight: 'road' },
       litter: [[250, 158, 0], [470, 150, 1], [790, 165, 2], [940, 148, 0], [1110, 160, 1]],
-      dlg: { line: '«Эй, ты! Покажи, что у тебя в рюкзаке. Или мне самому глянуть?»', a: '[T] Спокойно: «Нет. Давай без этого.»', b: '[J] Дать отпор', bOut: 'fight',
+      dlg: { line: '«Эй, ты! Покажи, что у тебя в рюкзаке. Или мне самому глянуть?»', a: '[E] Спокойно: «Нет. Давай без этого.»', b: '[Q] Дать отпор', bOut: 'fight',
         ta: 'Ты: «Нет. Это моё, и я иду дальше. Спокойно.» Голос ровный, плечи опущены. Он смотрит на тебя и пожимает плечами…', tb: 'Ты сжимаешь кулаки. Это сработает, но риск — твой: он сильнее, чем кажется.' } },
     { id: 'school', menu: 'Школьный двор · утро', title: 'Школьный двор', sub: 'Ульяновск · утро', sky: 'bg_sky2', far: 'bg_far2', mid: 'bg_mid2', near: 'bg_near2', fg: 'fg2', street: 'street2', midTile: false, midW: 704,
       npc: 'peer', npcName: 'Гоша', npcX: 790, music: 'school', after: { talk: 'title', yield: 'waltz' },
       litter: [[220, 156, 0], [420, 150, 1], [640, 166, 2], [900, 148, 1], [1050, 160, 0], [1180, 168, 2]],
-      dlg: { line: '«Пошли за гаражи, покурим? Все уже там. Ты что, струсил?»', a: '[T] «Нет, я не буду. Идите без меня.»', b: '[J] «Ладно… один раз.»', bOut: 'yield',
+      dlg: { line: '«Пошли за гаражи, покурим? Все уже там. Ты что, струсил?»', a: '[E] «Нет, я не буду. Идите без меня.»', b: '[Q] «Ладно… один раз.»', bOut: 'yield',
         ta: 'Ты: «Нет. Мне это не нужно, и мне нормально без этого.» Голос ровный. Гоша пожимает плечами: «Ну и ладно».', tb: 'Ты идёшь следом. Дым першит в горле, голова тяжелеет. «Все так делают» — но решаешь ты.' } }
   ];
   G.level = 0; G.LEVELS = LEVELS;
   function LV() { return LEVELS[G.level]; }
   function reset(li) {
     if (li != null) G.level = li; var L = LV(); street = SM.json[L.street]; cam = new P16.Camera(WORLD);
-    hero = { x: 60, y: 156, z: 0, vz: 0, dir: 1, hp: 100, hpShow: 100, st: 'idle', an: new P16.Animator(new P16.Sheet('hero')), timer: 0, inv: 0, cool: 0, carried: 0, hitDone: false, karma: 0, points: 0, run: false, stepFlip: 0 };
+    hero = { x: 60, y: 156, z: 0, vz: 0, dir: 1, hp: 100, hpShow: 100, st: 'idle', an: new P16.Animator(new P16.Sheet('hero')), timer: 0, inv: 0, cool: 0, gcool: 0, gt: 0, carried: 0, hitDone: false, karma: 0, points: 0, run: false, stepFlip: 0 };
     hero.an.play('idle');
     thug = { x: L.npcX, y: 158, dir: -1, hp: 4, st: 'wait', an: new P16.Animator(new P16.Sheet(L.npc)), timer: 0, cool: 0, hitDone: false, fade: 1, flash: 0 }; thug.an.play('idle');
     items = L.litter.map(function (l) { return { x: l[0], y: l[1], k: l[2], taken: false }; });
@@ -54,7 +54,7 @@
   function say(t, s) { G.msg = t; G.msgT = s || 2.6; }
 
   /* ---------- герой ---------- */
-  function heroLocked() { return ['attack', 'hit', 'dodge', 'interact', 'defeat', 'victory'].indexOf(hero.st) >= 0; }
+  function heroLocked() { return ['attack', 'hit', 'guard', 'interact', 'defeat', 'victory'].indexOf(hero.st) >= 0; }
   function setHero(st, force) { hero.st = st; hero.an.play(st === 'run' ? 'run' : st, force); }
   function updateHero(dt) {
     var h = hero, a = h.an; h.cool = Math.max(0, h.cool - dt); h.inv = Math.max(0, h.inv - dt);
@@ -69,19 +69,19 @@
     if (canAct && !heroLocked()) {
       if (In.take('jump') && h.z === 0) { h.vz = 150; h.st = 'jump'; a.play('jump', true); Au.sfx('jump'); burst(h.x, h.y, 4, ['#acacce', '#9074ac'], 30, .4, 0); }
       else if (In.take('attack') && h.cool <= 0 && h.z === 0) { h.st = 'attack'; a.play('attack', true); h.hitDone = false; h.cool = .42; Au.sfx('whoosh'); }
-      else if (In.take('dodge') && h.z === 0) { h.st = 'dodge'; a.play('dodge', true); h.inv = .34; h.timer = .4; Au.sfx('dodge'); burst(h.x - h.dir * 8, h.y, 6, ['#acacce', '#9074ac', '#cecece'], 40, .5, 0); }
+      else if (In.take('block') && h.z === 0 && h.gcool <= 0) { h.st = 'guard'; a.play('guard', true); h.gt = 0; h.inv = .3; Au.sfx('dodge'); burst(h.x + h.dir * 10, h.y - 24, 4, ['#acacce', '#cecece'], 30, .3, 0); }
       else if (In.take('act')) interact();
     }
     // движение
     var sp = 0;
     if (h.st === 'jump') { sp = (In.down.run ? 92 : 46) * (mx ? 1 : 0); }
-    else if (h.st === 'dodge') { sp = 130 * (h.timer > .08 ? 1 : .3); mx = h.dir; }
+    else if (h.st === 'guard') { sp = 0; }
     else if (h.st === 'attack') { sp = 0; }
     else if (h.st === 'hit') { sp = 0; }
     else if (h.st === 'interact') { sp = 0; }
     else { sp = (In.down.run ? 92 : 46); }
-    var moveX = h.st === 'dodge' ? h.dir : mx;
-    if (h.st !== 'attack' && h.st !== 'hit' && h.st !== 'interact') { h.x += moveX * sp * dt; if (h.st !== 'dodge' && h.st !== 'jump') h.y += my * 32 * dt; else if (h.st === 'jump') h.y += my * 28 * dt; }
+    var moveX = mx;
+    if (h.st !== 'attack' && h.st !== 'hit' && h.st !== 'interact') { h.x += moveX * sp * dt; if (h.st !== 'jump') h.y += my * 32 * dt; else if (h.st === 'jump') h.y += my * 28 * dt; }
     if (h.st === 'hit') h.x += -h.dir * 40 * dt * (a.t < 1.2 ? 1 : 0);
     h.x = clamp(h.x, 14, WORLD - 14); h.y = clamp(h.y, YMIN, YMAX);
     // прыжок
@@ -99,7 +99,8 @@
         if (dx > -4 && dx < 34 && dy < 11) { h.hitDone = true; hitThug(); }
       }
     }
-    if (h.st === 'dodge') { h.timer -= dt; if (h.timer <= 0) { h.st = 'idle'; a.play('idle'); } }
+    h.gcool = Math.max(0, (h.gcool || 0) - dt);
+    if (h.st === 'guard') { h.gt += dt; if (h.gt >= .3 && !In.down.block) { h.st = 'idle'; a.play('idle'); h.gcool = .2; } }
     if (h.st === 'interact') { h.timer += dt; if (!h.did && h.timer > .3) { h.did = true; doInteract(); } if (a.done) { h.st = 'idle'; a.play('idle'); h.did = false; } }
     if ((h.st === 'attack' || h.st === 'hit') && a.done) { h.st = 'idle'; a.play('idle'); }
     a.update(dt);
@@ -135,6 +136,13 @@
     hero.hp = Math.max(0, hero.hp - n); hero.st = 'hit'; hero.an.play('hit', true); hero.inv = .7; freeze = .07; cam.shake(1.5, .15); Au.sfx('hurt');
     burst(hero.x, hero.y - 22, 8, ['#ff9090', '#ffce57', '#ffffff'], 80, .35); return true;
   }
+  /* удар задиры по герою: в блоке — удар гасится (первые .3 с — идеальный блок), иначе обычный урон */
+  function guardedHit(n) {
+    var h = hero;
+    if (h.st === 'guard' && h.inv > 0) { G.dodges++; popup('Блок!', h.x, h.y - 50, '#90ceff'); Au.sfx('good'); h.points += 3; burst(h.x + h.dir * 12, h.y - 26, 8, ['#ffffff', '#90ceff', '#ffffac'], 70, .3); freeze = .05; return; }
+    if (h.st === 'guard') { h.hp = Math.max(0, h.hp - Math.ceil(n * .25)); popup('Блок', h.x, h.y - 50, '#acacce'); Au.sfx('block'); freeze = .04; cam.shake(.8, .1); burst(h.x + h.dir * 12, h.y - 26, 5, ['#ffffff', '#acacce'], 50, .25); return; }
+    hurtHero(n);
+  }
   function updateThug(dt) {
     var t = thug, h = hero; t.an.update(dt); t.flash = Math.max(0, t.flash - dt); t.cool -= dt;
     if (t.st === 'wait') { t.dir = h.x < t.x ? -1 : 1; if (!G.met && Math.abs(h.x - t.x) < 115 && G.state === 'play') { G.met = true; G.dialog = { step: 0, sel: 0 }; Au.sfx('alert'); G.music('waltz'); t.an.play('idle'); } return; }
@@ -153,7 +161,7 @@
       if (t.timer <= 0) { t.st = 'strike'; t.timer = .3; t.an.play('attack', true); t.an.t = 1; }
     } else if (t.st === 'strike') {
       t.timer -= dt;
-      if (!t.hitDone && t.timer < .2) { t.hitDone = true; if (Math.abs(h.x - t.x) < 36 && Math.abs(h.y - t.y) < 12) { if (!hurtHero(14) && h.inv > 0 && h.st === 'dodge') { G.dodges++; popup('Уклон!', h.x, h.y - 50, '#90ceff'); Au.sfx('good'); h.points += 3; } } }
+      if (!t.hitDone && t.timer < .2) { t.hitDone = true; if (Math.abs(h.x - t.x) < 36 && Math.abs(h.y - t.y) < 12) { guardedHit(14); } }
       if (t.timer <= 0) { t.st = 'approach'; t.cool = .85; t.an.play('walk'); }
     }
     t.x = clamp(t.x, 20, WORLD - 20);
@@ -171,7 +179,7 @@
   function chooseDialog(opt) {
     var d = G.dialog; if (!d) return;
     if (d.step === 0) { if (opt === 'talk') { Au.sfx('talk'); d.step = 1; d.pick = 'talk'; } else { Au.sfx('menu'); d.step = 1; d.pick = LV().dlg.bOut; } }
-    else if (d.step === 1) { if (d.pick === 'talk') { endConflict('talk'); } else if (d.pick === 'yield') { G.dialog = null; endConflict('yield'); } else { G.dialog = null; G.music('tension'); thug.st = 'approach'; thug.cool = .6; thug.an.play('walk'); say('Бой: J — удар, K — уклон, Space — прыжок. Над ним «!» — готовься.', 4); } }
+    else if (d.step === 1) { if (d.pick === 'talk') { endConflict('talk'); } else if (d.pick === 'yield') { G.dialog = null; endConflict('yield'); } else { G.dialog = null; G.music('tension'); thug.st = 'approach'; thug.cool = .6; thug.an.play('walk'); say('Бой: Q — удар, E — блок (держи), Space — прыжок. Над ним «!» — готовься.', 4); } }
   }
 
   /* ---------- состояния ---------- */
@@ -194,7 +202,7 @@
     if (G.state === 'result') { updateFx(dt); G.endT += dt; if (In.take('start') || In.take('act')) startGame(); else if (In.take('pause')) toMenu(); return; }
     // dialog
     if (G.dialog) {
-      if (In.take('talk') || In.take('act')) chooseDialog('talk'); else if (In.take('attack')) chooseDialog('fight');
+      if (In.take('talk') || In.take('block') || In.take('act')) chooseDialog('talk'); else if (In.take('attack') || In.take('fight')) chooseDialog('fight');
     }
     updateHero(dt); updateThug(dt); updateFx(dt);
     cam.follow(hero.x, dt, hero.dir * 18);
@@ -225,7 +233,7 @@
   function shadow(g, x, y, w) { g.fillStyle = 'rgba(20,16,42,.45)'; g.fillRect(Math.round(x - w / 2 + 2), Math.round(y - 1), w - 4, 1); g.fillRect(Math.round(x - w / 2), Math.round(y), w, 2); g.fillRect(Math.round(x - w / 2 + 2), Math.round(y + 2), w - 4, 1); }
   function drawHero(g, cx) {
     var h = hero; shadow(g, h.x - cx, h.y, 22 - Math.min(8, h.z / 2));
-    var a = (h.inv > 0 && h.st !== 'dodge' && Math.floor(G.t * 20) % 2) ? .4 : 1;
+    var a = (h.inv > 0 && h.st !== 'guard' && Math.floor(G.t * 20) % 2) ? .4 : 1;
     h.an.draw(g, Math.round(h.x - cx), Math.round(h.y - h.z), h.dir < 0, a);
     var t = targetObj(); if (t && !heroLocked()) { var bob = Math.floor(G.t * 4) % 2; g.drawImage(SM.img('props'), 112, 4, 16, 16, Math.round(t.o.x - cx - 8), Math.round(t.o.y - 62 + bob), 16, 16); }
   }
@@ -259,7 +267,7 @@
     g.drawImage(SM.img('props'), 128, 6, 16, 12, 4, 17, 16, 12); F.draw(g, 'Карма ' + h.karma, 22, 18, '#ffffac');
     var got = items.filter(function (i) { return i.taken; }).length; F.draw(g, 'Мусор ' + got + '/' + items.length + (h.carried ? ' · в руках ' + h.carried : ''), 4, 31, '#90ceac');
     F.draw(g, 'Очки ' + h.points, W - 4 - F.width('Очки ' + h.points), 17, '#ffffce');
-    var tg = targetObj(); if (tg && !G.dialog) { var s = '[E] ' + tg.label; F.center(g, s, 162, '#ffffff'); }
+    var tg = targetObj(); if (tg && !G.dialog) { var s = '[F] ' + tg.label; F.center(g, s, 162, '#ffffff'); }
     if (G.msgT > 0 && G.msg && !G.dialog) { var ls = F.wrap(G.msg, 270); panel(g, 22, 44, 276, ls.length * 11 + 8); ls.forEach(function (l, i) { F.center(g, l, 48 + i * 11, '#ffffce'); }); }
     pops.forEach(function (p) { F.draw(g, p.t, Math.round(p.x - cam.ix() - F.width(p.t) / 2), Math.round(p.y), p.c); });
     if (G.cardT > 0 && G.state === 'play') { var a = Math.min(1, G.cardT), y = 70; g.globalAlpha = a; panel(g, 60, y, 200, 38); F.center(g, LV().title, y + 6, '#ffffac'); F.center(g, LV().sub, y + 20, '#acacce'); g.globalAlpha = 1; }
@@ -275,7 +283,7 @@
       optBtn(g, 20, 120, 280, D.a, '#90ceff', 'talk'); optBtn(g, 20, 144, 280, D.b, '#ff9090', 'fight');
     } else {
       F.wrap(d.pick === 'talk' ? D.ta : D.tb, 236).forEach(function (l, i) { F.draw(g, l, 64, 88 + i * 11, '#ffffce'); });
-      optBtn(g, 20, 144, 280, '[E] Продолжить', '#ffffac', 'next');
+      optBtn(g, 20, 144, 280, '[F] Продолжить', '#ffffac', 'next');
     }
   }
   var btns = [];
@@ -323,13 +331,13 @@
     var items = LEVELS.map(function (l, i) { return ['lvl' + i, 'Играть: ' + l.menu]; }).concat([['hero', 'Мой герой · внешность']]), m = G.menu = G.menu || { sel: 0 };
     items.forEach(function (it, i) { optBtn(g, 50, 68 + i * 24, 220, (m.sel === i ? '> ' : '  ') + it[1], m.sel === i ? '#ffffac' : '#acacce', it[0], m.sel === i); });
     F.center(g, 'Стрелки вверх/вниз — выбор · Enter — ввод', 144, '#ffffce');
-    F.center(g, 'Стрелки — ходьба · Shift — бег · Space — прыжок', 156, '#acacce'); F.center(g, 'J — удар · K — уклон · E — действие · P — пауза', 166, '#acacce');
+    F.center(g, 'WASD или стрелки — ходьба · Shift — бег · Space — прыжок', 156, '#acacce'); F.center(g, 'Q — удар · E — блок (держи) · F — действие · P — пауза', 166, '#acacce');
   }
   function drawResult(g) {
     g.fillStyle = 'rgba(20,16,42,.7)'; g.fillRect(0, 0, W, H); panel(g, 40, 18, 240, 144);
     var o = G.outcome, win = o === 'talk' || o === 'fight', how = { talk: LV().id === 'school' ? 'Ты отказался спокойно и остался собой' : 'Ты договорился без драки', fight: 'Ты отбился, но заплатил здоровьем', yield: 'Ты поддался давлению «все так делают»', defeat: 'Тебя сбили с ног. Это не конец.' }[o];
     F.center(g, win ? 'ФРАГМЕНТ ПРОЙДЕН' : o === 'yield' ? 'ЕСТЬ ЧТО ИСПРАВИТЬ' : 'ПОПРОБУЙ ЕЩЁ РАЗ', 26, win ? '#ffffac' : '#ff9090'); F.wrap(how, 220).forEach(function (l, i) { F.center(g, l, 40 + i * 10, '#ffffce'); });
-    var rows = [['Мусор убран', G.deposited + '/' + items.length], ['Карма', (hero.karma >= 0 ? '+' : '') + hero.karma], ['Уклонения', '' + G.dodges], ['Здоровье', Math.round(hero.hp) + '/100'], ['Очки', '' + hero.points]];
+    var rows = [['Мусор убран', G.deposited + '/' + items.length], ['Карма', (hero.karma >= 0 ? '+' : '') + hero.karma], ['Блоки', '' + G.dodges], ['Здоровье', Math.round(hero.hp) + '/100'], ['Очки', '' + hero.points]];
     rows.forEach(function (r, i) { F.draw(g, r[0], 70, 62 + i * 12, '#acacce'); F.draw(g, r[1], 250 - F.width(r[1]), 62 + i * 12, '#ffffff'); });
     var tip = { talk: LV().id === 'school' ? 'Подсказка: отказ — это короткая фраза и ровный голос. Объяснять не обязательно.' : 'Подсказка: спокойный тон — тоже навык.', fight: 'Подсказка: в игре есть и другой выход — разговор.', yield: 'Приём давления: «Все так делают». Ответ — короткий и спокойный отказ.', defeat: 'Подсказка: над врагом «!» — время для уклона K.' }[o];
     F.wrap(tip, 216).forEach(function (l, i) { F.center(g, l, 124 + i * 10, '#90ceff'); }); if (Math.floor(G.t * 2) % 2) F.center(g, 'Enter — ещё раз · Esc — меню', 150, '#ffffff');

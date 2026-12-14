@@ -67,6 +67,7 @@
   L.whoosh = function () { A.noise({ d: .14, f: 1800, v: .14 }); A.tone({ f: 500, f2: 200, d: .1, v: .05, type: 'sawtooth' }); };
   L.hit = function () { A.noise({ d: .12, f: 900, v: .35 }); A.tone({ f: 180, f2: 60, d: .14, v: .3 }); };
   L.hurt = function () { A.tone({ f: 300, f2: 90, d: .26, v: .24, type: 'sawtooth' }); A.noise({ d: .1, f: 700, v: .2 }); };
+  L.block = function () { A.noise({ d: .09, f: 1800, v: .1, ft: 'bandpass' }); A.tone({ f: 220, f2: 150, d: .1, v: .09 }); };
   L.dodge = function () { A.noise({ d: .18, f: 900, v: .12, ft: 'highpass' }); A.tone({ f: 420, f2: 840, d: .12, v: .06 }); };
   L.pick = function () { A.tone({ f: 660, d: .08, v: .18 }); A.tone({ f: 990, d: .12, v: .18, at: .07 }); };
   L.talk = function () { A.tone({ f: 330, d: .06, v: .12, type: 'triangle' }); A.tone({ f: 392, d: .06, v: .12, type: 'triangle', at: .07 }); A.tone({ f: 523, d: .1, v: .12, type: 'triangle', at: .14 }); };

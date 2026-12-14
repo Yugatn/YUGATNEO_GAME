@@ -50,20 +50,26 @@
    "fps": 10,
    "loop": false
   },
-  "interact": {
+  "guard": {
    "row": 7,
+   "n": 3,
+   "fps": 14,
+   "loop": false
+  },
+  "interact": {
+   "row": 8,
    "n": 4,
    "fps": 6,
    "loop": false
   },
   "victory": {
-   "row": 8,
+   "row": 9,
    "n": 4,
    "fps": 6,
    "loop": true
   },
   "defeat": {
-   "row": 9,
+   "row": 10,
    "n": 4,
    "fps": 5,
    "loop": false

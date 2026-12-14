@@ -106,6 +106,10 @@ ANIMS['dodge'] = dict(fps=10, loop=False, frames=[   # уклон-перекат
     dict(legN=(65, 110), legF=(85, 125), armN=(60, 120), armF=(40, 100), lean=75, hipy=48, head=-40),
     dict(legN=(70, 130), legF=(90, 145), armN=(10, 70), armF=(0, 60), lean=100, hipy=52, head=-55),
     dict(legN=(40, 80), legF=(55, 95), armN=(20, 60), armF=(10, 50), lean=40, dy=2, head=-20)])
+ANIMS['guard'] = dict(fps=14, loop=False, frames=[   # блок: руки подняты перед лицом, лёгкий присед; последний кадр удерживается
+    dict(legN=(16, 8), legF=(-12, -6), armN=(50, 100), armF=(40, 90), lean=4, dy=.5, head=-4),
+    dict(legN=(20, 12), legF=(-16, -8), armN=(60, 160), armF=(50, 150), lean=8, dy=1, head=-8),
+    dict(legN=(20, 12), legF=(-16, -8), armN=(65, 170), armF=(55, 160), lean=10, dy=1.5, head=-10)])
 ANIMS['interact'] = dict(fps=6, loop=False, frames=[
     dict(legN=(12, 6), legF=(-8, -4), armN=(30, 60), armF=(0, 20), lean=6, dy=0, head=-4),
     dict(legN=(16, 8), legF=(-12, -6), armN=(85, 95), armF=(0, 25), lean=12, dy=.5, head=-8),

@@ -13,11 +13,11 @@ async def main():
         ev = lambda s: pg.evaluate(s)
         # сбор мусора: телепорт к первому предмету
         await ev("(()=>{var h=P16.game.debug.hero,it=P16.game.debug.items()[0];h.x=it.x;h.y=it.y;})()"); await pg.wait_for_timeout(100)
-        await pg.keyboard.press('e'); await pg.wait_for_timeout(250); await pg.screenshot(path='/home/user/tmp/d_pick.png'); await pg.wait_for_timeout(700)
+        await pg.keyboard.press('f'); await pg.wait_for_timeout(250); await pg.screenshot(path='/home/user/tmp/d_pick.png'); await pg.wait_for_timeout(700)
         print('carried', await ev("P16.game.debug.hero.carried"), await ev("P16.game.debug.hero.st"))
         # урна
         await ev("(()=>{var h=P16.game.debug.hero,b=P16.game.debug.bins()[0];h.x=b.x;h.y=b.y+4;})()"); await pg.wait_for_timeout(100)
-        await pg.keyboard.press('e'); await pg.wait_for_timeout(900)
+        await pg.keyboard.press('f'); await pg.wait_for_timeout(900)
         print('karma', await ev("P16.game.debug.hero.karma"), await ev("P16.game.debug.hero.points"))
         # прыжок
         await pg.keyboard.press(' '); await pg.wait_for_timeout(250); print('z', await ev("P16.game.debug.hero.z|0")); await pg.screenshot(path='/home/user/tmp/d_jump.png'); await pg.wait_for_timeout(700)
@@ -25,17 +25,17 @@ async def main():
         await ev("(()=>{var h=P16.game.debug.hero;h.x=640;h.y=158;})()"); await pg.wait_for_timeout(500)
         print('dialog', await ev("!!P16.game.dialog || !!P16.game.debug.thug && P16.game.state"), await ev("JSON.stringify(P16.game.debug.thug.st)"))
         await pg.screenshot(path='/home/user/tmp/d_dialog.png')
-        await pg.keyboard.press('j'); await pg.wait_for_timeout(200); await pg.screenshot(path='/home/user/tmp/d_dialog2.png')
-        await pg.keyboard.press('e'); await pg.wait_for_timeout(300)
+        await pg.keyboard.press('q'); await pg.wait_for_timeout(200); await pg.screenshot(path='/home/user/tmp/d_dialog2.png')
+        await pg.keyboard.press('f'); await pg.wait_for_timeout(300)
         # бой
         for i in range(60):
             t = await ev("[P16.game.debug.thug.st, P16.game.debug.thug.hp, P16.game.debug.hero.hp|0, P16.game.debug.hero.x|0, P16.game.debug.thug.x|0]")
             if i%6==0: print(t)
             if t[0]=='windup':
-                await pg.keyboard.press('k')
+                await pg.keyboard.press('e')
             elif abs(t[3]-t[4])<34:
                 d='ArrowRight' if t[4]>t[3] else 'ArrowLeft'
-                await pg.keyboard.down(d); await pg.wait_for_timeout(40); await pg.keyboard.up(d); await pg.keyboard.press('j')
+                await pg.keyboard.down(d); await pg.wait_for_timeout(40); await pg.keyboard.up(d); await pg.keyboard.press('q')
             else:
                 d='ArrowRight' if t[4]>t[3] else 'ArrowLeft'
                 await pg.keyboard.down(d); await pg.wait_for_timeout(120); await pg.keyboard.up(d)

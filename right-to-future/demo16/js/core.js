@@ -74,13 +74,17 @@
 
   /* ---------- Input: клавиатура + экранные кнопки (pointer events) ---------- */
   var Input = {
-    down: {}, pressed: {}, _map: { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down',
-      ф: 'left', в: 'right', ц: 'up', ы: 'down', ' ': 'jump', Shift: 'run', j: 'attack', о: 'attack', k: 'dodge', л: 'dodge', e: 'act', у: 'act', t: 'talk', е: 'talk',
-      p: 'pause', з: 'pause', Escape: 'pause', Enter: 'start', m: 'mute', ь: 'mute' },
+    down: {}, pressed: {},
+    /* по физическим клавишам: работает в любой раскладке (Q — удар, E — блок, F — действие) */
+    _code: { KeyW: 'up', KeyA: 'left', KeyS: 'down', KeyD: 'right', KeyQ: 'attack', KeyE: 'block', KeyF: 'act', KeyP: 'pause', KeyM: 'mute', Digit1: 'talk', Digit2: 'fight', Space: 'jump', ShiftLeft: 'run', ShiftRight: 'run' },
+    key: function (e) { return this._code[e.code] || this._map[e.key.length === 1 ? e.key.toLowerCase() : e.key]; },
+    _map: { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down',
+      ф: 'left', в: 'right', ц: 'up', ы: 'down', ' ': 'jump', Shift: 'run', q: 'attack', й: 'attack', e: 'block', у: 'block', f: 'act', а: 'act',
+      '1': 'talk', '2': 'fight', p: 'pause', з: 'pause', Escape: 'pause', Enter: 'start', m: 'mute', ь: 'mute' },
     init: function () {
       var self = this;
-      root.addEventListener('keydown', function (e) { var k = self._map[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (!k) return; if (!self.down[k]) self.pressed[k] = true; self.down[k] = true; if (e.key === ' ' || e.key.indexOf('Arrow') === 0) e.preventDefault(); });
-      root.addEventListener('keyup', function (e) { var k = self._map[e.key.length === 1 ? e.key.toLowerCase() : e.key]; if (k) self.down[k] = false; });
+      root.addEventListener('keydown', function (e) { var k = self.key(e); if (!k) return; if (!self.down[k]) self.pressed[k] = true; self.down[k] = true; if (e.key === ' ' || e.key.indexOf('Arrow') === 0 || e.code === 'KeyF') e.preventDefault(); });
+      root.addEventListener('keyup', function (e) { var k = self.key(e); if (k) self.down[k] = false; });
       root.addEventListener('blur', function () { self.down = {}; });
       var btns = document.querySelectorAll('[data-btn]');
       Array.prototype.forEach.call(btns, function (b) {

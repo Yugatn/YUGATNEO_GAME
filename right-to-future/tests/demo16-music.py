@@ -12,7 +12,7 @@ async def main():
         st="[P16.Audio.cur&&P16.Audio.cur.name, P16.Audio.ctx.state, P16.Audio.player.song&&P16.Audio.player.song.length|0, +P16.Audio.player.position().toFixed(1), P16.Audio.player.active, P16.Audio.musBus.gain.value.toFixed(2)]"
         print('play', await ev(st))
         await ev("(()=>{var h=P16.game.debug.hero;h.x=640;h.y=158;})()"); await pg.wait_for_timeout(1200); print('dialog', await ev(st))
-        await pg.keyboard.press('j'); await pg.keyboard.press('e'); await pg.wait_for_timeout(1200); print('fight', await ev(st))
+        await pg.keyboard.press('q'); await pg.keyboard.press('f'); await pg.wait_for_timeout(1200); print('fight', await ev(st))
         mx=0
         for i in range(25):
             a=await ev("P16.Audio.player.active"); mx=max(mx,a); await pg.wait_for_timeout(200)
@@ -20,7 +20,7 @@ async def main():
         # победа
         await ev("(()=>{var t=P16.game.debug.thug;t.hp=1;})()")
         await ev("(()=>{var h=P16.game.debug.hero,t=P16.game.debug.thug;t.x=h.x+20;t.y=h.y;t.st='approach';t.cool=5;})()")
-        await pg.keyboard.press('j'); await pg.wait_for_timeout(900); print('win', await ev(st), await ev("P16.game.outcome"))
+        await pg.keyboard.press('q'); await pg.wait_for_timeout(900); print('win', await ev(st), await ev("P16.game.outcome"))
         await pg.wait_for_timeout(5200); print('after jingle', await ev(st)); print('state', await ev('P16.game.state'))
         await pg.keyboard.press('Enter'); await pg.wait_for_timeout(1200); print('restart', await ev(st))
         # пауза: прослушать трек
