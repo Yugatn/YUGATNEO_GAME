@@ -35,6 +35,17 @@
         var pr = JSON.parse(localStorage.getItem('right-to-future-settings-v1') || 'null') || {};
         if (pr.calm === undefined && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) pr.calm = true;
         ['calm', 'big', 'contrast'].forEach(function (k) { document.body.classList.toggle('pref-' + k, !!pr[k]); });
+        if (pr.music !== false && window.AudioContext) {   // музыка (генеративная), как в основной игре; стартует после первого нажатия
+          var sc = document.createElement('script'); sc.src = '../js/audio/music-engine.js';
+          sc.onload = function () {
+            var m = window.RTFMusic && RTFMusic.create({ volume: (pr.musicVol == null ? 55 : pr.musicVol) / 100 * .7 }); if (!m) return;
+            m.setMood(id === 'calm' ? 'breath' : 'puzzle', { seed: id.length + 1 });
+            var go = function () { document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); m.start(); };
+            document.addEventListener('pointerdown', go, true); document.addEventListener('keydown', go, true);
+            document.addEventListener('visibilitychange', function () { if (document.hidden) m.pause(); else if (m.running() || m.ctx()) m.resume(); });
+          };
+          document.head.appendChild(sc);
+        }
       } catch (e) {}
       var game = (window.MG_CATALOG || []).filter(function (g) { return g.id === id; })[0] || { id: id, title: id, icon: '🎮', skills: '', desc: '', fx: {} };
       MG.game = game; document.title = game.title + ' — Игровой клуб';

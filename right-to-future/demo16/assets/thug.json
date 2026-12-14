@@ -1,0 +1,42 @@
+{
+ "frame": [
+  64,
+  64
+ ],
+ "anchor": [
+  32,
+  62
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "walk": {
+   "row": 1,
+   "n": 8,
+   "fps": 10,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 4,
+   "fps": 14,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 3,
+   "fps": 8,
+   "loop": false
+  },
+  "defeat": {
+   "row": 4,
+   "n": 4,
+   "fps": 5,
+   "loop": false
+  }
+ }
+}

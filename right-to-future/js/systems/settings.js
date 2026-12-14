@@ -15,11 +15,12 @@
     calm: ['🌿 Спокойный режим', 'Без дождя, снега, листопада и анимаций интерфейса. Подходит, если движение утомляет или мешает читать.'],
     big: ['🔠 Крупный текст', 'Увеличивает шрифт в окнах, журнале и статьях.'],
     contrast: ['◐ Высокий контраст', 'Светлее текст и чётче границы.'],
+    music: ['🎵 Музыка', 'Фоновая музыка создаётся прямо в браузере и меняется вместе с временем суток, местом и напряжением. Начинается после первого нажатия (так требуют браузеры). Быстро выключить — кнопка 🎵 вверху.'],
     sound: ['🔔 Мягкие звуки', 'Короткие сигналы за успехи и звуковая подсказка в дыхательной паузе (вдох — звук растёт, выдох — опускается). Выключено по умолчанию.']
   };
-  var cfg = { calm: false, big: false, contrast: false, sound: false };
+  var cfg = { calm: false, big: false, contrast: false, sound: false, music: true, musicVol: 55 };
   try { cfg.calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && typeof raw === 'object') Object.keys(cfg).forEach(function (k) { if (typeof raw[k] === 'boolean') cfg[k] = raw[k]; }); } catch (e) {}
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && typeof raw === 'object') Object.keys(cfg).forEach(function (k) { if (typeof raw[k] === typeof cfg[k]) cfg[k] = raw[k]; }); } catch (e) {}
 
   function apply() {
     var b = document.body; if (!b) return;
@@ -29,8 +30,9 @@
 
   var st = {
     get: function (k) { return !!cfg[k]; },
+    value: function (k) { return cfg[k]; },
     all: function () { return Object.assign({}, cfg); },
-    set: function (k, v) { if (!(k in cfg)) return; cfg[k] = !!v; apply(); try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} },
+    set: function (k, v) { if (!(k in cfg)) return; cfg[k] = typeof cfg[k] === 'number' ? Math.max(0, Math.min(100, +v || 0)) : !!v; apply(); try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} },
     NAMES: NAMES,
     report: function () {
       var d = RTF.dilemmaData, m = RTF.mind ? RTF.mind.state() : null, j = RTF.save.data.journal, L = [];
@@ -69,7 +71,7 @@
         function back() { j.seen.welcome = 1; RTF.save.persist(); S.state = state; if (prev) RTF.ui.show.apply(null, prev); else RTF.ui.hide(); }
         RTF.ui.show('Добро пожаловать', [
           'Это игра о выборах: в каждой из 17 глав тебя ждёт ситуация, где можно сказать «нет», предложить своё или попросить о поддержке. Правильной «одной кнопки» нет — игра показывает, к чему ведёт каждый выбор.',
-          '🫁 Если станет напряжённо — открой «Паузу». 📖 В «Журнале» — задания, теория, повторение и настройки (спокойный режим, крупный текст, звук).',
+          '🫁 Если станет напряжённо — открой «Паузу». 📖 В «Журнале» — задания, теория, повторение и настройки (спокойный режим, крупный текст, музыка). 🎵 Музыка включается после первого нажатия; выключить её можно кнопкой 🎵 вверху.',
           'Игра — учебная и не заменяет помощь специалиста. Если тебе тяжело, расскажи близкому взрослому. Телефон доверия: 8-800-2000-122 (бесплатно), экстренные службы: 112.'
         ], [['Понятно, играть', back], ['⚙ Настройки', function () { back(); setTimeout(function () { if (RTF.journal) RTF.journal.open('settings'); }, 0); }]], { noRemember: true });
       } catch (e) { RTF.log && RTF.log.error && RTF.log.error('welcome', e); }
@@ -83,6 +85,8 @@
       cb.onchange = function () { st.set(k, cb.checked); if (k === 'sound' && cb.checked && RTF.sound) RTF.sound.play('good'); };
       var t = h('span'); t.append(h('b', null, NAMES[k][0])); t.append(h('small', 'muted', NAMES[k][1])); lab.append(cb, t); c.append(lab); box.append(c);
     });
+    var vc = h('div', 'jcard'), vl = h('label', 'setrow'), vr = h('input'); vr.type = 'range'; vr.min = 0; vr.max = 100; vr.step = 5; vr.value = st.value('musicVol'); vr.style.width = '100%';
+    vr.oninput = function () { st.set('musicVol', vr.value); }; var vt = h('span'); vt.style.flex = '1'; vt.append(h('b', null, '🔊 Громкость музыки'), vr); vl.append(vt); vc.append(vl); box.append(vc);
     var rc = h('div', 'jcard'); rc.append(h('b', null, '📄 Мой путь — текстовый отчёт'));
     rc.append(h('p', 'muted small', 'Цель, планы, названные чувства и практика одним файлом. Можно показать взрослому, которому доверяешь. Файл создаётся на твоём устройстве и никуда не отправляется.'));
     var b = h('button', 'primary', '⬇ Скачать «Мой путь» (.txt)'); b.onclick = st.download; rc.append(b); box.append(rc);

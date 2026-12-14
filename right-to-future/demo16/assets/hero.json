@@ -1,0 +1,84 @@
+{
+ "frame": [
+  64,
+  64
+ ],
+ "anchor": [
+  32,
+  62
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 8,
+   "fps": 5,
+   "loop": true
+  },
+  "walk": {
+   "row": 1,
+   "n": 8,
+   "fps": 10,
+   "loop": true
+  },
+  "run": {
+   "row": 2,
+   "n": 8,
+   "fps": 13,
+   "loop": true
+  },
+  "jump": {
+   "row": 3,
+   "n": 4,
+   "fps": 8,
+   "loop": false
+  },
+  "attack": {
+   "row": 4,
+   "n": 4,
+   "fps": 14,
+   "loop": false
+  },
+  "hit": {
+   "row": 5,
+   "n": 3,
+   "fps": 8,
+   "loop": false
+  },
+  "dodge": {
+   "row": 6,
+   "n": 4,
+   "fps": 10,
+   "loop": false
+  },
+  "interact": {
+   "row": 7,
+   "n": 4,
+   "fps": 6,
+   "loop": false
+  },
+  "victory": {
+   "row": 8,
+   "n": 4,
+   "fps": 6,
+   "loop": true
+  },
+  "defeat": {
+   "row": 9,
+   "n": 4,
+   "fps": 5,
+   "loop": false
+  }
+ },
+ "roles": {
+  "skin": 1,
+  "hair": 2,
+  "jacket": 3,
+  "hood": 4,
+  "tee": 5,
+  "pants": 6,
+  "shoe": 7,
+  "sole": 8,
+  "pack": 9,
+  "strap": 10
+ }
+}

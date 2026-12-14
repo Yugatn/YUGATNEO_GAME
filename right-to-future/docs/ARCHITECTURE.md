@@ -48,6 +48,9 @@
 2. Открыть `tests/index.html` через статический сервер — все тесты зелёные.
 3. Поднять версию в `js/loader.js`, дописать `CHANGELOG.md`.
 
+## Музыка (v2.2)
+`js/audio/music-engine.js` — автономный движок (`RTFMusic.create()`, `RTFMusic.render()` для офлайн-проверки). Настроение = тональность + темп + гамма + аккорды + слои (пэд, бас, арпеджио, мелодия, колокольчики, ударные), описано в таблице `MOODS`. `js/systems/music.js` выбирает настроение по состоянию игры (`RTF.music.pick()`), поддерживает кнопку 🎵, паузу при скрытой вкладке. Новое настроение — одна запись в `MOODS` + условие в `pick()`.
+
 ## v2.2: закрепление и доступность
 `js/systems/review.js` (вкладка журнала «Повторение», данные `journal.review`, событие `review:done`), `js/systems/sound.js` (`RTF.sound.play/cue`, слушает события `achievement`, `quest:done`, `theory:quiz`, `review:done`, `calm`), `js/systems/settings.js` (`RTF.settings.get/set/all/report/download`, ключ `right-to-future-settings-v1`). Модули необязательные; `fx.js` и `mg.js` проверяют `RTF.settings`/ключ настроек без жёсткой зависимости. Вкладки добавляются через `RTF.journal.addTab`, достижения — на событии `boot` (контент загружается после систем).
 

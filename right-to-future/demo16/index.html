@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Право на будущее — 16-bit демо</title>
+<style>
+  :root { --bg:#0d0a1c; --ink:#f4f0e4; --acc:#ffe9a0; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.4 system-ui,sans-serif; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
+  #app { position:fixed; inset:0; display:flex; flex-direction:column; }
+  #wrap { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  canvas#screen { image-rendering:pixelated; image-rendering:crisp-edges; display:block; background:#14102a; box-shadow:0 0 0 2px #2a2048, 0 0 40px #8c3a8c55; }
+  #top { position:absolute; top:6px; right:6px; display:flex; gap:6px; z-index:5; }
+  .tb { width:34px; height:34px; border:2px solid #f4f0e4; background:#2a2048; color:#f4f0e4; font:bold 14px monospace; cursor:pointer; padding:0; }
+  .tb:active { background:#5a4a8c; }
+  #pad { display:none; justify-content:space-between; align-items:flex-end; padding:6px 10px calc(8px + env(safe-area-inset-bottom)); gap:8px; }
+  body.touch #pad { display:flex; }
+  .dp { display:grid; grid-template-columns:repeat(3,46px); grid-template-rows:repeat(3,46px); gap:3px; }
+  .ab { display:grid; grid-template-columns:repeat(2,56px); gap:6px; }
+  .bt { border:2px solid #f4f0e4; background:#2a2048; color:#f4f0e4; font:bold 13px monospace; display:flex; align-items:center; justify-content:center; touch-action:none; }
+  .bt.on { background:#8c3a8c; }
+  .bt.run { grid-column:span 2; }
+  #err { position:absolute; left:10px; top:50%; color:#ff9a8a; }
+  #pausePanel { position:absolute; inset:0; background:#0d0a1ccc; display:flex; align-items:center; justify-content:center; z-index:9; }
+  #pausePanel[hidden], #err[hidden] { display:none; }
+  #pausePanel .box { width:min(92vw,340px); border:3px solid #f4f0e4; background:#2a2048; padding:14px 16px; box-shadow:0 0 0 3px #14102a; }
+  #pausePanel h2 { margin:0 0 10px; color:var(--acc); font:bold 18px monospace; letter-spacing:1px; }
+  #pausePanel label { display:block; margin:8px 0 2px; font-size:13px; }
+  #pausePanel input[type=range] { width:100%; accent-color:#ffcf5c; }
+  #pausePanel button.go { margin-top:12px; width:100%; padding:10px; border:2px solid #f4f0e4; background:#8c3a8c; color:#fff; font:bold 14px monospace; cursor:pointer; }
+  #pausePanel .row { display:flex; gap:8px; align-items:center; margin-top:8px; font-size:13px; }
+  #pausePanel small { color:#b4a4c8; display:block; margin-top:8px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top"><button class="tb" id="bMute" title="Звук (M)">♪</button><button class="tb" id="bPause" title="Пауза (P)">II</button></div>
+  <div id="wrap"><canvas id="screen" width="320" height="180" aria-label="Игровой экран: двор у дома, вечер"></canvas></div>
+  <div id="pad">
+    <div class="dp">
+      <span></span><button class="bt" data-btn="up">▲</button><span></span>
+      <button class="bt" data-btn="left">◄</button><button class="bt" data-btn="run" title="Бег">бег</button><button class="bt" data-btn="right">►</button>
+      <span></span><button class="bt" data-btn="down">▼</button><span></span>
+    </div>
+    <div class="ab">
+      <button class="bt" data-btn="attack" style="height:56px">Удар</button><button class="bt" data-btn="jump" style="height:56px">Прыжок</button>
+      <button class="bt" data-btn="dodge" style="height:56px">Уклон</button><button class="bt" data-btn="act" style="height:56px">Взять</button>
+    </div>
+  </div>
+  <div id="err" hidden></div>
+  <div id="pausePanel" hidden><div class="box">
+    <h2>ПАУЗА</h2>
+    <label>Общая громкость <input type="range" id="vMaster" min="0" max="100"></label>
+    <label>Музыка <input type="range" id="vMusic" min="0" max="100"></label>
+    <label>Эффекты <input type="range" id="vSfx" min="0" max="100"></label>
+    <div class="row"><input type="checkbox" id="cScan"><label for="cScan" style="margin:0">Эффект ЭЛТ-линий (только для масштаба ×3 и выше)</label></div>
+    <button class="go" id="bResume">Продолжить</button>
+    <label>Прослушать трек (MIDI)
+      <span style="display:flex;gap:6px"><select id="trackSel" style="flex:1;background:#14102a;color:#f4f0e4;border:2px solid #f4f0e4;padding:4px">
+        <option value="title">Заставка (тёплый минимализм)</option><option value="street">Двор — вечер (фортепианный остинато)</option><option value="school">Школьный двор — утро (светлый C-dur)</option><option value="waltz">Вальс размышления</option>
+        <option value="tension">Конфликт (индустриальный)</option><option value="road">Ночная дорога (гитара)</option><option value="win">Победа (джингл)</option><option value="lose">Поражение (джингл)</option></select>
+      <button class="tb" id="bPlayTrack" style="width:auto;padding:0 10px">▶</button></span></label>
+    <small>Это прототип: не заменяет основную игру. Музыка — оригинальные MIDI-файлы <code>assets/music/*.mid</code>, играются встроенным синтезатором.</small>
+  </div></div>
+</div>
+<script src="js/core.js"></script>
+<script src="js/midi.js"></script>
+<script src="js/wardrobe.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script>
+(function () {
+  var touch = /[?&]touch=1/.test(location.search) || (matchMedia('(pointer:coarse)').matches);
+  if (touch) document.body.classList.add('touch');
+  P16.start();
+  var A = P16.Audio;
+  function bind(id, k) { var el = document.getElementById(id); el.value = Math.round(A.vol[k] * 100); el.addEventListener('input', function () { A.set(k, el.value / 100); }); }
+  bind('vMaster', 'master'); bind('vMusic', 'music'); bind('vSfx', 'sfx');
+  document.getElementById('cScan').addEventListener('change', function (e) { P16.R.scanlines = e.target.checked; });
+  document.getElementById('bPause').addEventListener('click', function () { P16.setPause(!P16.game.paused); });
+  document.getElementById('bResume').addEventListener('click', function () { P16.setPause(false); });
+  document.getElementById('bPlayTrack').addEventListener('click', function () { A.start(); var n = document.getElementById('trackSel').value; A.track(n, { loop: n !== 'win' && n !== 'lose' }); });
+  var bm = document.getElementById('bMute'); bm.addEventListener('click', function () { A.start(); bm.textContent = A.toggleMute() ? '×' : '♪'; });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && P16.game.state === 'play') P16.setPause(true); });
+  addEventListener('resize', function () { P16.R && P16.R.resize(); });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

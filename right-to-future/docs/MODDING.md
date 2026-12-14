@@ -63,6 +63,10 @@ RTF.travel.registerNode({ id: 'nodeB', title: 'Город Б' });
 ## Новые поля сюжета (v2.2)
 В `story-extra.js` для главы задаются `inner` (внутренний голос) и `reflect` (вопрос для размышления, заканчивается «?»). Те же поля можно писать прямо в `story-data.js`.
 
+## Музыка (v2.2)
+- Новое настроение: добавьте запись в `MOODS` (`js/audio/music-engine.js`: `bpm`, `root` — полутонов от до, `scale`, `prog` — пары «смещение аккорда, тип», слои) и условие в `pick()` (`js/systems/music.js`).
+- Проверка без колонок: в консоли `RTFMusic.render('day', 20).then(r => console.log(r.left.length))`.
+
 ## Настройки и повторение (v2.2)
 - Новая настройка: добавьте ключ в `cfg` и `NAMES` в `js/systems/settings.js`, а стиль — как `body.pref-<ключ>` в `css/game.css` (и при необходимости в `minigames/shared/mg.css`).
 - Повторение использует тесты статей автоматически: достаточно добавить статью с `quiz`.
