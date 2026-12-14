@@ -129,6 +129,7 @@
       }
       g.globalCompositeOperation = 'source-over';
     }
+    if (RTF.settings && RTF.settings.get('calm')) { g.drawImage(vignette(), 0, 0); g.restore(); return; }   // спокойный режим: без осадков
     var key = e.weather; if (key !== partKey) { partKey = key; seed(key); }
     var wind = e.weather === 'rain' ? 70 : 18;
     if (e.weather === 'rain') {

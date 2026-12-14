@@ -57,6 +57,16 @@ RTF.travel.registerNode({ id: 'nodeB', title: 'Город Б' });
 ## Сюжет, теория, задания (v2.0)
 Тексты и данные лежат отдельно от кода: `js/content/story-data.js`, `theory-data.js`, `quest-data.js`. Формат полей и точки расширения — в `docs/ARCHITECTURE.md`.
 
+## Руководство для педагога
+После правки текстов сюжета, приёмов давления или теории запустите `node tools/make-teacher-guide.js` — `teacher.html` пересоберётся (его проверяет `tools/check.sh`).
+
+## Новые поля сюжета (v2.2)
+В `story-extra.js` для главы задаются `inner` (внутренний голос) и `reflect` (вопрос для размышления, заканчивается «?»). Те же поля можно писать прямо в `story-data.js`.
+
+## Настройки и повторение (v2.2)
+- Новая настройка: добавьте ключ в `cfg` и `NAMES` в `js/systems/settings.js`, а стиль — как `body.pref-<ключ>` в `css/game.css` (и при необходимости в `minigames/shared/mg.css`).
+- Повторение использует тесты статей автоматически: достаточно добавить статью с `quiz`.
+
 ## Психология выбора (v2.1)
 - Сцена выбора глав: `js/content/dilemma-data.js` (`tactics`, записи по `level.id`) — без правки кода. Подробности — `docs/PSYCHOLOGY.md`.
 - Новая техника паузы — в `js/systems/mind.js`; новая психологическая статья — в `js/content/theory-psych.js`.

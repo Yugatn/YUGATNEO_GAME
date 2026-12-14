@@ -38,3 +38,8 @@ a{color:var(--green)}
 .bigpad{display:grid;place-items:center;text-align:center;min-height:260px;border-radius:14px;border:2px solid var(--line);font-size:clamp(20px,5vw,34px);font-weight:700;cursor:pointer;padding:16px}
 @media(max-width:560px){.mg-best{text-align:left}}
 [hidden]{display:none!important}
+
+/* настройки доступности */
+body.pref-big{font-size:19px}body.pref-big .btn,body.pref-big .card,body.pref-big p{font-size:clamp(16px,3.6vw,19px)}
+body.pref-contrast{--line:#a6f0bb;--muted:#d6e2da}
+body.pref-calm *,body.pref-calm *::before,body.pref-calm *::after{animation:none!important;transition:none!important}

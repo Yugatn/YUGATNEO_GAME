@@ -48,5 +48,8 @@
 2. Открыть `tests/index.html` через статический сервер — все тесты зелёные.
 3. Поднять версию в `js/loader.js`, дописать `CHANGELOG.md`.
 
+## v2.2: закрепление и доступность
+`js/systems/review.js` (вкладка журнала «Повторение», данные `journal.review`, событие `review:done`), `js/systems/sound.js` (`RTF.sound.play/cue`, слушает события `achievement`, `quest:done`, `theory:quiz`, `review:done`, `calm`), `js/systems/settings.js` (`RTF.settings.get/set/all/report/download`, ключ `right-to-future-settings-v1`). Модули необязательные; `fx.js` и `mg.js` проверяют `RTF.settings`/ключ настроек без жёсткой зависимости. Вкладки добавляются через `RTF.journal.addTab`, достижения — на событии `boot` (контент загружается после систем).
+
 ## v2.1: психологические модули
 `js/systems/mind.js` (`RTF.mind`: напряжение, паузы, доверие), `js/systems/dilemma.js` (сцена выбора, вызывается из `Street.eventDialog`; при сбое откат к простому окну), данные — `js/content/dilemma-data.js`, `psych-data.js`, `theory-psych.js`. Все — необязательные (`opt()`): без них игра работает как v2.0. Данные игрока: `RTF.save.data.journal.mind`; поле `life.stress` объявляется через `RTF.save.extendLife`.

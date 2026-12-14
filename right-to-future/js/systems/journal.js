@@ -79,6 +79,7 @@
     var es = Object.keys(m.emotions); if (!es.length) ec.append(h('small', 'muted', 'Пока нет — в сцене выбора можно назвать, что ты чувствуешь.')); else ec.append(h('p', null, es.map(function (k) { return d.emotions[k].icon + ' ' + d.emotions[k].name + ' × ' + m.emotions[k]; }).join(' · '))); box.append(ec);
     var sc = h('div', 'jcard'); sc.append(h('b', null, '📈 Моя практика'));
     sc.append(h('p', null, 'Отказов и своих предложений: ' + m.refusals + ' · просьб о поддержке: ' + m.allies + ' · техник: ' + m.breaths + ' · приёмов давления узнано: ' + Object.keys(m.tactics).length + ' из ' + Object.keys(d.tactics).length)); box.append(sc);
+    if (RTF.settings) { var rb = h('button', null, '📄 Скачать «Мой путь» (.txt)'); rb.onclick = RTF.settings.download; box.append(rb); }
   });
 
   jr.addTab('ach', '🏆 Достижения', function (box) {

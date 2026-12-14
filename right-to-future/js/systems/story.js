@@ -22,6 +22,7 @@
       var body = [], tag = story.sceneTag(lv); if (tag) body.push(el('span', 'scenetag', tag + ' · ' + lv.area + ' · ' + lv.age + ' лет'));
       if (c.letter) { var q = el('blockquote', 'letter'); q.append(el('small', null, '✉ ' + (data().frame.title || 'Письмо из будущего'))); q.append(el('span', null, c.letter)); body.push(q); }
       (c.intro || []).forEach(function (p) { body.push(p); });
+      if (c.inner) body.push(el('em', 'inner', '💭 ' + c.inner));
       body.push('🎯 ' + lv.brief + (extra || ''));
       var rec = RTF.theory && RTF.theory.recommended && RTF.theory.recommended();
       var qs = RTF.questData && RTF.questData.chapters[lv.id];
@@ -52,6 +53,7 @@
   RTF.events.on('level:finish', function (ctx) {
     var c = ch(ctx.level); if (!c) return;
     var t = story.outro(ctx.n, S.choice); if (t) ctx.notes.push('📖 ' + t);
+    if (c.reflect) ctx.notes.push('💭 Вопрос для размышления: ' + c.reflect + ' (ответ можно никому не показывать).');
     if (ctx.first && c.diary) { J().diary[ctx.n] = { text: c.diary, choice: S.choice, ts: Date.now() }; ctx.notes.push('📝 Запись в дневнике: «' + c.diary + '»'); }
   });
   RTF.events.on('level:finished', function (ctx) {

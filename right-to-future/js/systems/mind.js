@@ -11,6 +11,7 @@
   var RTF = window.RTF, S = RTF.S, E = RTF.engine, ui = RTF.ui, $ = RTF.$, clamp = RTF.util.clamp;
   RTF.save.extendLife({ stress: 15, calmUses: 0 });
 
+  var KEYHINT = (window.matchMedia && matchMedia('(pointer: coarse)').matches) ? '' : ' (B)';   // на сенсорных экранах клавиши нет
   var BASE = 15, BOND_START = { mom: 30, lena: 15, neighbor: 10, mentor: 0, coach: 0, librarian: 0, gosha: 0 };
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function st() { var j = RTF.save.data.journal; j.mind = j.mind || {}; ['plans', 'emotions', 'bonds', 'tactics'].forEach(function (k) { j.mind[k] = j.mind[k] || {}; }); ['breaths', 'refusals', 'allies', 'calmChapters', 'reflections'].forEach(function (k) { j.mind[k] = j.mind[k] || 0; }); return j.mind; }
@@ -36,7 +37,7 @@
     refreshHud: function () {
       var v = Math.round(mind.stress()), t = $('stressTop'), b = $('stressbar'), n = $('stressNote'); if (!t) return;
       t.textContent = v; if (b) { b.style.width = v + '%'; b.style.background = v >= 70 ? '#e07a5a' : v >= 40 ? '#e0c25a' : '#8af4a5'; }
-      if (n) n.textContent = v >= 70 ? 'Высокое: сделай паузу (B)' : v >= 40 ? 'Среднее' : 'Спокойно';
+      if (n) n.textContent = v >= 70 ? 'Высокое: сделай паузу' + KEYHINT : v >= 40 ? 'Среднее' : 'Спокойно';
     },
 
     /* ---------- техники: интерфейс внутри любого контейнера ---------- */
@@ -65,10 +66,11 @@
       function breath() {
         box.replaceChildren(); var total = 4, orb = h('div', 'orb'), lab = h('p', 'orbtxt', 'Приготовься…'), prog = h('p', 'muted', ''), t0 = Date.now() + 1200;
         box.append(h('h3', null, '🫁 Дыхание 4–6'), h('p', 'muted', 'Следи за кругом: он растёт — вдох носом на 4, уменьшается — медленный выдох на 6. Плечи расслаблены.'), orb, lab, prog);
-        var fin = h('button', 'primary', 'Закончить'); fin.hidden = true; box.append(fin); var cycles = 0;
+        var fin = h('button', 'primary', 'Закончить'); fin.hidden = true; box.append(fin); var cycles = 0, lastSide = '';
         timer = setInterval(function () {
           var t = (Date.now() - t0) / 1000; if (t < 0) return; var c = Math.floor(t / 10), ph = t % 10;
           orb.style.animationPlayState = 'running'; orb.className = 'orb go';
+          var side = ph < 4 ? 'inhale' : 'exhale'; if (side !== lastSide) { lastSide = side; if (RTF.sound) RTF.sound.cue(side); }
           lab.textContent = ph < 4 ? 'Вдох… ' + Math.ceil(4 - ph) : 'Выдох… ' + Math.ceil(10 - ph); cycles = c; prog.textContent = 'Круг ' + Math.min(total, c + 1) + ' из ' + total;
           if (c >= 1) fin.hidden = false; if (c >= total) { fin.onclick(); }
         }, 100);
@@ -129,7 +131,7 @@
 
   RTF.events.on('boot', function () {
     var karma = $('karmaTop'); if (!karma || $('stressTop')) return; var cell = karma.closest('.stat'); if (!cell) return;
-    var s = h('div', 'stat stressstat'); s.innerHTML = '😮‍💨 Напряжение<b id="stressTop">15</b><div class="bar"><i id="stressbar"></i></div><small id="stressNote"></small><button id="calmBtn" class="mini">🫁 Пауза (B)</button>';
+    var s = h('div', 'stat stressstat'); s.innerHTML = '😮‍💨 Напряжение<b id="stressTop">15</b><div class="bar"><i id="stressbar"></i></div><small id="stressNote"></small><button id="calmBtn" class="mini">🫁 Пауза' + KEYHINT + '</button>';
     cell.insertAdjacentElement('afterend', s);
     $('calmBtn').onclick = function () { if (S.state === 'playing') mind.open(); else ui.msg('Сначала закрой открытое окно.'); };
     document.addEventListener('keydown', function (ev) {
