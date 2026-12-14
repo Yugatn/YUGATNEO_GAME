@@ -127,3 +127,5 @@ node tools/build.mjs --list      # список страниц и статист
 ## Городская игра (Ульяновск 16-bit)
 
 План развития города, решения, география и этапы — в [`CITY_ROADMAP.md`](CITY_ROADMAP.md). Социальная система — `STREET_GROUPS_PLAN.md`, `STREET_HISTORY.md`.
+
+См. также: инженерная часть городской игры — [CITY_ARCHITECTURE.md](CITY_ARCHITECTURE.md).
