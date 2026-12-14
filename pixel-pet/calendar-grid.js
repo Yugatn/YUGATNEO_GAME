@@ -161,6 +161,7 @@
       }
       if (remove) return;
       if (isSeries(ev)) return; // серии в почасовые слоты не пишем
+      if (ev.type === 'note' || ev.startMin == null) { ev.source = 'custom'; return; } // без времени — без слота
       if (kinds[ev.category]) {
         ev.v1key = v1keyOf(ev); // claim до записи — syncFromV1 не создаст дубль
         Planner.setItem(offsetOfKey(ev.date), Math.floor(ev.startMin / 60), ev.category);
@@ -769,6 +770,8 @@
       color: pickedColor,
     };
     data.durationMin = data.endMin - data.startMin;
+    // Заметка не занимает время (ТЗ §2, сценарий S11): без времени и без слота в «Распорядке».
+    if (data.type === 'note') { data.startMin = null; data.endMin = null; data.durationMin = 0; }
 
     // Этап 6: детектор пересечений — показываем ОБЕ задачи, решение за пользователем.
     // «Последняя выигрывает» запрещено: оба дела сохранятся, если решите оставить.

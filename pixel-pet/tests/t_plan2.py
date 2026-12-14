@@ -90,6 +90,7 @@ def run():
         page.wait_for_timeout(250)
         page.fill("#evTitle", "Прогулка-сцен")
         page.fill("#evParams [data-pid='goal']", "к парку")
+        page.fill("#evStart", "09:00")
         page.click("#cgDialog [data-dur='45']")
         page.click("#cgDialog #evSave")
         page.wait_for_timeout(350)
@@ -102,6 +103,8 @@ def run():
         page.click("#pAdd"); page.wait_for_timeout(300)
         page.fill("#evTitle", "Завтра-сцен")
         page.fill("#evDate", iso(k1))
+        page.fill("#evStart", "09:00")
+        page.fill("#evEnd", "09:30")
         page.click("#cgDialog #evSave"); page.wait_for_timeout(300)
         s(ev(page, "Завтра-сцен")["date"] == k1, "S2: дата завтра")
         print("S2. Дело на завтра ✓")
@@ -111,6 +114,8 @@ def run():
         page.click("#pAdd"); page.wait_for_timeout(300)
         page.fill("#evTitle", "Неделя-сцен")
         page.fill("#evDate", iso(k7))
+        page.fill("#evStart", "09:00")
+        page.fill("#evEnd", "09:30")
         page.click("#cgDialog #evSave"); page.wait_for_timeout(300)
         s(ev(page, "Неделя-сцен")["date"] == k7, "S3: дата через неделю")
         print("S3. Дело через неделю ✓")
@@ -130,6 +135,7 @@ def run():
         # ===== S5. Быстрые длительности (пилюли) =====
         page.click("#pAdd"); page.wait_for_timeout(300)
         page.fill("#evTitle", "Быстрое-сцен")
+        page.fill("#evStart", "21:00")
         page.click("#cgDialog [data-dur='90']")
         page.click("#cgDialog #evSave"); page.wait_for_timeout(300)
         s(ev(page, "Быстрое-сцен")["durationMin"] == 90, "S5: пилюля 1.5 ч")
@@ -228,8 +234,17 @@ def run():
         page.fill("#evStart", "20:00")
         page.fill("#evEnd", "20:30")
         page.select_option("#evRemindMin", "5")
-        page.click("#cgDialog #evSave"); page.wait_for_timeout(300)
-        s(ev(page, "Напом-сцен")["reminderMin"] == 5, "S12: напоминание за 5 минут")
+        page.click("#cgDialog #evSave"); page.wait_for_timeout(500)
+        e12 = ev(page, "Напом-сцен")
+        if e12 is None:
+            diag = page.evaluate("""() => ({
+              evs: (CalendarGrid.state.events||[]).map(e => [e.title, e.date, e.startMin, e.endMin]),
+              dlg: document.getElementById('cgDialog') ? document.getElementById('cgDialog').classList.contains('on') : 'none',
+              cfl: document.getElementById('cgConflictDlg') ? document.getElementById('cgConflictDlg').classList.contains('on') : 'none'
+            })""")
+            page.screenshot(path="/home/user/pixel-pet/tests/shots/s12_fail.png")
+            s(False, "S12: событие не сохранено; diag=" + str(diag))
+        s(e12["reminderMin"] == 5, "S12: напоминание за 5 минут")
         mk(page, id="ev-s12b", title="Сцен-напоминание", start=bnow_min(page) + 5, dur=30, reminderMin=5)
         page.evaluate("() => PlannerSchedule.tick()")
         g = page.evaluate("""() => ({
