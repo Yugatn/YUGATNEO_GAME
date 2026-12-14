@@ -139,7 +139,7 @@ function normalizeHeroState(s) {
   s.heroChosen = s.heroChosen === true;
   return s;
 }
-const save = { schema: SAVE_SCHEMA, best: 0, rebirths: 0, portal: {}, muted: false, stage: 0, cycle: 1, intro: false, introVersion: 0, wins: 0, memories: {}, trueEnding: false, weapons: {}, freed: 0, hacks: 0, episodes: {}, branches: {}, lastEpisode: 'main', hero: 'yugatn', heroChosen: false, lawInstalled: false, matrixCured: false, warsEnded: false, cures: 0, law: null };
+const save = { schema: SAVE_SCHEMA, best: 0, rebirths: 0, portal: {}, muted: false, stage: 0, cycle: 1, intro: false, introVersion: 0, wins: 0, memories: {}, trueEnding: false, weapons: {}, freed: 0, hacks: 0, episodes: {}, branches: {}, lastEpisode: 'main', street: null, city: null, hero: 'yugatn', heroChosen: false, lawInstalled: false, matrixCured: false, warsEnded: false, cures: 0, law: null };
 // Выбор героя влияет на набор спрайтов, но не меняет канонический сюжет.
 function heroPalKeyFor(hero, mode) {
   const bro = hero === 'brotsky';
@@ -156,6 +156,18 @@ function heroDef(id) {
   return (window.SX && SX.HEROES && SX.HEROES[hid]) || { id: hid, name: hid === 'brotsky' ? 'БРОЦКИЙ' : 'ЮГАТН', look: hid === 'brotsky' ? 'КРУГЛЫЕ ОЧКИ · БЕЗ БОРОДЫ' : 'КРУГЛЫЕ ОЧКИ · БОРОДА', role: '', description: '' };
 }
 function heroName(id) { return heroDef(id).name; }
+// «Двор-96»: сложное состояние лежит в отдельном поле и нормализуется самим модулем.
+function normalizeStreetState(s) {
+  if (!s.street || typeof s.street !== 'object' || Array.isArray(s.street)) { s.street = null; return s; }
+  if (window.SX && SX.street && SX.street.normalize) s.street = SX.street.normalize(s.street);
+  return s;
+}
+// Город (P3): состояние лежит в save.city и нормализуется модулем SX.city (по образцу street).
+function normalizeCityState(s) {
+  if (!s.city || typeof s.city !== 'object' || Array.isArray(s.city)) { s.city = null; return s; }
+  if (window.SX && SX.city && SX.city.normalize) s.city = SX.city.normalize(s.city);
+  return s;
+}
 function loadSave(cb) {
   let done = false;
   const apply = str => {
@@ -178,6 +190,8 @@ function loadSave(cb) {
         save.cures = Math.max(0, Math.floor(Number(save.cures) || 0));
         normalizeHeroState(save);
         normalizeCureState(save);
+        normalizeStreetState(save);
+        normalizeCityState(save);
       }
     } catch (e) { /* битое сохранение */ }
   };
@@ -339,6 +353,19 @@ const Sound = (() => {
         'B4 . . B4 . . C5 . B4 . . A#4 . . B4 . E5 . . E5 . . F5 . E5 . . D#5 . . E5 . ' +
         'B4 . . B4 . . C5 . B4 . . A#4 . . G4 . F#4 . G4 . G#4 . A4 . A#4 . B4 . C5 . B4 .' },
       { drum: 1, notes: rep('K . h K S . h h K . h K S . S S', 4) },
+    ] },
+    // «Двор-96»: оригинальные темы шва (не цитируют существующие песни).
+    yard: { bpm: 84, tracks: [
+      { w: 'p12', v: 0.04, notes: arp([['E3', 'G3', 'B3'], ['C3', 'E3', 'G3'], ['G3', 'B3', 'D4'], ['D3', 'F#3', 'A3']], [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 2, 1, 2, 1]) },
+      { w: 'triangle', v: 0.09, vib: 1, notes: 'B4 - - - - - A4 - G4 - - - E4 - - - E4 - - - G4 - - - C5 - - - B4 - - - D5 - - - - - B4 - G4 - - - B4 - - - A4 - - - F#4 - - - D4 - - - - - - -' },
+      { w: 'sine', v: 0.18, notes: bass(['E2', 'C2', 'G2', 'D2'], 'x-------x-------') },
+      { drum: 1, notes: rep('h . . . h . . . h . . . h . . .', 4) },
+    ] },
+    yardTense: { bpm: 104, tracks: [
+      { w: 'p12', v: 0.04, notes: arp([['E3', 'G3', 'B3'], ['E3', 'G3', 'C4'], ['E3', 'G#3', 'B3'], ['E3', 'G3', 'B3']], [0, 1, 2, 1, 0, 1, 2, 1, 0, 1, 2, 1, 2, 1, 2, 1]) },
+      { w: 'p25', v: 0.05, notes: 'B4 . . . C5 . . . B4 . . . A#4 . . . B4 . . . E5 . . . D#5 . . . D5 . . . B4 . . . C5 . . . B4 . . . G4 . . . F#4 . . . - - - - - - - -' },
+      { w: 'triangle', v: 0.22, notes: bass(['E2', 'E2', 'F2', 'E2'], 'x.x.x.x.x.x.x.xo') },
+      { drum: 1, notes: rep('K . . . S . . . K . K . S . . .', 4) },
     ] },
     clear: { bpm: 150, once: 1, tracks: [
       { w: 'p25', v: 0.1, notes: 'C5 E5 G5 C6 - - G5 C6 - - - - - - - - E5 G5 B5 D6 - - B5 E6 - - - - - - - -' },

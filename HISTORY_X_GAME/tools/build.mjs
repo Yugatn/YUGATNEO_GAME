@@ -51,6 +51,26 @@ const engineFiles = filesUnder(path.join(ROOT, 'src/engine')).filter(f => f.ends
 const episodeFiles = filesUnder(path.join(ROOT, 'src/content/episodes')).filter(f => f.endsWith('.js'));
 const levelFiles = filesUnder(path.join(ROOT, 'src/content/levels')).filter(f => f.endsWith('.js'));
 const campaignFile = path.join(ROOT, 'src/content/campaign.js');
+// «Двор-96»: логическое ядро + контент социальных сцен подключаются только в street-эпизоды.
+const streetRuntime = path.join(ROOT, 'src/runtime/street.js');
+const streetFiles = fs.existsSync(path.join(ROOT, 'src/content/street'))
+  ? filesUnder(path.join(ROOT, 'src/content/street')).filter(f => f.endsWith('.js')) : [];
+
+// Город (P3): логика SX.city (порядок важен) + данные локаций подключаются только в эпизоды kind:'city'.
+const CITY_RUNTIME_ORDER = ['events.js', 'city.js', 'clock.js', 'world.js'];
+const cityRuntimeDir = path.join(ROOT, 'src/runtime/city');
+const cityRuntime = fs.existsSync(cityRuntimeDir)
+  ? [...CITY_RUNTIME_ORDER.filter(n => fs.existsSync(path.join(cityRuntimeDir, n))),
+     ...fs.readdirSync(cityRuntimeDir).filter(n => n.endsWith('.js') && !CITY_RUNTIME_ORDER.includes(n)).sort()]
+      .map(n => path.join(cityRuntimeDir, n)) : [];
+const cityContentDir = path.join(ROOT, 'src/content/city');
+// порядок: districts → neighborhoods → locations/** (по именам)
+const cityContent = fs.existsSync(cityContentDir)
+  ? filesUnder(cityContentDir).filter(f => f.endsWith('.js'))
+      .sort((a, b) => {
+        const rank = f => /districts\.js$/.test(f) ? 0 : /neighborhoods\.js$/.test(f) ? 1 : 2;
+        return rank(a) - rank(b) || a.localeCompare(b);
+      }) : [];
 
 // Загружаем каждый level-модуль отдельно, чтобы связать id и физический файл.
 // Так новые уровни автоматически попадают в нужный HTML без правок сборщика.
@@ -65,6 +85,19 @@ for (const file of levelFiles) {
       levelFileById.set(id, file);
     }
   }
+}
+
+// Для проверки глав street-уровней загружаем ядро и контент в отдельный контекст.
+const streetCtx = manifestContext();
+if (fs.existsSync(streetRuntime)) { run(streetCtx, streetRuntime); streetFiles.forEach(f => run(streetCtx, f)); }
+
+// Для проверки city-уровней загружаем логику и данные города в отдельный контекст.
+const cityCtx = manifestContext();
+let cityErrors = [];
+if (cityRuntime.length) {
+  cityRuntime.forEach(f => run(cityCtx, f));
+  cityContent.forEach(f => run(cityCtx, f));
+  cityErrors = cityCtx.SX.city.validate();
 }
 
 const episodes = [];
@@ -89,7 +122,8 @@ function validate() {
   const assert = (ok, message) => { if (!ok) errors.push(message); };
   for (const id of campaign.episodes) assert(episodeById.has(id), 'Граф: нет эпизода ' + id);
   for (const { def } of episodes) {
-    assert(campaign.episodes.includes(def.id), 'Эпизод отсутствует в графе: ' + def.id);
+    assert(def.dev || campaign.episodes.includes(def.id), 'Эпизод отсутствует в графе: ' + def.id);
+    assert(!def.dev || !campaign.episodes.includes(def.id), def.id + ': dev-эпизод не должен быть в графе (уберите dev:true при включении в кампанию)');
     for (const levelId of def.levels) assert(levelFileById.has(levelId), def.id + ': нет модуля ' + levelId);
     assert(def.levels.length > 0, def.id + ': пустой список уровней');
     if (def.complete) {
@@ -102,6 +136,7 @@ function validate() {
     assert(episodeById.has(edge.from), 'Ребро от неизвестного ' + edge.from);
     assert(episodeById.has(edge.to), 'Ребро к неизвестному ' + edge.to);
   }
+  for (const m of cityErrors) errors.push('Город: ' + m);
   const main = episodeById.get('main');
   assert(main && main.def.levels.length >= 11, 'Основная линия не должна терять исходные 11 уровней');
   const first = allCtx.SX.levels.get('main-01');
@@ -112,6 +147,17 @@ function validate() {
   }
   for (const [id, file] of levelFileById) {
     const level = allCtx.SX.levels.get(id);
+    if (level.kind === 'city') {
+      const loc = cityCtx.SX.city && cityCtx.SX.city.location(level.location);
+      assert(loc, id + ': нет локации города ' + level.location);
+      assert(loc && loc.entries && loc.entries[level.entry || loc.start], id + ': нет входа ' + level.entry);
+      continue;
+    }
+    if (level.kind === 'street') {
+      const sx = streetCtx.SX.street;
+      assert(sx && sx.data.chapters[level.chapter], id + ': нет главы ' + level.chapter);
+      continue;
+    }
     assert(level.width >= 640, id + ': слишком маленькая ширина');
     assert(Array.isArray(level.grounds) && level.grounds.length, id + ': нет grounds[]');
     for (const g of level.grounds || []) {
@@ -146,13 +192,17 @@ function commonScripts(prefix) {
 function gameHtml(ep) {
   const depth = ep.url.split('/').length - 1;
   const prefix = depth ? '../'.repeat(depth) : './';
-  const neededLevels = ep.levels.map(id => {
+  const neededLevels = [...new Set(ep.levels.map(id => {
     const levelFile = levelFileById.get(id);
     if (!levelFile) throw new Error(ep.id + ': не найден ' + id);
     return rel(levelFile);
-  });
+  }))];
+  const streetScripts = (ep.kind === 'street' || ep.kind === 'city') ? [rel(streetRuntime), ...streetFiles.map(rel)] : [];
+  const cityScripts = ep.kind === 'city' ? [...cityRuntime.map(rel), ...cityContent.map(rel)] : [];
   const scripts = [
     commonScripts(prefix),
+    ...streetScripts.map(p => scriptTag(prefix + p)),
+    ...cityScripts.map(p => scriptTag(prefix + p)),
     ...neededLevels.map(p => scriptTag(prefix + p)),
     ...engineFiles.map(p => scriptTag(prefix + rel(p))),
   ].join('\n');

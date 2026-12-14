@@ -125,7 +125,7 @@ function initUI() {
 
 function debugAPI() {
   const api = {
-    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX, HEROES: SX.HEROES,
+    G, Player, Level, Enemies, Boss, Portal, Input, Sound, bullets, ebullets, items, LEVELS, save, Tele, SX, Phone, TrainFX, Street, City, HEROES: SX.HEROES,
     episode: () => SX.currentEpisode(),
     hero(id) { if (!SX.HEROES || !SX.HEROES[id]) return false; save.hero = id; save.heroChosen = true; G.hero = id; writeSave(); return id; },
     Stealth, Hack, WEAPONS, WEAPON_ORDER, weaponUnlocked, unlockWeapon, collectWeapon: w => Player.collectWeapon(w),

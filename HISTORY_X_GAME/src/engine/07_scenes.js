@@ -672,6 +672,10 @@ function startNewGame() {
   startLevel(0);
 }
 function startLevel(i, fromCheckpoint) {
+  // Социальные сцены «Двор-96»: уровни kind:'street' не используют геометрию run-and-gun.
+  if (LEVELS[i] && LEVELS[i].kind === 'street' && typeof Street !== 'undefined') { Street.begin(i); return; }
+  // Город (P3): уровни kind:'city' — улица/двор из SX.city, режим G.mode === 'city'.
+  if (LEVELS[i] && LEVELS[i].kind === 'city' && typeof City !== 'undefined') { City.begin(i); return; }
   G.stage = i;
   Level.load(i);
   G.identity = Level.def.identity || 'yugatn';
@@ -1135,6 +1139,7 @@ function onBackButton() {
   else if (G.mode === 'episodeComplete') SX.goToHub();
   else if (G.mode === 'hack') Hack.abort();
   else if (G.mode === 'phone') Phone.close();
+  else if (G.mode === 'talk' && Street.runner) { Street.menu = Street.menu ? null : 'main'; Street.menuSel = 0; Sound.sfx.pause(); }
 }
 function pauseItems() {
   const a = ['ПРОДОЛЖИТЬ', 'ЗАНОВО', 'ОРУЖИЕ', 'АРХИВ ПОЛЯ', 'ПОЛНЫЙ ЭКРАН', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ'), 'НА ГЛАВНУЮ'];
@@ -1326,7 +1331,7 @@ function titleScene(dt) {
   const sideEpisode = episode && episode.id !== 'main';
   const heroItem = 'ГЕРОЙ: ' + heroName(save.hero);
   const items = sideEpisode
-    ? ['НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
+    ? [(episode.kind === 'street' && typeof Street !== 'undefined') ? Street.titleLabel() : (episode.kind === 'city' && typeof City !== 'undefined') ? City.titleLabel() : 'НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')]
     : ['НАЧАТЬ РЕВОЛЮЦИЮ', heroItem, 'АРХИВ ПОЛЯ ' + memoryCount() + '/' + MEMORIES.length, 'УПРАВЛЕНИЕ', 'ЗВУК: ' + (save.muted ? 'ВЫКЛ' : 'ВКЛ')];
   const my = vh * 0.55;
   if (sideEpisode) Font.draw(episode.title, W / 2, my - 12, '#a9c8ff', { align: 'center', scale: 1 });
@@ -1950,6 +1955,8 @@ function updateGame(dt) {
     case 'choice': choiceScene(dt); break;
     case 'episodeComplete': episodeCompleteScene(dt); break;
     case 'interlude': interludeScene(dt); break;
+    case 'talk': Street.scene(dt); updateParticles(dt); break;
+    case 'city': City.update(dt); break;
     case 'play': {
       Level.update(dt);
       Stealth.update(dt);
@@ -2054,6 +2061,8 @@ function render() {
   else if (G.mode === 'choice') choiceScene(0);
   else if (G.mode === 'episodeComplete') episodeCompleteScene(0);
   else if (G.mode === 'interlude') interludeScene(0);
+  else if (G.mode === 'talk') Street.scene(0);
+  else if (G.mode === 'city') City.draw();
   else { rr(0, 0, W, vh, '#000'); }
   RENDER_ONLY = false;
 }
