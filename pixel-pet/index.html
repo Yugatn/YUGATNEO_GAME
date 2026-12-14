@@ -8,15 +8,130 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="birth.css">
+<link rel="stylesheet" href="strategy.css">
+<link rel="stylesheet" href="sleep.css">
+<link rel="stylesheet" href="meditation.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b091c">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="life.css">
+<link rel="stylesheet" href="growth.css">
+<link rel="stylesheet" href="food.css">
+<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="sidebar.css">
+<link rel="stylesheet" href="praise.css">
+<link rel="stylesheet" href="drawers.css">
+<link rel="stylesheet" href="dream.css">
+<link rel="stylesheet" href="core/pixel-core.css">
+<link rel="stylesheet" href="calendar-grid.css">
+<link rel="stylesheet" href="housing.css">
+<link rel="stylesheet" href="family.css">
 </head>
 <body>
+<!-- ВИДИМЫЕ КРАЕШКИ ВЫДВИЖНЫХ ЯЩИКОВ -->
+<button class="edge-tab edge-left" id="edgeLeft" aria-label="Инструменты: калькулятор, таймер, будильник">
+  <span class="et-ic">🧮</span>
+  <span class="et-tx">ИНСТРУМЕНТЫ</span>
+  <span class="et-arrow">▶</span>
+</button>
+<button class="edge-tab edge-right" id="edgeRight" aria-label="Календарь планировщика дел">
+  <span class="et-arrow">◀</span>
+  <span class="et-tx">ПЛАН ДЕЛ</span>
+  <span class="et-ic">🗓</span>
+</button>
+
+<!-- ВЫДВИЖНОЕ МЕНЮ СЛЕВА -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <span>🧰 Меню игры</span>
+    <button class="sb-close" id="sbClose">✕</button>
+  </div>
+  <div class="sb-scroll">
+    <div class="sb-sec">
+      <div class="sb-label">🛠 Инструменты · калькулятор, таймер, будильник</div>
+      <div class="sb-tabs">
+        <button class="sb-tab on" data-tool="calc">🧮 Счёт</button>
+        <button class="sb-tab" data-tool="timer">⏱ Таймер</button>
+        <button class="sb-tab" data-tool="alarm">⏰ Будильник</button>
+      </div>
+      <div class="sb-tool" id="toolCalc">
+        <div class="calc-disp" id="calcDisp">0</div>
+        <div class="calc-pad">
+          <button data-c="C">C</button><button data-c="(">(</button><button data-c=")">)</button><button data-c="/">÷</button>
+          <button data-c="7">7</button><button data-c="8">8</button><button data-c="9">9</button><button data-c="*">×</button>
+          <button data-c="4">4</button><button data-c="5">5</button><button data-c="6">6</button><button data-c="-">−</button>
+          <button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button><button data-c="+">+</button>
+          <button data-c="0">0</button><button data-c=".">.</button><button data-c="del">⌫</button><button data-c="=">=</button>
+        </div>
+      </div>
+      <div class="sb-tool" id="toolTimer" style="display:none">
+        <div class="tool-row">
+          <input class="tool-in" id="timerMin" type="number" min="1" max="180" value="10">
+          <span class="muted small">мин</span>
+          <button class="btn sb-btn" id="timerStart">Старт</button>
+        </div>
+        <div class="tool-disp" id="timerDisp">10:00</div>
+        <div class="cook-actions">
+          <button class="btn" id="timerPause">⏸ Пауза</button>
+          <button class="btn" id="timerReset">✕ Сброс</button>
+        </div>
+        <div class="sb-presets">
+          <button class="pill-s" data-tmin="5">5 мин</button>
+          <button class="pill-s" data-tmin="10">10 мин</button>
+          <button class="pill-s" data-tmin="25">25 мин</button>
+        </div>
+      </div>
+      <div class="sb-tool" id="toolAlarm" style="display:none">
+        <div class="tool-row">
+          <input class="tool-in" id="alarmTime" type="time" value="08:00">
+          <input class="tool-in" id="alarmLabel" type="text" maxlength="18" placeholder="подпись">
+          <button class="btn sb-btn" id="alarmAdd">+</button>
+        </div>
+        <div id="alarmList" class="alarm-list"></div>
+      </div>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-label">💡 Подсказки</div>
+      <div id="sbHints"></div>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-label">🗓 Дела и забота</div>
+      <div class="sb-mini" id="sbPlanMini"></div>
+      <button class="btn sb-btn" data-sb="calendar">📅 Календарь дел</button>
+      <button class="btn sb-btn" data-sb="check">🫶 Проверить питомца</button>
+      <div class="sb-care" id="sbCare"></div>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-label">📚 Учебник</div>
+      <div class="muted small" id="sbBookProgress"></div>
+      <button class="btn sb-btn primary" data-sb="book">📚 Открыть учебник</button>
+      <button class="btn sb-btn" data-sb="tour">🎓 Экскурсия</button>
+      <button class="btn sb-btn" data-sb="glossary">📖 Словарик</button>
+    </div>
+  </div>
+</aside>
+<div class="sb-backdrop" id="sbBackdrop"></div>
+
+<!-- ВЫДВИЖНОЙ ЯЩИК СПРАВА: КАЛЕНДАРЬ ПЛАНИРОВЩИКА ДЕЛ -->
+<aside class="pdrawer" id="plannerOverlay">
+  <div class="cook-body" id="plannerBody"></div>
+</aside>
+<div class="pd-backdrop" id="pdBackdrop"></div>
+
 <div id="app">
   <div class="wrap">
 
     <header class="hud">
       <div class="hud-left">
+        <button class="sb-open" id="sbOpen" aria-label="Меню игры">☰</button>
+        <div class="hud-name">
         <div class="name" id="petName">—</div>
         <div class="sub" id="petSub">—</div>
+        </div>
       </div>
       <div class="hud-right">
         <div class="clock" id="clock">--:--</div>
@@ -27,7 +142,13 @@
     <div class="stage">
       <div class="sky" id="sky"></div>
       <div class="stars" id="stars"></div>
-      <div class="celestial" id="celestial"></div>
+      <div class="rooms" id="roomsHost"></div>
+      <div class="room-nav">
+        <button class="room-arrow" id="roomPrev" aria-label="Предыдущая комната">◀</button>
+        <div class="room-title" id="roomName">Комната</div>
+        <button class="room-arrow" id="roomNext" aria-label="Следующая комната">▶</button>
+      </div>
+      <div class="room-tabs" id="roomTabs"></div>
       <div class="scene" id="scene">
         <div class="mover" id="petMover">
           <div class="blanket" id="blanket"></div>
@@ -36,17 +157,30 @@
         </div>
         <div class="foodfly" id="foodFly"></div>
         <div class="dust" id="dust"></div>
+        <div class="clean-fx" id="cleanFx"></div>
       </div>
-      <div class="ground"></div>
-      <div class="decor decor-bush1"></div>
-      <div class="decor decor-bush2"></div>
-      <div class="decor decor-flower"></div>
-      <div class="decor decor-tree"></div>
-      <div class="poops" id="poops"></div>
-      <div class="weather" id="weatherFx"></div>
+                                    <div class="poops" id="poops"></div>
+
+      <!-- ПРОГУЛКА НА УЛИЦЕ -->
+      <div class="outdoor" id="outdoorScene">
+        <div class="out-sky" id="outSky"></div>
+        <div class="out-sun" id="outSun"></div>
+        <div class="out-cloud c1"></div>
+        <div class="out-cloud c2"></div>
+        <div class="weather" id="weatherFx"></div>
+        <div class="out-ground"></div>
+        <div class="out-tree l"></div>
+        <div class="out-tree r"></div>
+        <div class="out-bench"></div>
+        <div class="out-badge" id="outBadge">на прогулке</div>
+        <button class="out-home" id="outHome">🏠 Домой</button>
+      </div>
+      <div class="spotChip" id="spotChip"></div>
       <div class="bubble" id="bubble"></div>
+      <div class="roomveil" id="roomVeil"></div>
       <div class="sleepveil" id="sleepVeil"></div>
-      <div class="badge" id="statusBadge">гуляет</div>
+      <div class="badge" id="statusBadge">дома</div>
+      <div class="badge right" id="roomHint">Стол с ноутбуком и вторым монитором, комод для одежды и вешалка</div>
 
       <!-- КУПАНИЕ -->
       <div class="overlay bath" id="bathOverlay">
@@ -61,6 +195,141 @@
           </div>
           <div class="bath-label" id="bathLabel">купание…</div>
         </div>
+      </div>
+
+
+      <!-- СОН: ночь → питомца уносит → быстрый сон (забег) -->
+      <div class="overlay sleep" id="sleepOverlay">
+        <div class="sr-stage sr-night on" id="srStageNight">
+          <div class="sr-stars" id="srStars"></div>
+          <div class="sr-moon"></div>
+          <div class="sr-bed">
+            <svg id="srPetSvg" viewBox="0 0 24 19" shape-rendering="crispEdges"></svg>
+            <div class="sr-blanket"></div>
+          </div>
+          <div class="sr-zzz" id="srZzz"></div>
+          <div class="sr-title">🛏 <span id="srPetName">Питомец</span> засыпает…</div>
+          <button class="btn sr-skip" id="srSkip">Пропустить →</button>
+        </div>
+
+        <div class="sr-stage sr-fly" id="srStageFly">
+          <div class="sr-fly-sky"></div>
+          <div class="sr-fly-lines"></div>
+          <svg id="srFlySvg" viewBox="0 0 24 19" shape-rendering="crispEdges"></svg>
+          <div class="sr-fly-text">уносится в сон…</div>
+        </div>
+
+        <div class="sr-stage sr-dream" id="srStageDream">
+          <div class="dr-top">
+            <span class="dr-title">💤 быстрый сон</span>
+            <span class="dr-hint" id="drHint"></span>
+            <button class="dr-close" id="drClose">✕</button>
+          </div>
+          <div class="dr-field"><canvas id="drCanvas"></canvas></div>
+          <div class="dr-pad">
+            <button class="dr-jump" id="drJump">⤒ ПРЫЖОК</button>
+            <span class="dr-tip">тап по полю · второй тап в воздухе — двойной прыжок</span>
+          </div>
+        </div>
+
+        <div class="sr-stage sr-arcade" id="srStageArcade">
+          <div class="da-wrap" id="daBody"></div>
+        </div>
+
+        <div class="sr-stage sr-end" id="srStageEnd">
+          <div class="sr-end-box">
+            <div class="sr-end-title">💤 Сон продолжается</div>
+            <div id="srEndBody"></div>
+            <div class="sr-end-actions">
+              <button class="btn" id="srAgain">🌙 Ещё забег</button>
+              <button class="btn" id="srArcadeBtn">🌌 Мир сна</button>
+              <button class="btn primary" id="srDone">Спать дальше</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- МЕДИТАЦИЯ -->
+      <div class="overlay med" id="medOverlay">
+        <div class="med-box">
+          <button class="med-close" id="medClose">✕</button>
+          <div class="med-title">🧘 Медитация</div>
+          <div class="med-ringwrap">
+            <div class="med-ring" id="medRing"></div>
+            <div class="med-core"><span id="medNumber">4</span></div>
+          </div>
+          <div class="med-phase" id="medPhase">вдох</div>
+          <div class="med-tip" id="medTip">Сядь поудобнее</div>
+          <div class="med-note">5 циклов дыхания 4-4-4 · ~1 минута</div>
+        </div>
+      </div>
+
+
+      <!-- ЗАРЯДКА / ЙОГА -->
+      <div class="overlay fit" id="fitOverlay">
+        <div class="fit-box">
+          <div class="fit-head">
+            <span class="fit-title">💪 Зарядка</span>
+            <span class="fit-timer" id="fitTime">90с</span>
+            <button class="fit-close" data-fit="overlay">✕</button>
+          </div>
+          <div class="fit-stage" id="fitStage"></div>
+          <div class="fit-controls" id="fitControls"></div>
+        </div>
+      </div>
+
+      <!-- ШКОЛА -->
+      <div class="overlay school" id="schoolOverlay">
+        <div class="school-box">
+          <div class="school-head">🎒 Школа <button class="fit-close" id="schoolClose">✕</button></div>
+          <div class="school-body" id="schoolBody"></div>
+        </div>
+      </div>
+
+      <!-- ИНТЕРНЕТ -->
+      <div class="overlay net" id="netOverlay">
+        <div class="net-box">
+          <div class="net-body" id="netBody"></div>
+        </div>
+      </div>
+
+      <!-- ПРОФЕССИЯ / РАБОТА / МАГАЗИН / СЕМЬЯ -->
+      <div class="overlay career" id="careerOverlay">
+        <div class="career-box">
+          <div class="career-body" id="careerBody"></div>
+        </div>
+      </div>
+
+      <!-- УЧЕБНИК -->
+      <div class="overlay book" id="bookOverlay">
+        <div class="cook-box"><div class="cook-body" id="bookBody"></div></div>
+      </div>
+
+      <!-- КАЛЕНДАРЬ -->
+      <div class="overlay calendar" id="calendarOverlay">
+        <div class="cook-box"><div class="cook-body" id="calendarBody"></div></div>
+      </div>
+
+      <!-- ПОМОЩЬ -->
+      <div class="overlay help" id="helpOverlay">
+        <div class="cook-box"><div class="cook-body" id="helpBody"></div></div>
+      </div>
+
+      <!-- УБОРКА -->
+      <div class="overlay clean" id="cleanOverlay">
+        <div class="cook-box"><div class="cook-body" id="cleanBody"></div></div>
+      </div>
+
+      <!-- ОНЛАЙН-ЗАРАБОТОК -->
+      <div class="overlay netjob" id="netJobOverlay">
+        <div class="cook-box"><div class="cook-body" id="netJobBody"></div></div>
+      </div>
+
+      <!-- ПЛАНИРОВЩИК теперь в правом выдвижном ящике (см. ниже) -->
+
+      <!-- КУХНЯ -->
+      <div class="overlay cook" id="cookOverlay">
+        <div class="cook-box"><div class="cook-body" id="cookBody"></div></div>
       </div>
 
       <!-- ТЕТРИС -->
@@ -99,10 +368,18 @@
       <div class="bar" data-key="clean" title="Чистота"><span class="bi">🫧</span><i><b></b></i></div>
     </div>
 
-    <nav class="tabs">
+    <div class="timer-bar" id="timerBar"></div>
+
+    <nav class="tabs many">
       <button class="tab active" data-tab="home">Дом</button>
       <button class="tab" data-tab="care">Уход</button>
+      <button class="tab" data-tab="skills">Навыки</button>
+      <button class="tab" data-tab="friend">Друг</button>
+      <button class="tab" data-tab="strategy">Путь</button>
+      <button class="tab" data-tab="profile">Профиль</button>
+      <button class="tab" data-tab="life">Дневник</button>
       <button class="tab" data-tab="style">Вид</button>
+      <button class="tab" data-tab="plan">План</button>
       <button class="tab" data-tab="day">День</button>
     </nav>
 
@@ -121,13 +398,52 @@
             <div class="muted small" id="xpText">0 / 100</div>
           </div>
         </div>
-        <div class="grid2">
-          <button class="btn primary" data-act="feed">🍎 Покормить</button>
-          <button class="btn" data-act="play">🎮 Тетрис</button>
-          <button class="btn" data-act="walk">🌳 Гулять</button>
-          <button class="btn" data-act="clean">🛁 Мыться</button>
-          <button class="btn" data-act="sleep">🌙 Спать</button>
-          <button class="btn" data-act="pet">💗 Погладить</button>
+        <div class="act-groups" id="actGroups">
+          <div class="act-group">
+            <div class="act-label">🍽 Питание</div>
+            <div class="act-row">
+              <button class="btn primary" data-act="feed">🍎 Покормить</button>
+              <button class="btn cook-hot" data-act="cook">🍳 Готовить</button>
+            </div>
+          </div>
+          <div class="act-group">
+            <div class="act-label">💛 Уход</div>
+            <div class="act-row">
+              <button class="btn" data-act="pet">💗 Погладить</button>
+              <button class="btn" data-act="clean">🛁 Мыться</button>
+              <button class="btn" data-act="cleanup">🧹 Уборка</button>
+              <button class="btn" data-act="sleep">🌙 Спать</button>
+            </div>
+          </div>
+          <div class="act-group">
+            <div class="act-label">🎓 Развитие</div>
+            <div class="act-row">
+              <button class="btn" data-act="play">🎮 Играть</button>
+              <button class="btn" data-act="school">🎒 Школа</button>
+              <button class="btn" data-act="internet">🌐 Интернет</button>
+              <button class="btn" data-act="fitness">💪 Зарядка</button>
+              <button class="btn" data-act="yoga">🧘‍♂️ Йога</button>
+              <button class="btn" data-act="meditate">🧘 Медитация</button>
+            </div>
+          </div>
+          <div class="act-group">
+            <div class="act-label">🌍 Жизнь</div>
+            <div class="act-row">
+              <button class="btn" data-act="walk">🌳 Гулять</button>
+              <button class="btn" data-act="meet">👋 Друг</button>
+              <button class="btn" data-act="work">💼 Работа</button>
+              <button class="btn net-hot" data-act="netjob">💻 Онлайн</button>
+              <button class="btn" data-act="family">💍 Семья</button>
+            </div>
+          </div>
+        </div>
+        <div class="card feel-card">
+          <div class="h">Как дела у питомца</div>
+          <div id="feelCard"></div>
+        </div>
+        <div class="card">
+          <div class="h">Что важно сейчас</div>
+          <div id="hintCard"></div>
         </div>
         <div class="card">
           <div class="h">Событие дня</div>
@@ -146,6 +462,9 @@
         <div class="card">
           <div class="h">Состояние</div>
           <ul class="stats" id="statsList"></ul>
+          <div class="balance-block" id="balanceBlock"></div>
+          <div class="house-line">🏠 Дом: <span id="houseBadge"></span>
+            <button class="btn small-btn" data-act="cleanup">Убраться</button></div>
         </div>
         <div class="card log-card">
           <div class="h">Дневник</div>
@@ -153,10 +472,30 @@
         </div>
       </section>
 
+      <!-- НАВЫКИ -->
+      <section class="panel" id="panel-skills">
+        <div id="skillsWrap"></div>
+      </section>
+
+      <!-- ПРОФИЛЬ -->
+      <section class="panel" id="panel-profile">
+        <div id="profileWrap"></div>
+      </section>
+
+      <!-- ПУТЬ -->
+      <section class="panel" id="panel-strategy">
+        <div id="strategyWrap"></div>
+      </section>
+
+      <!-- ДРУГ -->
+      <section class="panel" id="panel-friend">
+        <div id="friendWrap"></div>
+      </section>
+
       <!-- ВИД -->
       <section class="panel" id="panel-style">
         <div class="card">
-          <div class="h">Внешность</div>
+          <div class="h">Внешность <span class="look-lock" id="lookLock">🔒 только до рождения</span></div>
           <div class="avatar-preview">
             <svg id="previewSvg" viewBox="0 0 24 24" shape-rendering="crispEdges"></svg>
           </div>
@@ -169,8 +508,35 @@
         </div>
       </section>
 
+      <!-- ДНЕВНИК -->
+      <section class="panel" id="panel-life">
+        <div id="journalWrap"></div>
+        <div class="card" id="badgeWrap"></div>
+      </section>
+
+      <!-- ПЛАН -->
+      <section class="panel" id="panel-plan">
+        <div class="card">
+          <div class="h">Планер <span class="muted small">день · 3 дня · неделя</span></div>
+          <button class="btn primary" id="plannerOpenBtn">🗓 Открыть планировщик</button>
+          <div class="ptimer-presets" id="timerPresetsPanel"></div>
+          <div class="muted small">Планируйте дела как в Sims: слоты по часам, автошаблон, отметка выполнения. Таймер помогает не засиживаться.</div>
+        </div>
+        <div class="card">
+          <div class="h">Дисциплина</div>
+          <div id="discWrap"></div>
+        </div>
+      </section>
+
       <!-- ДЕНЬ -->
       <section class="panel" id="panel-day">
+        <div class="card">
+          <div class="h">Работа и быт</div>
+          <div class="work-grid" id="workGrid"></div>
+          <div class="h">Уют комнаты</div>
+          <div class="decor-grid" id="decorGrid"></div>
+          <div class="muted small">Мелочи, которые делают комнату домом. Включаются и выключаются бесплатно.</div>
+        </div>
         <div class="card">
           <div class="h">Сутки питомца</div>
           <div class="timeline" id="timeline"></div>
@@ -180,6 +546,10 @@
           <div class="h">Настройки</div>
           <label class="toggle"><input type="checkbox" id="notifyToggle"> <span>Напоминания (если Telegram разрешит)</span></label>
           <label class="toggle"><input type="checkbox" id="soundToggle" checked> <span>Пиксельные звуки</span></label>
+          <button class="btn" id="helpBtn">🎓 Экскурсия по игре</button>
+          <button class="btn" id="glossBtn">📖 Словарик</button>
+          <button class="btn" id="rebirthBtn">🔄 Перерождение</button>
+          <button class="btn" id="installBtn" style="display:none">📲 Установить приложение</button>
           <button class="btn danger" id="resetBtn">Сбросить питомца</button>
           <div class="muted small">Питомец живёт, даже когда приложение закрыто — время считается по реальным часам.</div>
         </div>
@@ -199,7 +569,66 @@
   </div>
 </div>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="rooms.js"></script>
+<script src="skills.js"></script>
+<script src="birth.js"></script>
+<script src="strategy.js"></script>
+<script src="sleep.js"></script>
+<script src="meditation.js"></script>
+<script src="life.js"></script>
+<script src="growth.js"></script>
+<script src="fitness.js"></script>
+<script src="career.js"></script>
+<script src="food.js"></script>
+<script src="clean.js"></script>
+<script src="netjob.js"></script>
+<script src="planner-actions.js"></script>
+<script src="planner-schedule.js"></script>
+<script src="planner.js"></script>
+<script src="calendar-grid.js"></script>
+<script src="planner-ext.js"></script>
+<script src="backup.js"></script>
+<script src="housing.js"></script>
+<script src="family.js"></script>
+<script src="hints.js"></script>
+<script src="journal.js"></script>
+<script src="textbook.js"></script>
+<script src="panel.js"></script>
+<script src="drawers.js"></script>
+<script src="dream.js"></script>
+<script src="praise.js"></script>
 <script src="game.js"></script>
 <script src="app.js"></script>
+<!-- ===== Модульная система (Ядро модулей): event bus, PixelCore, PixelModules ===== -->
+<script src="shared/module-protocol.js"></script>
+<script src="core/event-types.js"></script>
+<script src="core/event-bus.js"></script>
+<script src="core/module-api.js"></script>
+<script src="core/module-manager.js"></script>
+<script>
+  // Манифест модулей игр (ТЗ §4–8): каждый модуль — iframe modules/games/<id>/index.html
+  (function () {
+    if (!window.PixelModules) return;
+    PixelModules.register({ id: 'tic-tac-toe', kind: 'games', title: 'Крестики-нолики', icon: '❎', src: 'modules/games/tic-tac-toe/index.html', defaultMode: 'ai', defaultDifficulty: 3 });
+    PixelModules.register({ id: 'chess', kind: 'games', title: 'Шахматы', icon: '♟', src: 'modules/games/chess/index.html', defaultMode: 'ai', defaultDifficulty: 3 });
+    PixelModules.register({ id: 'checkers', kind: 'games', title: 'Русские шашки', icon: '⚫', src: 'modules/games/checkers/index.html', defaultMode: 'ai', defaultDifficulty: 3 });
+    PixelModules.register({ id: 'color-balls', kind: 'games', title: 'Цветные шарики', icon: '🟣', src: 'modules/games/color-balls/index.html', defaultMode: 'solo', defaultDifficulty: 3 });
+  })();
+</script>
+<div class="praise-card" id="praiseCard"></div>
+<div class="praise-fx" id="praiseFx"></div>
+
+<script>
+  // установка как приложение (Chrome / Telegram)
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    window.__installPrompt = e;
+    const b = document.getElementById('installBtn');
+    if (b) b.style.display = 'inline-block';
+  });
+</script>
 </body>
 </html>

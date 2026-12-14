@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Крестики-нолики · Pixel Pet</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ttt.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>❎ Крестики-нолики</h1>
+  <div class="muted small">Обучение: анализу вариантов и прогнозированию</div>
+
+  <div class="controls">
+    <div class="ctl-row">
+      <span class="lbl">Режим:</span>
+      <button class="chip on" id="modeAi">🤖 С ИИ</button>
+      <button class="chip" id="mode2p">👥 Вдвоём</button>
+    </div>
+    <div class="ctl-row" id="lvlRow">
+      <span class="lbl">Уровень:</span>
+      <button class="chip lvl" data-lvl="1">1</button>
+      <button class="chip lvl" data-lvl="2">2</button>
+      <button class="chip lvl on" data-lvl="3">3</button>
+      <button class="chip lvl" data-lvl="4">4</button>
+      <button class="chip lvl" data-lvl="5">5</button>
+      <span class="muted small" id="lvlName"></span>
+    </div>
+    <div class="ctl-row">
+      <span class="lbl">Первый ход:</span>
+      <button class="chip on" id="firstMe">Я</button>
+      <button class="chip" id="firstAi">Соперник</button>
+    </div>
+    <div class="ctl-row">
+      <button class="btn-main" id="btnNew">🔄 Новая партия</button>
+      <button class="btn-ghost" id="btnHint" title="Показать лучший ход">💡 Подсказка</button>
+      <button class="btn-ghost" id="btnReset">🧹 Сброс статистики</button>
+    </div>
+    <div class="adapt" id="adapt"></div>
+  </div>
+
+  <div class="board" id="board" role="grid" aria-label="Поле 3 на 3"></div>
+  <div class="status" id="status">Ваш ход ✕</div>
+
+  <div class="card stats">
+    <div class="h">📊 Статистика</div>
+    <div class="stat-row"><span>Партий:</span><b id="sGames">0</b></div>
+    <div class="stat-row"><span>Побед ✕:</span><b id="sWins">0</b></div>
+    <div class="stat-row"><span>Ничьих:</span><b id="sDraws">0</b></div>
+    <div class="stat-row"><span>Поражений:</span><b id="sLoss">0</b></div>
+    <div class="stat-row"><span>Текущий уровень:</span><b id="sLvl">3</b></div>
+    <div class="stat-row"><span>Лучший уровень:</span><b id="sBest">3</b></div>
+  </div>
+</div>
+<script src="../../../shared/module-protocol.js"></script>
+<script src="ttt.js"></script>
+</body>
+</html>

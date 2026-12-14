@@ -49,7 +49,7 @@ body{
 .sky{position:absolute;inset:0;transition:background 2s linear}
 .stars{position:absolute;inset:0;opacity:0;transition:opacity 2s}
 .scene{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:52px}
-#petSvg{width:150px;height:150px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(0,0,0,.28))}
+#petSvg{width:108px;height:108px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(0,0,0,.28))}
 .ground{
   position:absolute;left:0;right:0;bottom:0;height:56px;
   background:linear-gradient(#3a7d44,#2c5f35);
@@ -67,7 +67,7 @@ body{
 }
 @keyframes wig{50%{transform:translateY(-2px)}}
 .bubble{
-  position:absolute;top:10px;left:50%;transform:translateX(-50%) scale(.9);
+  position:absolute;top:56px;left:50%;transform:translateX(-50%) scale(.9);
   background:#fff;color:#1a1338;padding:8px 10px;border-radius:10px;
   font-size:9px;max-width:78%;text-align:center;opacity:0;transition:.25s;
   border:2px solid #1a1338;line-height:1.6;
@@ -76,8 +76,8 @@ body{
 .sleepveil{position:absolute;inset:0;background:linear-gradient(#0a0b28cc,#1b1140cc);opacity:0;transition:1s;pointer-events:none}
 .sleepveil.on{opacity:1}
 .badge{
-  position:absolute;bottom:6px;left:8px;font-size:8px;color:#dff5e1;
-  background:#0008;padding:3px 6px;border-radius:6px;letter-spacing:1px;
+  position:absolute;bottom:40px;left:8px;font-size:8px;color:#dff5e1;
+  background:#00000099;padding:3px 6px;border-radius:6px;letter-spacing:1px;z-index:13;
 }
 .weather{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .drop{position:absolute;width:2px;height:10px;background:#9fdcff;opacity:.7;animation:fall linear infinite}
@@ -98,9 +98,11 @@ body{
 .bar.low b{background:linear-gradient(#ff8080,#e04b4b)!important}
 
 /* ---------- TABS ---------- */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.tabs.many{grid-template-columns:repeat(4,1fr)}
+.tabs.many .tab{font-size:6.5px;padding:8px 1px}
 .tab{
-  font-family:inherit;font-size:9px;padding:9px 2px;border-radius:10px;cursor:pointer;
+  font-family:inherit;font-size:7px;padding:9px 1px;border-radius:10px;cursor:pointer;
   background:var(--panel);color:var(--muted);border:2px solid var(--line);
 }
 .tab.active{background:var(--acc);color:#241c00;border-color:#fff3c4}
@@ -347,3 +349,50 @@ input[type=text]{font-family:inherit;font-size:9px;padding:9px;border-radius:9px
 .puff{position:absolute;bottom:0;width:7px;height:7px;border-radius:50%;background:#dff0d8;opacity:.85;
   animation:puff .7s ease-out forwards}
 @keyframes puff{0%{transform:translate(0,0) scale(.6);opacity:.9}100%{transform:translate(-14px,-12px) scale(1.5);opacity:0}}
+
+/* ---------- прогулка на улице (погода только здесь) ---------- */
+.outdoor{position:absolute;inset:0;z-index:10;display:none}
+.outdoor.on{display:block}
+.out-sky{position:absolute;inset:0;background:linear-gradient(#6bc7ff,#a5e0ff 60%,#d9f3ff);transition:background 1.2s}
+.outdoor.rain .out-sky{background:linear-gradient(#3f4d63,#68798f 70%,#8d9aab)}
+.outdoor.snow .out-sky{background:linear-gradient(#8ea6c8,#c8d8e8 70%,#e8f1fa)}
+.outdoor.night .out-sky{background:linear-gradient(#0a0c26,#1c1745 60%,#2a1f52)}
+.out-sun{position:absolute;right:22px;top:18px;width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff6c9,#ffd166 60%,#ffb347);box-shadow:0 0 26px #ffd16688}
+.outdoor.rain .out-sun,.outdoor.snow .out-sun{opacity:0}
+.outdoor.night .out-sun{background:radial-gradient(circle at 62% 32%,#f4f4ff,#cdd3f7 60%,#a9b0dd);
+  box-shadow:0 0 22px #ffffff55;width:24px;height:24px}
+.out-cloud{position:absolute;height:14px;border-radius:10px;background:#ffffff;opacity:.75}
+.out-cloud.c1{left:14%;top:22%;width:52px;box-shadow:0 4px 0 #ffffff88}
+.out-cloud.c2{right:24%;top:34%;width:38px;opacity:.55}
+.outdoor.rain .out-cloud{opacity:.9;background:#c9d6e6}
+.outdoor.snow .out-cloud{opacity:.95}
+.out-ground{position:absolute;left:0;right:0;bottom:0;height:66px;
+  background:linear-gradient(#5fa86a,#3f8449);border-top:3px solid #7cc285}
+.outdoor.snow .out-ground{background:linear-gradient(#f2f7fd,#dbe7f4);border-top-color:#fff}
+.out-tree{position:absolute;bottom:52px;width:26px;height:40px;background:#2f6b3a;
+  clip-path:polygon(50% 0,100% 55%,72% 55%,100% 90%,0 90%,28% 55%,0 55%)}
+.out-tree.l{left:10px}
+.out-tree.r{right:14px;height:32px;width:22px}
+.out-bench{position:absolute;right:16%;bottom:56px;width:52px;height:6px;background:#a9743f;border-radius:3px;
+  box-shadow:0 6px 0 -2px #8a5a34, 4px 8px 0 -2px #7b4f27, 44px 8px 0 -2px #7b4f27}
+.out-badge{position:absolute;left:50%;transform:translateX(-50%);top:6px;
+  font-size:8px;color:#0b2a12;background:#ffffffcc;border:2px solid #ffffff;
+  padding:3px 8px;border-radius:8px;letter-spacing:1px;white-space:nowrap}
+.out-home{position:absolute;right:8px;bottom:8px;z-index:14;font-family:inherit;font-size:8px;
+  padding:8px 10px;border-radius:9px;cursor:pointer;
+  background:#0b091ce6;border:2px solid var(--line);color:var(--ink)}
+.outdoor .weather{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stage.outside .room-nav,.stage.outside .room-tabs,.stage.outside .badge.right{opacity:0;pointer-events:none;transition:opacity .3s}
+
+/* дождь и снег на окне квартиры (лёгкий эффект, без «дождя в комнате») */
+.r-window-glass .w-drop{position:absolute;width:1px;height:6px;background:#bfe4ff;opacity:.8;
+  animation:winDrop linear infinite}
+@keyframes winDrop{to{transform:translateY(74px)}}
+.r-window-glass .w-flake{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.9;
+  animation:winFlake linear infinite}
+@keyframes winFlake{to{transform:translateY(74px) translateX(6px)}}
+
+/* спрайт на улице — поверх уличной сцены, но не мешает кнопкам */
+.scene.outside{z-index:12;pointer-events:none}
+.scene.outside .mover{filter:drop-shadow(0 6px 0 #0004)}

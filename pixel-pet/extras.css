@@ -1,0 +1,109 @@
+/* ================= УБОРКА ================= */
+.overlay.clean,.overlay.netjob,.overlay.planner{position:fixed;inset:0;z-index:78;display:none;
+  align-items:center;justify-content:center;background:#05060fe8;backdrop-filter:blur(3px);padding:10px}
+.overlay.clean.on,.overlay.netjob.on,.overlay.planner.on{display:flex}
+.house-row{margin-bottom:8px}
+.house-bar{height:7px;border-radius:6px;background:#20283a;overflow:hidden;margin-top:5px}
+.house-bar b{display:block;height:100%}
+.chore-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.chore{display:flex;align-items:center;gap:8px;padding:8px;border-radius:11px;background:#141a26;border:2px solid #2a3348}
+.chore.bad{border-color:#ff9ecd66;background:#251320}
+.chore-ic{font-size:16px}
+.chore-meta{flex:1;min-width:0}
+.chore-name{font-size:9px;color:#fff}
+.chore-name .muted{font-size:7px}
+.chore-bar{height:5px;border-radius:4px;background:#20283a;overflow:hidden;margin:3px 0}
+.chore-bar b{display:block;height:100%}
+.small-btn{font-size:7.5px;padding:7px 9px}
+.house-line{display:flex;align-items:center;gap:6px;font-size:8px;color:#cfd6ff;margin-top:8px;flex-wrap:wrap}
+#houseBadge b.good{color:#7ce38b}#houseBadge b.warn{color:#ffd166}#houseBadge b.bad{color:#ff6b6b}
+
+/* ================= ОНЛАЙН-ЗАРАБОТОК ================= */
+.netjob-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.netjob{display:flex;align-items:center;gap:8px;padding:8px;border-radius:11px;background:#141a26;border:2px solid #2a3348}
+.netjob.locked{opacity:.6}
+.netjob-ic{font-size:17px}
+.netjob-meta{flex:1;min-width:0}
+.netjob-name{font-size:9px;color:#fff}
+.netjob-done{display:flex;justify-content:space-between;font-size:8px;color:#cfd6ff;padding:4px 6px;border-radius:8px;background:#121826;margin-top:4px}
+.netjob-hist{margin:10px 0;display:flex;flex-direction:column;gap:2px}
+.ok{color:#7ce38b}.no{color:#ff9ecd}
+.net-hot{position:relative}
+.net-hot:after{content:'₽';position:absolute;top:-6px;right:-4px;font-size:6px;background:#7ce38b;color:#0b091c;padding:1px 4px;border-radius:5px}
+
+/* ================= ПЛАНИРОВЩИК ================= */
+.pviews{display:flex;gap:5px;margin-bottom:8px}
+.pview{flex:1;font-family:inherit;font-size:8px;padding:8px;border-radius:9px;cursor:pointer;
+  background:#181f2e;border:2px solid #3a4560;color:#cfd6ff}
+.pview.on{background:#2b2350;border-color:#ffd166;color:#ffd166}
+.pnav{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.pmini{font-family:inherit;font-size:8px;padding:6px 8px;border-radius:8px;cursor:pointer;
+  background:#181f2e;border:2px solid #3a4560;color:#dfe4ff}
+.pmini.ok{border-color:#7ce38b;color:#7ce38b}
+.pmini.del{border-color:#ff6b6b66;color:#ff9ecd}
+.pct{font-size:7px;color:#9aa3c7;margin-left:auto}
+.pbar{height:6px;border-radius:5px;background:#20283a;overflow:hidden;margin:6px 0}
+.pbar b{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#7ce38b)}
+.pslots{display:flex;flex-direction:column;gap:3px;margin:8px 0}
+.pslot{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:9px;
+  background:#121826;border:2px solid transparent}
+.pslot.filled{border-color:#2a3348;background:#161f30}
+.pslot.done{opacity:.75}
+.pslot.now{border-color:#ffd166;background:#221c44}
+.pslot.now .pslot-h{color:#ffd166}
+.pslot.done .pslot-k{text-decoration:line-through;color:#7ce38b}
+.pslot-h{font-size:7.5px;color:#8f97bd;width:36px}
+.pslot-k{flex:1;font-size:8.5px;color:#fff}
+.pslot-btns{display:flex;gap:3px}
+.ptimer-presets{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pill-s{font-family:inherit;font-size:7.5px;padding:6px 8px;border-radius:20px;cursor:pointer;
+  background:#1d2436;border:2px solid #3a4560;color:#dfe4ff}
+.p3wrap{display:flex;flex-direction:column;gap:8px}
+.p3row{background:#121826;border-radius:11px;padding:8px}
+.p3head{display:flex;justify-content:space-between;font-size:8.5px;color:#fff;margin-bottom:5px}
+.p3list{display:flex;flex-wrap:wrap;gap:3px}
+.chip-d{display:inline-flex;align-items:center;gap:2px;font-size:8px;padding:3px 6px;border-radius:7px;
+  background:#1b2334;cursor:pointer;border:1px solid #2a3348}
+.chip-d b{font-size:6.5px;color:#8f97bd}
+.chip-d.done{background:#12251a;border-color:#7ce38b44}
+.pweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+.pweek-day{background:#121826;border-radius:10px;padding:6px 3px;text-align:center;cursor:pointer;border:2px solid transparent}
+.pweek-day.today{border-color:#ffd166}
+.pwd-nm{font-size:6.5px;color:#8f97bd}
+.pwd-num{font-size:9px;color:#fff}
+.pwd-bar{height:38px;display:flex;align-items:flex-end;justify-content:center;margin:4px 0}
+.pwd-bar b{display:block;width:8px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#7ce38b,#ffd166)}
+.pwd-pct{font-size:6.5px;color:#9aa3c7}
+.pkind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.pkind{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:10px;
+  font-family:inherit;cursor:pointer;background:#181f2e;border:2px solid #3a4560;color:#dfe4ff}
+.pk-ic{font-size:15px}.pk-nm{font-size:6.5px}
+.pkind.del{border-color:#ff6b6b55}
+
+/* ================= ТАЙМЕР ================= */
+.timer-bar{display:none;margin:0 0 8px}
+.timer-bar.on{display:block}
+.tb-inner{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;
+  background:#12182a;border:2px solid #ffd16655}
+.tb-ic{font-size:14px}
+.tb-meta{flex:1;min-width:0}
+.tb-name{font-size:8px;color:#cfd6ff;display:flex;justify-content:space-between}
+.tb-name b{color:#ffd166}
+.tb-bar{height:5px;border-radius:4px;background:#20283a;overflow:hidden;margin-top:3px}
+.tb-bar b{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#7ce38b)}
+.tb-btn{font-family:inherit;font-size:9px;width:24px;height:24px;border-radius:50%;cursor:pointer;
+  background:#1d2436;border:2px solid #3a4560;color:#dfe4ff}
+
+/* ================= ПОДСКАЗКИ ================= */
+.hint-row{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:10px;margin-bottom:5px;
+  background:#121826;border:2px solid transparent;font-size:8px;color:#cfd6ff}
+.hint-row.main{border-color:#ffd16655;background:#1b1a2c}
+.hint-ic{font-size:13px}
+.hint-tx{flex:1}
+.hint-empty{font-size:8px;color:#7ce38b;padding:6px}
+.hint-go{border-color:#ffd166;color:#ffd166}
+
+/* дисциплина в панели плана */
+.disc-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:8.5px;color:#cfd6ff}
+.disc-bar{height:6px;border-radius:5px;background:#20283a;overflow:hidden;margin-top:3px}
+.disc-bar b{display:block;height:100%;background:linear-gradient(90deg,#ff9ecd,#ffd166)}

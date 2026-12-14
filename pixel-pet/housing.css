@@ -1,0 +1,78 @@
+/* HOUSING · Жилище: редактор мебели и комнат (housing.css) */
+.hs-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 10px; }
+.hs-room-head { margin: 4px 0 8px; font-size: 9px; }
+.hs-room-head b { color: var(--accent, #ffcf5c); font-size: 11px; }
+
+.hs-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  background: var(--bg2, #221a3d);
+  padding: 6px; border-radius: 10px;
+  margin: 6px 0;
+}
+.hs-cell {
+  aspect-ratio: 1; border: 0; border-radius: 7px;
+  background: var(--cell, #372b63);
+  font-size: min(6vw, 26px); cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .08s;
+}
+.hs-cell:active { transform: scale(0.92); }
+.hs-cell.filled { background: rgba(255, 207, 92, 0.18); }
+.hs-cell.sel { outline: 3px solid var(--accent2, #8ee6ff); outline-offset: -2px; }
+.hs-cell.placing { background: rgba(126, 242, 162, 0.18); }
+
+.hs-selbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 30px; margin: 6px 0; font-size: 8px; color: var(--text, #f3efff);
+}
+
+.hs-cat-row {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px; margin: 4px 0 10px;
+}
+.hs-cat-item {
+  background: var(--bg2, #221a3d); border-radius: 10px; padding: 8px 6px;
+  text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center;
+}
+.hs-cat-ic { font-size: 24px; }
+.hs-cat-name { font-size: 7px; line-height: 1.5; }
+.hs-buy { width: 100%; }
+
+.hs-room-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg2, #221a3d); border-radius: 10px; padding: 10px;
+  margin: 6px 0; font-size: 8px;
+}
+.hs-room-item .hs-buyroom { margin-left: auto; flex: 0 0 auto; }
+.hs-room-item button[disabled] { opacity: 0.6; }
+
+/* мебель в сцене комнаты (generic) */
+.room-generic { background: linear-gradient(#3b2f6b, #4a3a80 60%, #54427f); }
+.room-generic.gen-office { background: linear-gradient(#2f4d5a, #37606b 60%, #3d6d72); }
+.room-generic.gen-gym { background: linear-gradient(#5a3a2f, #6b4737 60%, #72513d); }
+.room-generic.gen-nursery { background: linear-gradient(#5a2f52, #6b3760 60%, #723d6d); }
+.room-generic.gen-cinema { background: linear-gradient(#20163a, #2a1d4d 60%, #322358); }
+.gen-floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 74px;
+  background: repeating-linear-gradient(90deg, #a9743f 0 18px, #96652f 18px 20px);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.12);
+}
+.gen-badge {
+  position: absolute; top: 10px; left: 12px;
+  font-size: 22px; opacity: 0.85;
+}
+.room-furn {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2px;
+  position: absolute; left: 6%; right: 6%; top: 22%; bottom: 18%;
+  pointer-events: none;
+}
+.hs-furn {
+  display: flex; align-items: center; justify-content: center;
+  font-size: min(7vw, 30px);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}

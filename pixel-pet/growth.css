@@ -1,0 +1,128 @@
+/* ---------- ПРОФИЛЬ ---------- */
+.prof-head{display:flex;gap:10px;align-items:center;margin:8px 0}
+.prof-avatar{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;background:#0b091c;border:3px solid var(--line);border-radius:12px}
+.prof-meta{display:flex;flex-direction:column;gap:2px}
+.prof-name{font-size:11px;color:#fff}
+.prof-temp{font-size:8px;color:#ffd166}
+.prof-social{height:8px;background:#0b091c;border:2px solid var(--line);border-radius:5px;overflow:hidden;margin:8px 0 3px}
+.prof-social b{display:block;height:100%;background:linear-gradient(90deg,#7ce38b,#6bc7ff);transition:width .4s}
+.hp-row{display:flex;justify-content:space-between;font-size:8.5px;color:#cfd6ff;margin:6px 0 3px}
+.hp-bar{height:8px;background:#0b091c;border:2px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:4px}
+.hp-bar b{display:block;height:100%;transition:width .4s}
+.habit-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.habit-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;
+  background:#0b091ce6;border:2px solid var(--line)}
+.habit-row.on{border-color:#7ce38b;background:#0f2418e6}
+.habit-row.bad.on{border-color:#ff6b6b;background:#2a1014e6}
+.habit-ic{font-size:13px}
+.habit-meta{flex:1;display:flex;flex-direction:column;gap:4px}
+.habit-name{font-size:8px;color:#fff}
+.habit-bar{height:6px;background:#0b091c;border-radius:4px;overflow:hidden}
+.habit-bar b{display:block;height:100%;background:linear-gradient(90deg,#7ce38b,#6bc7ff);transition:width .4s}
+.habit-row.bad .habit-bar b{background:linear-gradient(90deg,#ff6b6b,#ff9ecd)}
+.habit-v{font-size:8px;color:#ffd166}
+.soc-row{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #ffffff11}
+.soc-ic{font-size:15px}
+.soc-meta{font-size:8.5px;color:#cfd6ff}
+.prof-top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+
+/* ---------- ЗАРЯДКА / ЙОГА ---------- */
+.overlay.fit{position:fixed;inset:0;z-index:74;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 30%,#152a3a,#070a1a 70%)}
+.overlay.fit.on{display:flex}
+.fit-box{width:min(360px,92vw);padding:12px;border-radius:16px;background:#0a1220f2;border:3px solid #2f6f66}
+.fit-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fit-title{flex:1;font-size:11px;color:#7ce3d8}
+.fit-timer{font-size:10px;color:#ffd166}
+.fit-close{font-family:inherit;font-size:9px;padding:5px 8px;border-radius:8px;cursor:pointer;
+  background:#101a26;border:2px solid #2f6f66;color:#cfeee9}
+.fit-stage{position:relative;height:180px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(#12203a,#0a1020);border:2px solid #23405c;margin-bottom:10px}
+.fit-mat{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;width:150px;height:16px;
+  border-radius:8px;background:#6b8cff44;border:2px solid #6b8cff88}
+.fit-mat.yoga{background:#7ce38b44;border-color:#7ce38b99}
+.fit-pet{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:76px;height:60px;
+  image-rendering:pixelated;overflow:visible}
+.fit-bubble{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:8px;color:#cfeee9;
+  background:#00000066;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.fit-controls{display:flex;flex-direction:column;gap:8px}
+.fit-ex{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;
+  background:#0b1524;border:2px solid #23405c}
+.fit-ex-ic{font-size:18px}
+.fit-ex-meta{flex:1}
+.fit-ex-name{font-size:9px;color:#fff}
+.fit-count{font-size:9px;color:#ffd166}
+.fit-do{padding:12px;font-size:10px}
+
+/* движения питомца */
+.fit-stage.m-jump .fit-pet{animation:fjump .5s ease-in-out infinite}
+@keyframes fjump{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-22px)}}
+.fit-stage.m-squat .fit-pet{animation:fsquat .6s ease-in-out infinite}
+@keyframes fsquat{0%,100%{transform:translateX(-50%) scaleY(1)}50%{transform:translateX(-50%) scaleY(.7) translateY(8px)}}
+.fit-stage.m-bend .fit-pet{animation:fbend .7s ease-in-out infinite}
+@keyframes fbend{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) rotate(18deg)}}
+.fit-stage.m-arms .fit-pet{animation:farms .5s ease-in-out infinite}
+@keyframes farms{0%,100%{transform:translateX(-50%) scaleX(1)}50%{transform:translateX(-50%) scaleX(1.18)}}
+.fit-stage.m-tree .fit-pet{animation:ftree 2s ease-in-out infinite}
+@keyframes ftree{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+.fit-stage.m-cobra .fit-pet{animation:fcobra 2s ease-in-out infinite}
+@keyframes fcobra{0%,100%{transform:translateX(-50%) skewX(0)}50%{transform:translateX(-50%) skewX(-10deg) translateY(-6px)}}
+.fit-stage.m-child .fit-pet{animation:fchild 2.4s ease-in-out infinite}
+@keyframes fchild{0%,100%{transform:translateX(-50%) scale(.85)}50%{transform:translateX(-50%) scale(.8) translateY(6px)}}
+.fit-stage.m-warrior .fit-pet{animation:fwar 2s ease-in-out infinite}
+@keyframes fwar{0%,100%{transform:translateX(-50%) scaleX(1.1)}50%{transform:translateX(-50%) scaleX(1.25)}}
+.fit-stage.m-cat .fit-pet{animation:fcat 2s ease-in-out infinite}
+@keyframes fcat{0%,100%{transform:translateX(-50%) rotate(-6deg)}50%{transform:translateX(-50%) rotate(6deg)}}
+.fit-stage.m-flat .fit-pet{animation:fflat 3s ease-in-out infinite}
+@keyframes fflat{0%,100%{transform:translateX(-50%) scaleY(.6) translateY(12px)}50%{transform:translateX(-50%) scaleY(.64) translateY(12px)}}
+
+/* ---------- ШКОЛА ---------- */
+.overlay.school,.overlay.net,.overlay.career{position:fixed;inset:0;z-index:76;display:none;
+  align-items:center;justify-content:center;background:#05060fe8;backdrop-filter:blur(3px);padding:10px}
+.overlay.school.on,.overlay.net.on,.overlay.career.on{display:flex}
+.school-box,.net-box,.career-box{width:min(380px,94vw);max-height:88vh;overflow:auto;padding:14px;
+  border-radius:16px;background:#0b1120;border:3px solid #33407a}
+.school-head,.net-head{display:flex;align-items:center;gap:8px;font-size:11px;color:#7ce38b;margin-bottom:10px}
+.school-progress{font-size:8px;color:#8b93b8;margin-bottom:6px}
+.school-q{font-size:10px;color:#fff;line-height:1.45;margin-bottom:10px}
+.school-opts{display:flex;flex-direction:column;gap:6px}
+.school-opt{font-family:inherit;font-size:9px;text-align:left;padding:10px;border-radius:10px;cursor:pointer;
+  background:#101a30;border:2px solid #2b3461;color:#dfe4ff}
+.school-opt:hover{border-color:#4a5aa0}
+.school-opt.right{border-color:#7ce38b;background:#0f2418}
+.school-opt.wrong{border-color:#ff6b6b;background:#2a1014}
+.net-url{font-size:8px;color:#6bc7ff;margin-left:auto}
+.net-logo{font-size:14px}
+.net-lessons{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.net-lesson{font-family:inherit;text-align:left;padding:9px;border-radius:10px;cursor:pointer;
+  background:#101a30;border:2px solid #2b3461;color:#dfe4ff;display:flex;flex-direction:column;gap:3px}
+.net-l-name{font-size:9px;color:#fff}
+.net-l-text{font-size:8px;color:#9aa3c7;line-height:1.35}
+.net-l-state{font-size:7px;color:#7ce38b}
+.net-actions{display:flex;gap:8px;margin-top:8px}
+.career-head{font-size:10px;color:#ffd166;margin-bottom:10px;line-height:1.4;position:relative;padding-right:34px}
+.career-x{position:absolute;right:0;top:-2px}
+.job-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.job-card{font-family:inherit;text-align:left;padding:9px;border-radius:12px;cursor:pointer;
+  background:#101a30;border:3px solid #2b3461;color:#dfe4ff;display:flex;flex-direction:column;gap:3px}
+.job-card.match{border-color:#7ce38b}
+.job-ic{font-size:16px}
+.job-name{font-size:9px;color:#fff}
+.job-perks{display:flex;flex-wrap:wrap;gap:3px}
+.job-perk{font-size:6.5px;padding:2px 4px;border-radius:5px;background:#0b1224;color:#9aa3c7}
+.job-stat{font-size:7px;color:#ffd166}
+.career-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.food-card{font-family:inherit;padding:10px;border-radius:10px;cursor:pointer;
+  background:#101a30;border:2px solid #2b3461;color:#dfe4ff;display:flex;flex-direction:column;align-items:center;gap:3px}
+.food-ic{font-size:18px}
+.food-name{font-size:9px}
+.food-price{font-size:7px;color:#ffd166}
+.lesson-list{display:flex;flex-direction:column;gap:8px}
+.lesson-card{padding:9px;border-radius:10px;background:#101a30;border:2px solid #2b3461}
+.lesson-card.done{border-color:#7ce38b}
+.lesson-h{font-size:9px;color:#fff;margin-bottom:4px}
+.lesson-t{font-size:8px;color:#9aa3c7;line-height:1.4;margin-bottom:6px}
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0 10px}
+@media (max-width:360px){.job-grid,.shop-grid{grid-template-columns:1fr}}

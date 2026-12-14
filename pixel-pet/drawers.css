@@ -1,0 +1,151 @@
+/* ================================
+   ВИДИМЫЕ КРАЕШКИ ВЫДВИЖНЫХ ЯЩИКОВ
+   слева  — калькулятор, таймер, будильник
+   справа — календарь планировщика дел
+   ================================ */
+
+/* ---------- краешки-ручки у краёв экрана ---------- */
+.edge-tab{position:fixed;top:50%;transform:translateY(-50%);z-index:91;touch-action:none;
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  font-family:inherit;cursor:pointer;padding:13px 5px;
+  background:linear-gradient(180deg,#1a1638,#12102e);color:#ffd166;
+  border:2px solid #ffd16655;box-shadow:0 4px 18px #0009;
+  transition:transform .15s ease,opacity .25s ease,background .2s,padding .2s}
+.edge-left{left:0;left:env(safe-area-inset-left,0px);border-left:none;border-radius:0 14px 14px 0;
+  animation:etGlowL 3.2s ease-in-out infinite}
+.edge-right{right:0;right:env(safe-area-inset-right,0px);border-right:none;border-radius:14px 0 0 14px;
+  color:#8fe3ff;border-color:#8fe3ff55;background:linear-gradient(180deg,#141738,#0e1130);
+  animation:etGlowR 3.2s ease-in-out .8s infinite}
+.et-ic{font-size:15px;line-height:1}
+.et-tx{writing-mode:vertical-rl;font-size:7px;letter-spacing:2px;color:#cfd6ff}
+.et-arrow{font-size:9px;line-height:1;opacity:.85}
+.edge-tab:active{transform:translateY(-50%) scale(.93)}
+/* открытый ящик: краешек сжимается до тонкой ручки, но остаётся видимым */
+.edge-tab.on{background:linear-gradient(180deg,#2b2350,#221c44);padding:10px 3px;gap:4px}
+.edge-tab.on .et-tx{display:none}
+.edge-tab:focus-visible{outline:2px solid #ffd166;outline-offset:2px}
+@keyframes etGlowL{0%,100%{box-shadow:0 4px 18px #0009}50%{box-shadow:0 0 20px 3px #ffd16644}}
+@keyframes etGlowR{0%,100%{box-shadow:0 4px 18px #0009}50%{box-shadow:0 0 20px 3px #8fe3ff44}}
+@media (max-height:560px){.et-tx{display:none}}
+@media (max-width:380px){.edge-tab{padding:9px 3px;gap:5px}}
+
+/* пока открыто модальное окно или мини-игра — краешки не мешают */
+body:has(.overlay.on) .edge-tab{opacity:0;pointer-events:none}
+
+/* ---------- правый ящик: календарь планировщика дел ---------- */
+.pdrawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);z-index:90;
+  background:linear-gradient(180deg,#151233,#0d0b20);border-left:3px solid #8fe3ff44;
+  transform:translateX(103%);transition:transform .22s cubic-bezier(.3,.9,.3,1);
+  display:flex;flex-direction:column;box-shadow:-8px 0 30px #000a}
+.pdrawer.on{transform:translateX(0)}
+.pd-backdrop{position:fixed;inset:0;z-index:89;background:#04050bcc;display:none}
+.pd-backdrop.on{display:block}
+
+.pdrawer .cook-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:0 10px calc(14px + env(safe-area-inset-bottom))}
+.pdrawer .cook-head{position:sticky;top:0;z-index:2;margin:0 -10px 8px;
+  padding:12px 10px 9px;background:#12102ef2;backdrop-filter:blur(4px);
+  border-bottom:2px solid #2a2350}
+.pdrawer .cook-head .fit-close{margin-left:0}
+.pdrawer #plannerMonth{margin-left:auto}
+.pdrawer .fit-close{background:#1d1a3a;border:2px solid #3a3468;color:#dfe4ff}
+.pdrawer .fit-close:active{background:#2b2350}
+
+/* ---- Планировщик: док-режим и вкладки (Этап 3) ---- */
+@media (min-width: 1100px) {
+  .wrap { transition: margin-right 0.25s ease; }
+  body.planner-docked #app .wrap { margin-right: min(380px, 92vw); }
+  body.planner-docked .pd-backdrop { display: none; }
+  body.planner-docked .pdrawer { box-shadow: -10px 0 28px rgba(0, 0, 0, 0.4); }
+}
+.ptabs {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+  padding: 8px 2px; margin-bottom: 6px;
+  background: inherit;
+}
+.ptab {
+  border: 1px solid var(--line, #d8d4ec);
+  background: #fff; color: var(--ink-2, #5b5678);
+  border-radius: 999px; padding: 6px 10px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.ptab.on { background: var(--brand, #6c5ce7); border-color: var(--brand, #6c5ce7); color: #fff; }
+.ptabs .padd { margin-left: auto; font-size: 14px; padding: 4px 10px; }
+.ptask-sec { font-size: 11px; font-weight: 800; color: var(--ink-2, #5b5678); margin: 10px 0 4px; }
+.ptask-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px; margin: 4px 0;
+  border: 1px solid var(--line, #d8d4ec); border-radius: 12px;
+  background: #fff;
+}
+.ptask-row.st-done { opacity: 0.6; }
+.ptask-row.st-done b { text-decoration: line-through; }
+.ptask-row.st-postponed { border-left: 4px solid #f5a623; }
+.ptask-row.st-cancelled { opacity: 0.4; }
+.pt-ic { font-size: 18px; flex: none; }
+.pt-meta { flex: 1 1 auto; min-width: 0; }
+.pt-btns { display: flex; gap: 4px; flex: none; }
+.pnote-add { display: flex; gap: 6px; margin: 8px 0; }
+.pnote-add .tool-in { flex: 1 1 auto; min-width: 0; }
+.pnote-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px; margin: 4px 0;
+  border: 1px dashed var(--line, #d8d4ec); border-radius: 12px;
+  background: #fff;
+}
+.pnote-row .grow { flex: 1 1 auto; min-width: 0; word-break: break-word; }
+.pstats { padding: 4px 2px; }
+.ps-row { display: flex; justify-content: space-between; margin: 10px 0 2px; font-size: 13px; }
+
+/* ===== Этап 5: статусы плана, HUD прогресса, диалог конфликта ===== */
+.ptask-row.st-waiting { border-left: 4px dashed #8a7ee0; opacity: 0.9; }
+.ptask-row.st-doing { border-left: 4px solid #ffcf5c; box-shadow: 0 0 0 2px rgba(255, 207, 92, 0.45); }
+.ptask-row.st-done { opacity: 0.6; border-left: 4px solid #2f9e5e; }
+.ptask-row.st-missed { opacity: 0.5; border-left: 4px solid #9a5b4b; }
+.ptask-row.st-missed b { text-decoration: line-through; }
+.ptask-row.st-conflict { border-left: 4px solid #e04646; background: #fff0f0; }
+.ptask-row.st-unconfirmed { border-left: 4px dashed #4a7fd6; opacity: 0.75; }
+
+/* HUD: питомец выполняет дело — подпись + прогресс */
+#psHud {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px;
+  display: none; align-items: center; gap: 8px;
+  max-width: 92vw; padding: 8px 14px; z-index: 59;
+  background: rgba(28, 22, 52, 0.92); color: #f3efff;
+  border: 1px solid rgba(169, 159, 208, 0.5); border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); font-size: 13px;
+}
+#psHud.on { display: flex; }
+#psHud b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#psHud .ps-bar {
+  width: 90px; height: 6px; border-radius: 999px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.18); flex: none;
+}
+#psHud .ps-bar i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, #7ef2a2, #8ee6ff); border-radius: 999px;
+  transition: width 0.5s linear;
+}
+
+/* Диалог конфликта (ТЗ §7.2): перенос / пропустить / вручную.
+   z-index 94: ВЫШЕ панели (pdrawer 90/91) — иначе кнопки решения
+   недоступны на мобильном при открытой панели (найдено t_plan2.S8). */
+#psConflict {
+  position: fixed; inset: 0; display: none; z-index: 94;
+  background: rgba(20, 14, 40, 0.55); align-items: center; justify-content: center;
+}
+#psConflict.on { display: flex; }
+#psConflict .psc-card {
+  width: min(420px, 92vw); background: #fff; color: #2c2350;
+  border-radius: 16px; padding: 16px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+#psConflict .psc-head { font-size: 15px; margin-bottom: 8px; }
+#psConflict .psc-why {
+  background: #fff3f3; border: 1px solid #f0c5c5; border-radius: 10px;
+  padding: 8px 10px; font-size: 13px; margin-bottom: 8px;
+}
+#psConflict .psc-both { font-size: 12.5px; margin: 6px 0 10px; }
+#psConflict .psc-row { display: flex; gap: 6px; align-items: baseline; margin: 4px 0; }
+#psConflict .psc-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+#psConflict .psc-btns button { min-height: 40px; flex: 1 1 45%; }

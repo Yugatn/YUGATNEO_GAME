@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Цветные шарики · Pixel Pet</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="balls.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>🟣 Цветные шарики</h1>
+  <div class="muted small">Lines: собирай линии из 5+ шаров · обучение пространственному мышлению</div>
+
+  <div class="controls">
+    <div class="ctl-row">
+      <span class="lbl">Уровень:</span>
+      <button class="chip lvl" data-lvl="1">1</button>
+      <button class="chip lvl" data-lvl="2">2</button>
+      <button class="chip lvl on" data-lvl="3">3</button>
+      <button class="chip lvl" data-lvl="4">4</button>
+      <button class="chip lvl" data-lvl="5">5</button>
+      <button class="chip lvl" data-lvl="6">6</button>
+      <span class="muted small" id="lvlName"></span>
+    </div>
+    <div class="ctl-row">
+      <span class="lbl">Размер:</span>
+      <button class="chip sz" data-sz="7">7×7</button>
+      <button class="chip sz on" data-sz="9">9×9</button>
+      <span class="lbl">Цвета:</span>
+      <button class="chip cl" data-cl="5">5</button>
+      <button class="chip cl on" data-cl="6">6</button>
+      <button class="chip cl" data-cl="7">7</button>
+      <button class="chip cl" data-cl="8">8</button>
+    </div>
+    <div class="ctl-row">
+      <span class="lbl">Темп:</span>
+      <button class="chip tp" data-tp="2">2 шара</button>
+      <button class="chip tp on" data-tp="3">3 шара</button>
+      <button class="chip tp" data-tp="4">4 шара</button>
+    </div>
+    <div class="ctl-row">
+      <button class="btn-main" id="btnNew">🔄 Новая игра</button>
+      <button class="btn-ghost" id="btnEnd">🏁 Завершить</button>
+      <button class="btn-ghost" id="btnReset">🧹 Сброс статистики</button>
+    </div>
+    <div class="adapt" id="adapt"></div>
+  </div>
+
+  <div class="scorebar">
+    <span>Очки: <b id="score">0</b></span>
+    <span>Рекорд: <b id="best">0</b></span>
+    <span>Ходов: <b id="moves">0</b></span>
+    <span>Время: <b id="time">0:00</b></span>
+  </div>
+  <div class="nextbar">
+    <span class="lbl">Далее:</span>
+    <span id="next"></span>
+  </div>
+
+  <div class="board" id="board" role="grid" aria-label="Поле шариков"></div>
+  <div class="status" id="status">Выберите шарик</div>
+
+  <div class="card stats">
+    <div class="h">📊 Статистика</div>
+    <div class="stat-row"><span>Игр:</span><b id="sGames">0</b></div>
+    <div class="stat-row"><span>Лучший счёт:</span><b id="sBest">0</b></div>
+    <div class="stat-row"><span>Всего очков:</span><b id="sTotal">0</b></div>
+    <div class="stat-row"><span>Линий собрано:</span><b id="sLines">0</b></div>
+    <div class="stat-row"><span>Лучший результат по уровням:</span><b id="sBestLvl">0</b></div>
+  </div>
+</div>
+<script src="../../../shared/module-protocol.js"></script>
+<script src="balls.js"></script>
+</body>
+</html>
