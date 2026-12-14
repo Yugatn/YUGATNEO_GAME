@@ -70,6 +70,10 @@
         var b = document.createElement('button'); b.textContent = a[0]; if (i === 0 && !(opts && opts.noPrimary)) b.className = 'primary';
         if (a[2]) b.disabled = true; b.onclick = a[1]; acts.append(b);
       });
+      try {   // на узких экранах окно может оказаться за пределами видимой части страницы — подводим его в поле зрения
+        var rr = box.getBoundingClientRect();
+        if (rr.top < 0 || rr.bottom > window.innerHeight) box.scrollIntoView({ block: rr.height < window.innerHeight ? 'center' : 'start' });
+      } catch (e) {}
       var first = box.querySelector('button:not(:disabled)'); if (first && !(opts && opts.noFocus)) { try { first.focus({ preventScroll: true }); } catch (e) {} }
     },
     hide: function () { $('overlay').hidden = true; },
