@@ -1,0 +1,137 @@
+/* =========================================================
+   НАВЫКИ, ИГРЫ, ДРУГ — стили
+   ========================================================= */
+
+/* ---------- панель навыков ---------- */
+.skills-list{display:flex;flex-direction:column;gap:9px}
+.skill-row{display:flex;align-items:center;gap:8px}
+.skill-ic{font-size:14px;width:20px;text-align:center}
+.skill-meta{flex:1;min-width:0}
+.skill-name{display:flex;justify-content:space-between;font-size:8px;color:var(--ink);margin-bottom:3px}
+.skill-name b{color:var(--acc);font-weight:400;font-size:7px}
+.skill-bar{height:9px;background:#0e0b22;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.skill-bar b{display:block;height:100%;transition:width .4s steps(6)}
+.skill-val{font-size:8px;color:var(--muted);width:22px;text-align:right}
+
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.game-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  font-family:inherit;text-align:left;cursor:pointer;
+  background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:9px;
+  color:var(--ink);box-shadow:0 3px 0 #14102e;transition:transform .06s;
+}
+.game-card:active{transform:translateY(2px);box-shadow:0 1px 0 #14102e}
+.game-card.off{opacity:.45}
+.game-ic{font-size:16px}
+.game-name{font-size:8px;color:var(--acc)}
+.game-desc{font-size:7px;color:var(--muted);line-height:1.5}
+.game-rewards{font-size:7px;color:var(--muted)}
+
+/* ---------- оверлей игр ---------- */
+.overlay.skill{position:fixed;inset:0;z-index:90;background:#0b0a1ef7;padding:12px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:center}
+.skill-box{width:100%;max-width:360px;background:var(--panel);border:2px solid var(--acc);
+  border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;max-height:92vh;overflow:auto}
+.sk-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sk-title{font-size:10px;color:var(--acc)}
+.sk-score{font-size:8px;color:var(--muted)}
+.sk-progress{height:7px;background:#0e0b22;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.sk-progress b{display:block;height:100%;width:0;background:linear-gradient(#9df3a9,#57c96a);transition:width .3s}
+.sk-body{display:flex;flex-direction:column;gap:10px;min-height:180px}
+.sk-q{font-size:9px;line-height:1.9;color:var(--ink);white-space:pre-line}
+.sk-letters{font-size:14px;color:var(--acc);letter-spacing:3px}
+.sk-hint{font-size:7px;color:var(--muted)}
+.sk-opts{display:flex;flex-direction:column;gap:7px}
+.sk-opt{
+  font-family:inherit;font-size:8px;line-height:1.6;text-align:left;
+  background:#1a1640;border:2px solid var(--line);border-radius:10px;
+  padding:10px;color:var(--ink);cursor:pointer;
+}
+.sk-opt:active{transform:translateY(1px)}
+.sk-opt.good{background:#1f3a2a;border-color:var(--green);color:#d6ffe0}
+.sk-opt.bad{background:#3a1f2a;border-color:var(--red);color:#ffd6dd}
+.sk-note{font-size:8px;padding:6px 8px;border-radius:8px;background:#ffffff12}
+.sk-note.good{color:var(--green)}
+.sk-note.bad{color:var(--red)}
+.sk-foot{display:flex;gap:8px}
+.sk-foot .btn{flex:1}
+
+/* Simon */
+.sk-pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:220px;margin:0 auto;width:100%}
+.sk-pad{
+  aspect-ratio:1/1;border-radius:14px;border:3px solid #ffffff22;
+  background:var(--pad);opacity:.45;cursor:pointer;transition:opacity .1s, transform .1s;
+  box-shadow:0 4px 0 #00000055;
+}
+.sk-pad.flash{opacity:1;transform:scale(.96);box-shadow:0 0 18px var(--pad)}
+
+/* финал */
+.sk-final{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;padding:8px 0}
+.sk-final-emoji{font-size:34px}
+.sk-final-title{font-size:10px;color:var(--acc)}
+.sk-final-line{font-size:8px;color:var(--muted)}
+.sk-final-line b{color:var(--ink)}
+.sk-final-skills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:4px}
+.sk-chip{font-size:7px;padding:4px 7px;border-radius:8px;background:#ffffff12;color:var(--c)}
+
+/* ---------- друг ---------- */
+.friend-empty{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;padding:8px 0}
+.friend-empty-ic{font-size:30px}
+.friend-empty-t{font-size:9px;color:var(--acc)}
+.friend-empty .btn{width:100%;margin-top:4px}
+
+.places{display:flex;flex-direction:column;gap:6px}
+.place{display:flex;align-items:center;gap:8px;font-size:8px;padding:6px 8px;
+  background:#1a1640;border:2px solid var(--line);border-radius:9px;opacity:.55}
+.place.open{opacity:1;border-color:var(--green)}
+.place-ic{width:18px;text-align:center}
+.place-name{flex:1}
+.place-lvl{font-size:7px;color:var(--muted)}
+.place.open .place-lvl{color:var(--green)}
+
+.friend-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.friend-av{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:#1a1338;border:3px solid #ffffff33;flex:none}
+.friend-info{flex:1;min-width:0}
+.friend-name{font-size:10px;color:var(--acc)}
+.friend-trust{height:7px;background:#0e0b22;border:2px solid var(--line);border-radius:6px;overflow:hidden;margin:5px 0 3px}
+.friend-trust b{display:block;height:100%;background:linear-gradient(#ffb3c9,#ff6b9d);transition:width .4s}
+.friend-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.chat{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto;padding:4px 2px;margin-bottom:8px}
+.chat-empty{font-size:8px;color:var(--muted);text-align:center;padding:12px 0}
+.msg{max-width:82%;font-size:8px;line-height:1.6;padding:7px 9px;border-radius:11px;word-break:break-word}
+.msg.me{align-self:flex-end;background:linear-gradient(#ffe08a,#ffc93c);color:#2a2100;border-bottom-right-radius:3px}
+.msg.them{align-self:flex-start;background:#2c2360;color:var(--ink);border-bottom-left-radius:3px}
+.chat-replies{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.chip{font-family:inherit;font-size:7px;padding:6px 8px;border-radius:8px;cursor:pointer;
+  background:#1a1640;border:2px solid var(--line);color:var(--muted)}
+.chip:active{transform:translateY(1px)}
+.chat-input{display:flex;gap:6px}
+.chat-input input{flex:1}
+.chat-input .btn{flex:none;padding:10px 14px}
+
+/* ---------- звонок ---------- */
+.overlay.call{position:fixed;inset:0;z-index:95;background:linear-gradient(#101a3aee,#050810f7)}
+.call-box{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.call-avatar{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+  font-size:32px;color:#1a1338;border:4px solid #ffffff33;animation:pulseCall 1.8s ease-in-out infinite}
+@keyframes pulseCall{50%{transform:scale(1.05);box-shadow:0 0 0 8px #ffffff10}}
+.call-name{font-size:12px;color:var(--ink)}
+.call-state{font-size:8px;color:var(--acc);letter-spacing:1px}
+.call-lines{width:100%;display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto;margin-top:6px}
+.call-line{font-size:8px;line-height:1.6;padding:8px 10px;border-radius:11px;max-width:88%}
+.call-line.them{align-self:flex-start;background:#2c2360}
+.call-line.me{align-self:flex-end;background:linear-gradient(#ffe08a,#ffc93c);color:#2a2100}
+.call-actions{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.call-opt{font-family:inherit;font-size:8px;text-align:left;padding:10px;border-radius:10px;
+  background:#1a1640;border:2px solid var(--line);color:var(--ink);cursor:pointer;line-height:1.6}
+.call-opt:active{transform:translateY(1px)}
+.call-hang{font-family:inherit;font-size:8px;padding:11px;border-radius:10px;cursor:pointer;
+  background:#4a1f36;border:2px solid #7d3055;color:#ffc6dd;margin-top:4px}
+
+/* адаптив узких экранов */
+@media (max-width:360px){
+  .games-grid{grid-template-columns:1fr}
+  .tabs .tab{font-size:6px}
+}

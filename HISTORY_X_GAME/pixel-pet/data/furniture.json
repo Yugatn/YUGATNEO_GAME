@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "mebel", "name": "🛏 Мебель" },
+    { "id": "tech", "name": "📺 Техника" },
+    { "id": "decor", "name": "🖼 Декор" },
+    { "id": "plants", "name": "🪴 Растения" },
+    { "id": "lux", "name": "💎 Роскошь" }
+  ],
+  "items": [
+    { "id": "bed2", "name": "Кровать", "icon": "🛏", "cat": "mebel", "price": 120, "comfort": 8, "func": 4, "bonus": { "sleep": 0.08 }, "desc": "Мягкая кровать — сон крепче" },
+    { "id": "wardrobe", "name": "Шкаф", "icon": "🚪", "cat": "mebel", "price": 90, "comfort": 4, "func": 6, "desc": "Порядок в вещах" },
+    { "id": "desk", "name": "Письменный стол", "icon": "🪑", "cat": "mebel", "price": 100, "comfort": 3, "func": 8, "bonus": { "work": 0.05 }, "desc": "Место для учёбы и работы" },
+    { "id": "chairs", "name": "Стулья", "icon": "🪑", "cat": "mebel", "price": 45, "comfort": 3, "func": 2, "desc": "Гостям есть где сесть" },
+    { "id": "sofa", "name": "Диван", "icon": "🛋", "cat": "mebel", "price": 160, "comfort": 10, "func": 3, "bonus": { "mood": 0.05 }, "desc": "Уютные вечера" },
+    { "id": "rugbig", "name": "Ковёр", "icon": "🟪", "cat": "mebel", "price": 70, "comfort": 6, "func": 0, "desc": "Тепло и уют под ногами" },
+    { "id": "tv", "name": "Телевизор", "icon": "📺", "cat": "tech", "price": 150, "comfort": 5, "func": 5, "bonus": { "fun": 0.08 }, "desc": "Кино и мультики" },
+    { "id": "laptop2", "name": "Ноутбук", "icon": "💻", "cat": "tech", "price": 180, "comfort": 2, "func": 9, "bonus": { "work": 0.08 }, "desc": "Работа и проекты" },
+    { "id": "console", "name": "Игровая консоль", "icon": "🎮", "cat": "tech", "price": 140, "comfort": 4, "func": 4, "bonus": { "fun": 0.1 }, "desc": "Развлечения для всей семьи" },
+    { "id": "fridge", "name": "Холодильник", "icon": "🧊", "cat": "tech", "price": 130, "comfort": 2, "func": 8, "desc": "Еда всегда свежая" },
+    { "id": "stereo", "name": "Музыкальный центр", "icon": "🎵", "cat": "tech", "price": 110, "comfort": 5, "func": 3, "bonus": { "mood": 0.05 }, "desc": "Музыка поднимает настроение" },
+    { "id": "poster2", "name": "Постер", "icon": "🖼", "cat": "decor", "price": 35, "comfort": 3, "func": 0, "desc": "Стены скучать не будут" },
+    { "id": "candles", "name": "Свечи", "icon": "🕯", "cat": "decor", "price": 30, "comfort": 4, "func": 0, "bonus": { "mood": 0.03 }, "desc": "Вечерняя атмосфера" },
+    { "id": "mirror", "name": "Зеркало", "icon": "🪞", "cat": "decor", "price": 55, "comfort": 3, "func": 2, "desc": "Всегда в форме" },
+    { "id": "painting", "name": "Картина", "icon": "🎨", "cat": "decor", "price": 80, "comfort": 5, "func": 0, "desc": "Искусство вдохновляет" },
+    { "id": "plant2", "name": "Растение", "icon": "🪴", "cat": "plants", "price": 40, "comfort": 5, "func": 1, "bonus": { "mood": 0.03 }, "desc": "Зелень очищает воздух" },
+    { "id": "flowers", "name": "Цветы", "icon": "🌷", "cat": "plants", "price": 30, "comfort": 4, "func": 0, "desc": "Яркие краски" },
+    { "id": "aquarium", "name": "Аквариум", "icon": "🐠", "cat": "lux", "price": 220, "comfort": 8, "func": 2, "bonus": { "mood": 0.06 }, "desc": "Рыбки успокаивают" },
+    { "id": "piano", "name": "Рояль", "icon": "🎹", "cat": "lux", "price": 350, "comfort": 6, "func": 8, "bonus": { "skill": 0.05 }, "desc": "Музыка развивает talent" },
+    { "id": "trophy", "name": "Трофеи", "icon": "🏆", "cat": "lux", "price": 200, "comfort": 6, "func": 3, "desc": "Стенды достижений" },
+    { "id": "jacuzzi", "name": "Джакузи", "icon": "🛁", "cat": "lux", "price": 420, "comfort": 12, "func": 4, "bonus": { "mood": 0.08 }, "desc": "СПА-релакс дома" }
+  ],
+  "rooms": [
+    { "id": "nursery", "name": "Детская", "icon": "🧒", "price": 250, "desc": "Комната для малыша (семья, Этап 11)" },
+    { "id": "office", "name": "Кабинет", "icon": "📚", "price": 300, "desc": "+10% к доходу от работы и проектов" },
+    { "id": "gym", "name": "Спортзал", "icon": "🏋", "price": 350, "desc": "Зарядка и йога эффективнее (+15%)" },
+    { "id": "cinema", "name": "Кинотеатр", "icon": "🎬", "price": 400, "desc": "Отдых и настроение (+15%)" }
+  ]
+}

@@ -1,0 +1,76 @@
+/* Крестики-нолики · модуль Pixel Pet (ttt.css) */
+:root {
+  --bg: #17122b; --bg2: #221a3d; --card: #2c2350; --accent: #ffcf5c;
+  --accent2: #8ee6ff; --good: #7ef2a2; --bad: #ff8fa3; --text: #f3efff;
+  --muted: #a99fd0; --cell: #372b63;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; min-height: 100%;
+  background: var(--bg); color: var(--text);
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 10px; line-height: 1.8;
+}
+.wrap { max-width: 480px; margin: 0 auto; padding: 14px 12px 30px; text-align: center; }
+h1 { font-size: 13px; margin: 6px 0 2px; color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 7.5px; }
+
+.controls { margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.ctl-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.lbl { color: var(--muted); font-size: 8px; min-width: 74px; text-align: right; }
+.chip {
+  font-family: inherit; font-size: 8px; padding: 7px 10px;
+  background: var(--bg2); color: var(--text);
+  border: 2px solid var(--muted); border-radius: 8px; cursor: pointer;
+}
+.chip.on { background: var(--accent); color: #241a00; border-color: var(--accent); }
+.btn-main {
+  font-family: inherit; font-size: 9px; padding: 11px 14px; cursor: pointer;
+  background: var(--accent); color: #241a00; border: 0; border-radius: 10px;
+  box-shadow: 0 3px 0 #b98f24;
+}
+.btn-main:active { transform: translateY(2px); box-shadow: 0 1px 0 #b98f24; }
+.btn-ghost {
+  font-family: inherit; font-size: 8px; padding: 9px 11px; cursor: pointer;
+  background: transparent; color: var(--accent2); border: 2px solid var(--accent2); border-radius: 10px;
+}
+.adapt {
+  min-height: 16px; font-size: 8px; color: var(--accent2);
+  background: var(--bg2); border-radius: 8px; padding: 6px 8px; display: none;
+}
+.adapt.show { display: block; }
+.adapt button { margin-left: 8px; }
+
+.board {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  max-width: 330px; margin: 12px auto; user-select: none; -webkit-user-select: none;
+}
+.cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  background: var(--cell); border: 2px solid #4a3a86; border-radius: 10px;
+  font-size: 30px; cursor: pointer; transition: transform .08s, background .15s;
+}
+.cell:active { transform: scale(0.94); }
+.cell.x { color: var(--accent2); }
+.cell.o { color: var(--accent); }
+.cell.win { background: var(--good); color: #10381f; border-color: var(--good); animation: pop .4s; }
+.cell.hint { outline: 3px dashed var(--accent); outline-offset: -4px; }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+.status { font-size: 10px; min-height: 22px; margin: 8px 0; color: var(--accent); }
+.status.win { color: var(--good); }
+.status.lose { color: var(--bad); }
+
+.card {
+  background: var(--card); border-radius: 12px; padding: 12px; margin: 12px auto 0;
+  max-width: 330px; text-align: left;
+}
+.card .h { font-size: 9px; color: var(--accent); margin-bottom: 8px; }
+.stat-row { display: flex; justify-content: space-between; font-size: 8px; padding: 3px 0; color: var(--muted); }
+.stat-row b { color: var(--text); }
+
+@media (max-width: 360px) {
+  .cell { font-size: 24px; }
+  .lbl { min-width: 100%; text-align: center; }
+}

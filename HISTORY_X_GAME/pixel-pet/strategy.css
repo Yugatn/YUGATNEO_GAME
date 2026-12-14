@@ -1,0 +1,43 @@
+/* ---------- СТРАТЕГИЯ ЖИЗНИ ---------- */
+.path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.path-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;
+  font-family:inherit;cursor:pointer;border-radius:12px;text-align:center;
+  background:#0b091ce6;border:3px solid var(--line);color:var(--ink);transition:transform .12s,border-color .2s}
+.path-card:active{transform:scale(.96)}
+.path-card.on{border-color:var(--pc);box-shadow:0 0 0 2px #0006, 0 0 14px -4px var(--pc)}
+.path-ic{font-size:18px;line-height:1}
+.path-name{font-size:9px;color:#fff}
+.path-tag{font-size:7px;color:#9aa3c7;line-height:1.3}
+.path-score{font-size:7px;color:var(--pc);margin-top:2px}
+.prof-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.prof-chip{font-size:8px;padding:4px 8px;border-radius:8px;background:#0b091c;
+  border:2px solid var(--c);color:#fff}
+.plan-list{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.plan-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;
+  background:#0b091ce6;border:2px solid var(--line);font-size:9px}
+.plan-row.done{border-color:#7ce38b;background:#0f2418e6}
+.plan-row.done .plan-t{text-decoration:line-through;color:#9aa3c7}
+.plan-ic{font-size:13px}
+.plan-t{flex:1;color:#fff;line-height:1.35}
+.plan-r{font-size:8px;color:#ffd166;white-space:nowrap}
+.plan-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.disc-row{display:flex;align-items:center;gap:8px;margin:6px 0 12px}
+.disc-bar{flex:1;height:10px;background:#0b091c;border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.disc-bar b{display:block;height:100%;background:linear-gradient(90deg,#7ce3d8,#7ce38b);transition:width .4s}
+.life-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.life-grid>div{display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 2px;border-radius:10px;background:#0b091ce6;border:2px solid var(--line)}
+.life-v{font-size:11px;color:#fff}
+.life-l{font-size:6.5px;color:#9aa3c7;letter-spacing:.3px;text-align:center;line-height:1.25}
+@media (max-width:360px){.path-grid{grid-template-columns:1fr}.life-grid{grid-template-columns:repeat(2,1fr)}}
+
+.goal-list{display:flex;flex-direction:column;gap:6px;margin:8px 0 2px}
+.goal-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;
+  background:#0b091ce6;border:2px solid var(--line)}
+.goal-row.done{border-color:#ffd166;background:#241d0ae6}
+.goal-ic{font-size:13px}
+.goal-meta{flex:1;display:flex;flex-direction:column;gap:4px}
+.goal-t{font-size:8.5px;color:#fff;line-height:1.3}
+.goal-bar{height:6px;background:#0b091c;border-radius:4px;overflow:hidden}
+.goal-bar b{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ffb347);transition:width .4s}
+.goal-r{font-size:8px;color:#ffd166;white-space:nowrap}

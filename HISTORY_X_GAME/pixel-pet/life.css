@@ -1,0 +1,88 @@
+/* ---------- ЖИВОСТЬ: подсветка предметов и подсказка ---------- */
+.spot-lit{position:relative;filter:brightness(1.12) drop-shadow(0 0 8px #ffe9a8aa);
+  animation:spotGlow 1.8s ease-in-out infinite}
+@keyframes spotGlow{0%,100%{filter:brightness(1.06) drop-shadow(0 0 5px #ffe9a866)}
+  50%{filter:brightness(1.2) drop-shadow(0 0 12px #ffe9aacc)}}
+.spot-lit:after{content:'';position:absolute;inset:-6px;border-radius:10px;
+  border:2px dashed #ffe9a8aa;opacity:.75;pointer-events:none;animation:spotDash 6s linear infinite}
+@keyframes spotDash{to{transform:rotate(0)}}
+
+.spotChip{position:absolute;left:50%;transform:translate(-50%,10px) scale(.92);
+  bottom:calc(34px + 112px);z-index:14;display:flex;align-items:center;gap:7px;
+  padding:7px 11px;border-radius:12px;cursor:pointer;opacity:0;pointer-events:none;
+  background:#0b091cf2;border:3px solid #ffe9a8;box-shadow:0 6px 0 #0006,0 0 22px #ffe9a855;
+  transition:opacity .22s,transform .22s;font-family:inherit}
+.spotChip.on{opacity:1;pointer-events:auto;transform:translate(-50%,0) scale(1)}
+.spotChip:active{transform:translate(-50%,2px) scale(.97)}
+.spot-ic{font-size:15px;line-height:1}
+.spot-label{font-size:9px;color:#fff}
+.spot-tap{font-size:7px;color:#ffe9a8;letter-spacing:1px;border-left:1px solid #ffffff22;padding-left:7px}
+
+/* питомец ходит по комнате */
+.mover{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  display:flex;justify-content:center;will-change:left,transform}
+.mover.walking #petSvg{animation:walkbob .34s steps(2) infinite}
+.mover.flip #petSvg{transform:scaleX(-1)}
+#petSvg{transition:transform .18s}
+
+/* пузырь питомца держим выше макушки */
+.bubble{bottom:auto}
+
+/* мягкие частицы */
+.p-soft{position:absolute;pointer-events:none;font-size:12px;z-index:16;
+  animation:pSoft 1.15s ease-out forwards}
+@keyframes pSoft{0%{opacity:0;transform:translateY(0) scale(.6)}
+  20%{opacity:1}100%{opacity:0;transform:translateY(-42px) scale(1.15)}}
+.p-ring{position:absolute;border-radius:50%;border:2px solid #fff8;pointer-events:none;
+  animation:pRing .6s ease-out forwards;z-index:15}
+@keyframes pRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+
+/* сердечко при поглаживании летит к питомцу */
+#scene.petted #petSvg{animation:lovePulse .5s ease-out}
+@keyframes lovePulse{0%{transform:scale(1)}45%{transform:scale(1.12) rotate(-2deg)}100%{transform:scale(1)}}
+
+@media (max-width:360px){
+  .spotChip{bottom:64px;padding:6px 9px}
+  .spot-label{font-size:8px}
+}
+
+/* переход между комнатами */
+.roomveil{position:absolute;inset:0;background:#05060f;opacity:0;pointer-events:none;z-index:20}
+.roomveil.on{animation:rv .52s ease-in-out}
+@keyframes rv{0%{opacity:0}35%{opacity:.92}100%{opacity:0}}
+
+/* подбрасывание */
+#petSvg.tossed{animation:toss .62s cubic-bezier(.3,-0.4,.6,1.4)}
+@keyframes toss{0%{transform:translateY(0)}40%{transform:translateY(-46px) rotate(-8deg)}100%{transform:translateY(0)}}
+
+/* переход между комнатами — затемнение внутри сцены */
+.roomveil{position:absolute;inset:0;background:#05060f;opacity:0;pointer-events:none;z-index:19}
+.roomveil.on{animation:rv .5s ease-in-out}
+@keyframes rv{0%{opacity:0}40%{opacity:.9}100%{opacity:0}}
+
+/* тень под питомцем */
+.mover:after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:56px;height:8px;border-radius:50%;background:#00000040;filter:blur(3px);z-index:0}
+#petSvg{position:relative;z-index:1}
+
+/* ---------- кастомизация комнаты ---------- */
+.decor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 8px}
+.decor-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;
+  font-family:inherit;cursor:pointer;border-radius:10px;background:#0b091ce6;
+  border:3px solid var(--line);color:var(--ink)}
+.decor-item.on{border-color:#7ce38b;background:#0f2418e6}
+.decor-ic{font-size:16px}
+.decor-name{font-size:7px;color:#cfd6ff}
+.decor-state{font-size:7px;color:#7ce38b;height:8px}
+
+/* декор в сцене */
+.decor-plant .stage>.rooms .room .r-floor:before{content:'';position:absolute;left:6px;bottom:70px;width:14px;height:18px;
+  background:#2f6b3a;border-radius:3px 3px 0 0;box-shadow:0 0 0 2px #1d4726}
+.decor-lamp .stage:before{content:'';position:absolute;left:0;right:0;top:0;height:18px;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 12% 0,#ffe9a8cc,transparent 22%),radial-gradient(circle at 34% 0,#ffe9a8aa,transparent 18%),
+  radial-gradient(circle at 58% 0,#ffe9a8bb,transparent 20%),radial-gradient(circle at 82% 0,#ffe9a8cc,transparent 22%);
+  animation:garland 3.2s ease-in-out infinite}
+@keyframes garland{0%,100%{opacity:.75}50%{opacity:1}}
+.decor-poster .stage>.rooms .room .r-poster{display:block !important;opacity:1}
+.decor-rug .stage>.rooms .room .r-rug{opacity:1}
+@media (max-width:360px){.decor-grid{grid-template-columns:repeat(2,1fr)}}

@@ -1,0 +1,56 @@
+/* =========================================================
+   РОЖДЕНИЕ И ПЕРЕРОЖДЕНИЕ
+   ========================================================= */
+.overlay.birth{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 0%,#241c57,#0b091c 70%)}
+.birth-box{
+  width:100%;max-width:380px;max-height:94vh;overflow:auto;
+  background:var(--panel);border:2px solid var(--acc);border-radius:18px;
+  padding:14px;display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 0 40px #ffd16622;
+}
+.birth-head{text-align:center}
+.birth-title{font-size:11px;color:var(--acc);margin-bottom:6px}
+.birth-sub{font-size:8px;color:var(--muted);line-height:1.8}
+.birth-sub b{color:var(--ink)}
+
+.birth-preview-wrap{position:relative;display:flex;justify-content:center;align-items:flex-end;
+  height:130px;background:#0e0b22;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.birth-preview-wrap:before{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(#3a7d44,#2c5f35)}
+#birthPreview{width:116px;height:106px;image-rendering:pixelated;position:relative;z-index:2;
+  animation:birthBob 2.4s ease-in-out infinite}
+@keyframes birthBob{50%{transform:translateY(-5px)}}
+.birth-glow{position:absolute;left:50%;top:50%;width:180px;height:180px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,#ffd16633,transparent 65%);pointer-events:none}
+
+.birth-fields{display:flex;flex-direction:column;gap:10px}
+.birth-fields .lbl{font-size:7px;color:var(--acc);letter-spacing:1px}
+.birth-fields input{width:100%}
+.birth-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.birth-actions .btn{padding:13px 8px}
+
+.birth-legacy{background:#1a1640;border:2px dashed var(--line);border-radius:12px;padding:9px}
+.birth-legacy-t{font-size:8px;color:var(--acc);margin-bottom:6px}
+.birth-legacy-row{display:flex;flex-wrap:wrap;gap:5px}
+.leg-chip{font-size:7px;padding:4px 7px;border-radius:8px;background:#ffffff12;color:var(--ink)}
+
+/* прощание с прошлым поколением */
+.overlay.passing{position:fixed;inset:0;z-index:99;background:#05060ffa;opacity:0;transition:opacity .4s;backdrop-filter:blur(3px)}
+.overlay.passing.on{opacity:1}
+.passing-box{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:340px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px 14px;box-shadow:0 10px 40px #000a}
+.passing-stars{font-size:14px;color:var(--acc);letter-spacing:8px;animation:starsTw 3s ease-in-out infinite}
+@keyframes starsTw{50%{opacity:.35}}
+.passing-name{font-size:13px;color:var(--ink)}
+.passing-line{font-size:8px;color:var(--muted);line-height:1.8}
+.passing-line.small{font-size:7px;opacity:.7}
+.passing-svg{width:120px;height:100px;filter:brightness(.75) saturate(.6)}
+.passing-pet{width:100%;height:100%;image-rendering:pixelated;animation:passingFade 3.5s ease-in-out infinite}
+@keyframes passingFade{50%{opacity:.55;transform:translateY(-3px)}}
+.passing-box .btn{margin-top:6px;min-width:170px}
+.fadein{animation:fadein .5s ease-out}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* модальное окно старости — компактнее на узких экранах */
+@media (max-width:360px){
+  .birth-preview-wrap{height:110px}
+  #birthPreview{width:96px;height:88px}
+}

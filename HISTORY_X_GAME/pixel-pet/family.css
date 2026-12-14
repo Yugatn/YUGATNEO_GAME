@@ -1,0 +1,106 @@
+/* family.css — Этап 11 «Семья» (семейный центр, древо, наследие) */
+
+.fm-inner { max-width: 420px; }
+
+.fm-tabs {
+  display: flex; gap: 6px; padding: 10px 14px 0;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.fm-tab {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid var(--line, #d8d4ec);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2, #5b5678);
+  cursor: pointer;
+}
+.fm-tab.on {
+  background: var(--brand, #6c5ce7);
+  border-color: var(--brand, #6c5ce7);
+  color: #fff;
+}
+
+.fm-card {
+  background: #fff;
+  border: 1px solid var(--line, #d8d4ec);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 10px 14px;
+}
+.fm-h {
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+}
+.fm-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background: #eef0ff;
+  color: var(--brand, #6c5ce7);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.fm-partner, .fm-child, .fm-node {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0;
+}
+.fm-child { flex-wrap: wrap; border-bottom: 1px dashed var(--line, #d8d4ec); }
+.fm-child:last-child { border-bottom: 0; }
+.fm-child-info { flex: 1 1 140px; min-width: 0; }
+.fm-child-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.fm-ava {
+  width: 38px; height: 38px; flex: 0 0 38px;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(60, 50, 120, 0.18);
+}
+
+.fm-bar {
+  position: relative;
+  height: 16px;
+  background: #eceaf8;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+.fm-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f58ca8, #e26a94);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+.fm-bar-t {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; color: #4a2540;
+}
+.fm-label { font-size: 11px; font-weight: 700; color: var(--ink-2, #5b5678); }
+
+.fm-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.fm-acts .btn { flex: 1 1 110px; }
+
+.fm-node {
+  border-left: 3px solid var(--brand, #6c5ce7);
+  padding-left: 10px;
+  margin: 6px 0;
+}
+.fm-node.fm-partner { border-color: #f58ca8; }
+.fm-node.fm-child { border-color: #63d4a0; }
+
+.fm-heir-list {
+  list-style: none;
+  padding: 0; margin: 8px 0;
+}
+.fm-heir-list li {
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line, #d8d4ec);
+  font-size: 13px;
+}
+.fm-heir-list li:last-child { border-bottom: 0; }

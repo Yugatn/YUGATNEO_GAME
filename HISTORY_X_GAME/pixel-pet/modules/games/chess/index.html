@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шахматы · Pixel Pet</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chess.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>♟ Шахматы</h1>
+  <div class="muted small">Обучение: стратегии, прогнозированию и анализу вариантов</div>
+
+  <div class="controls">
+    <div class="ctl-row">
+      <span class="lbl">Режим:</span>
+      <button class="chip on" id="modeAi">🤖 С ИИ</button>
+      <button class="chip" id="mode2p">👥 Вдвоём</button>
+      <button class="chip" id="modePuz">🧩 Задачи</button>
+    </div>
+    <div class="ctl-row" id="lvlRow">
+      <span class="lbl">Уровень:</span>
+      <button class="chip lvl" data-lvl="1">1</button>
+      <button class="chip lvl" data-lvl="2">2</button>
+      <button class="chip lvl on" data-lvl="3">3</button>
+      <button class="chip lvl" data-lvl="4">4</button>
+      <button class="chip lvl" data-lvl="5">5</button>
+      <button class="chip lvl" data-lvl="6">6</button>
+      <span class="muted small" id="lvlName"></span>
+    </div>
+    <div class="ctl-row" id="sideRow">
+      <span class="lbl">Сторона:</span>
+      <button class="chip on" id="sideW">⚪ Белые</button>
+      <button class="chip" id="sideB">⚫ Чёрные</button>
+    </div>
+    <div class="ctl-row">
+      <button class="btn-main" id="btnNew">🔄 Новая партия</button>
+      <button class="btn-ghost" id="btnUndo">↩ Отменить ход</button>
+      <button class="btn-ghost" id="btnHint">💡 Подсказка</button>
+      <button class="btn-ghost" id="btnNextPuz">➡ Следующая задача</button>
+      <button class="btn-ghost" id="btnReset">🧹 Сброс</button>
+    </div>
+    <div class="adapt" id="adapt"></div>
+  </div>
+
+  <div class="clock"><span id="wClock">⚪ <b id="wTime">0:00</b></span><span id="bClock">⚫ <b id="bTime">0:00</b></span></div>
+  <div class="board" id="board" role="grid" aria-label="Шахматная доска"></div>
+  <div class="status" id="status">Ход белых ⚪</div>
+  <div class="muted small" id="puzInfo"></div>
+
+  <div class="cols">
+    <div class="card">
+      <div class="h">📜 Ходы</div>
+      <div class="hist" id="hist"></div>
+    </div>
+    <div class="card">
+      <div class="h">📊 Статистика</div>
+      <div class="stat-row"><span>Партий:</span><b id="sGames">0</b></div>
+      <div class="stat-row"><span>Побед:</span><b id="sWins">0</b></div>
+      <div class="stat-row"><span>Ничьих:</span><b id="sDraws">0</b></div>
+      <div class="stat-row"><span>Поражений:</span><b id="sLoss">0</b></div>
+      <div class="stat-row"><span>Уровень:</span><b id="sLvl">3</b></div>
+      <div class="stat-row"><span>Лучший уровень:</span><b id="sBest">3</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="promo" id="promo">
+  <div class="promo-inner">
+    <div style="font-size:9px;color:var(--accent);margin-bottom:8px">Превращение пешки</div>
+    <button data-p="q" title="Ферзь">♛</button>
+    <button data-p="r" title="Ладья">♜</button>
+    <button data-p="b" title="Слон">♝</button>
+    <button data-p="n" title="Конь">♞</button>
+  </div>
+</div>
+
+<script src="../../../shared/module-protocol.js"></script>
+<script src="vendor/chess.js"></script>
+<script src="chess.js"></script>
+</body>
+</html>
