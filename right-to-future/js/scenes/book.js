@@ -15,7 +15,7 @@
     },
     exit: function (won) {
       var b = bg; if (!b) return; bg = null; S.p.x = b.x; S.p.y = b.y; E.setScene(b.prev);
-      if (won) E.once('book-' + b.kind, function () { S.life.education += 6; S.life.focus += 4; S.points += 50; });
+      if (won) E.once('book-' + b.kind, function () { S.life.education += 6; S.life.focus += 4; S.points += 50; RTF.health.heal(4, 'чтение тренирует мозг.'); });
       RTF.input.clearAll(); ui.msg(won ? 'Книга прочитана: +50 очков при первом завершении.' : 'Ты закрыл книгу.');
     },
     update: function (dt) {

@@ -1,0 +1,40 @@
+:root{color-scheme:dark;--bg:#090d0b;--panel:#101c15;--line:#38674a;--green:#8af4a5;--muted:#a8b6ae;--text:#edf6ef;--bad:#e0674f;--warn:#e8b24a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--green)}
+.mg-app{max-width:880px;margin:auto;padding:12px 12px 40px}
+.mg-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.mg-head h1{margin:0;font-size:clamp(20px,4vw,28px)}
+.mg-head .sk{margin:0;color:var(--muted);font-size:13px}
+.mg-head .grow{flex:1;min-width:180px}
+.mg-best{font-size:14px;color:var(--muted);text-align:right}
+.stars{color:#f2c94c;letter-spacing:2px;font-size:20px}
+.stars .off{color:#3d4a42}
+.btn,button.btn{display:inline-block;background:#122219;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer;text-decoration:none;min-height:38px}
+.btn:hover:not(:disabled){background:#1b3426}
+.btn.primary{background:#9bf0b0;color:#06240f;border-color:#9bf0b0;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:#2a5a3a;border-color:var(--green)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.card p{margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.center{justify-content:center}
+.stat{display:inline-block;background:#0a140f;border:1px solid #28402f;border-radius:8px;padding:4px 10px;margin:2px;font-size:14px}
+.stat b{color:var(--green)}
+.msg{min-height:1.5em;color:var(--green);margin:8px 0}
+.msg.bad{color:var(--bad)}
+.overlay{position:fixed;inset:0;background:#050a08e6;display:grid;place-items:center;padding:14px;z-index:50;overflow:auto}
+.overlay[hidden]{display:none}
+.modal{width:min(520px,100%);background:var(--panel);border:1px solid var(--green);border-radius:12px;padding:20px;text-align:center}
+.modal h2{margin:0 0 6px}
+.modal .stars{font-size:38px}
+.modal p{margin:8px 0}
+.modal .reward{background:#0a140f;border:1px solid #28402f;border-radius:8px;padding:8px;font-size:14px;color:#bfe8c9}
+.modal .row{margin-top:12px;justify-content:center}
+.fade{animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* игровые поля */
+.field{user-select:none;touch-action:manipulation}
+.bigpad{display:grid;place-items:center;text-align:center;min-height:260px;border-radius:14px;border:2px solid var(--line);font-size:clamp(20px,5vw,34px);font-weight:700;cursor:pointer;padding:16px}
+@media(max-width:560px){.mg-best{text-align:left}}
+[hidden]{display:none!important}

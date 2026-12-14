@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Игровой клуб — мини-игры</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.g{display:block;color:inherit;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.g:hover{border-color:var(--green);background:#14261b}
+.g h3{margin:0 0 4px;font-size:18px}.g p{margin:4px 0;color:var(--muted);font-size:13px}
+h2{margin:22px 0 6px;font-size:18px;color:var(--green)}
+</style>
+</head>
+<body>
+<div class="mg-app">
+<header class="mg-head"><a class="btn" href="../index.html">← К игре «Право на будущее»</a><div class="grow"><h1>🎮 Игровой клуб</h1><p class="sk">Мини-игры для скорости реакции, внимания, памяти, логики, воображения и критического мышления</p></div></header>
+<div class="card"><p>Каждая игра открывается отдельной страницей. В основной игре награды за новые звёзды повышают здоровье мозга и показатели развития. Здесь, в отдельном каталоге, сохраняются только твои рекорды.</p></div>
+<main id="list"></main>
+</div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+(function(){
+  var rec=MG.records(), box=MG.$('list'), total=0, have=0;
+  Object.keys(MG_PCS).forEach(function(pc){
+    var games=MG_CATALOG.filter(function(g){return String(g.pc)===pc}); if(!games.length) return;
+    var h=MG.h('h2',null,MG_PCS[pc].title); box.appendChild(h); var wrap=MG.h('div','gl');
+    games.forEach(function(g){ var r=rec[g.id]||{stars:0,plays:0}; total+=3; have+=r.stars;
+      var a=MG.h('a','g','<h3>'+g.icon+' '+g.title+'</h3><div>'+MG.starsHtml(r.stars)+'</div><p>Тренирует: '+g.skills+'</p><p>'+(r.plays?'Партий: '+r.plays+(r.best?' · лучшее: '+r.best:''):'Ещё не играл')+'</p>'); a.href=g.id+'.html'; wrap.appendChild(a); });
+    box.appendChild(wrap); });
+  var s=MG.h('div','card','Собрано звёзд: <b>'+have+'</b> из '+total); document.querySelector('.mg-app').insertBefore(s,box);
+})();
+</script>
+</body>
+</html>

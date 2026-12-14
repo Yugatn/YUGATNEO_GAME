@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Судоку — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Уровень: <span id="lv"></span></span><span class="stat">Время: <b id="time">0:00</b></span><span class="stat">Подсказки: <b id="hints">0</b></span></div>
+<div id="grid" class="field"></div>
+<div id="pad" class="row center" style="margin-top:10px"></div>
+<div class="row center" style="margin-top:8px"><button class="btn" id="notes">✏️ Заметки: выкл</button><button class="btn" id="erase">Стереть</button><button class="btn" id="check">Проверить</button><button class="btn" id="hint">💡 Подсказка</button><button class="btn" id="new">Новая игра</button></div>
+<div class="msg" id="msg">Выбери клетку и нажми цифру (можно с клавиатуры).</div>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script src="shared/sudoku-engine.js"></script>
+<script>
+
+MG.init('sudoku');
+var diff=1, puzzle=[], sol=[], cur=[], notes=[], sel=-1, noteMode=false, t0=0, iv=0, hints=0, over=false, wrongMarks={}, cells=[];
+var CL=[40,32,26], grid=MG.$('grid');
+grid.style.cssText='display:grid;grid-template-columns:repeat(9,1fr);width:min(100%,470px);aspect-ratio:1;margin:8px auto;border:3px solid #8af4a5;background:#38674a;gap:1px';
+for(var i=0;i<81;i++){ (function(i){ var d=document.createElement('div'), r=(i/9)|0, c=i%9; d.style.cssText='position:relative;display:grid;place-items:center;cursor:pointer;background:#0f1b14;font-size:clamp(18px,5.4vw,28px);'+(c%3===2&&c<8?'margin-right:2px;':'')+(r%3===2&&r<8?'margin-bottom:2px;':''); d.onclick=function(){ sel=i; render(); }; grid.appendChild(d); cells.push(d); })(i); }
+var lvs=MG.$('lv'); [['Легко',0],['Средне',1],['Сложно',2]].forEach(function(x){ var b=document.createElement('button'); b.className='btn'; b.textContent=x[0]; b.style.margin='0 3px'; b.dataset.l=x[1]; b.onclick=function(){ if(!over&&t0&&!confirm('Начать новую головоломку?')) return; diff=x[1]; newGame(); }; lvs.appendChild(b); });
+var pad=MG.$('pad'); for(var n=1;n<=9;n++){ (function(n){ var b=document.createElement('button'); b.className='btn'; b.textContent=n; b.style.cssText='min-width:42px;font-size:20px'; b.onclick=function(){ enter(n); }; pad.appendChild(b); })(n); }
+function newGame(){ var g=Sudoku.generate(CL[diff]); puzzle=g.puzzle; sol=g.solution; cur=puzzle.slice(); notes=Array.from({length:81},function(){return {}}); sel=-1; hints=0; over=false; wrongMarks={}; t0=0; clearInterval(iv); MG.$('time').textContent='0:00'; MG.$('hints').textContent=0; MG.$('msg').textContent='Выбери клетку и нажми цифру (можно с клавиатуры).'; MG.$('msg').className='msg';
+  Array.prototype.forEach.call(lvs.children,function(b){ b.classList.toggle('on',+b.dataset.l===diff); }); render(); }
+function startTimer(){ if(t0) return; t0=performance.now(); iv=setInterval(function(){ var s=Math.floor((performance.now()-t0)/1000); MG.$('time').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2); },500); }
+function render(){ var bad=Sudoku.conflicts(cur), sv=sel>=0?cur[sel]:0, sr=sel>=0?(sel/9)|0:-1, sc=sel>=0?sel%9:-1, sb=sel>=0?Sudoku.BOX[sel]:-1;
+  for(var i=0;i<81;i++){ var d=cells[i], r=(i/9)|0, c=i%9, v=cur[i], given=puzzle[i]!==0; var bg='#0f1b14';
+    if(sel>=0&&(r===sr||c===sc||Sudoku.BOX[i]===sb)) bg='#16281d'; if(sv&&v===sv) bg='#245236'; if(i===sel) bg='#2f6a45'; if(wrongMarks[i]) bg='#6a2a2a'; d.style.background=bg;
+    d.style.color=given?'#edf6ef':(bad[i]||wrongMarks[i]?'#ff8a7a':'#8ad4ff'); d.style.fontWeight=given?'700':'400'; d.innerHTML='';
+    if(v) d.textContent=v; else { var ks=Object.keys(notes[i]); if(ks.length){ var g=document.createElement('div'); g.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);width:92%;height:92%;font-size:clamp(8px,2.2vw,12px);color:#9fb7a8;line-height:1;place-items:center'; for(var k=1;k<=9;k++){ var s=document.createElement('span'); s.textContent=notes[i][k]?k:''; g.appendChild(s); } d.appendChild(g); } } } }
+function enter(n){ if(over||sel<0||puzzle[sel]) return; startTimer(); delete wrongMarks[sel];
+  if(noteMode){ if(cur[sel]) return; if(notes[sel][n]) delete notes[sel][n]; else notes[sel][n]=1; }
+  else { cur[sel]=cur[sel]===n?0:n; notes[sel]={}; if(cur[sel]) for(var j=0;j<81;j++){ if(j!==sel&&!cur[j]&&notes[j][n]&&((j/9|0)===(sel/9|0)||j%9===sel%9||Sudoku.BOX[j]===Sudoku.BOX[sel])) delete notes[j][n]; } }
+  render(); checkDone(); }
+function erase(){ if(over||sel<0||puzzle[sel]) return; cur[sel]=0; notes[sel]={}; delete wrongMarks[sel]; render(); }
+function checkDone(){ if(cur.some(function(v){return !v})) return; if(Object.keys(Sudoku.conflicts(cur)).length) { MG.$('msg').textContent='Сетка заполнена, но есть повторы (красные цифры).'; MG.$('msg').className='msg bad'; return; }
+  for(var i=0;i<81;i++) if(cur[i]!==sol[i]) return; over=true; clearInterval(iv); var sec=Math.round((performance.now()-t0)/1000), stars=Math.max(1,diff+1-(hints?1:0));
+  MG.finish({stars:stars,best:['лёгкий','средний','сложный'][diff]+' · '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2),headline:'Судоку решено!',lines:['Уровень: '+['лёгкий','средний','сложный'][diff]+', время: '+Math.floor(sec/60)+' мин '+sec%60+' с.'+(hints?' Подсказок: '+hints+' (−1 звезда).':''),'Судоку тренирует логику, внимательность и терпение: каждое число нужно доказать, а не угадать.'],again:newGame}); }
+MG.$('erase').onclick=erase;
+MG.$('notes').onclick=function(){ noteMode=!noteMode; this.textContent='✏️ Заметки: '+(noteMode?'вкл':'выкл'); this.classList.toggle('on',noteMode); };
+MG.$('check').onclick=function(){ if(over) return; wrongMarks={}; var n=0; for(var i=0;i<81;i++) if(cur[i]&&cur[i]!==sol[i]){ wrongMarks[i]=1; n++; } var m=MG.$('msg'); m.textContent=n?'Неверных клеток: '+n+' (отмечены красным). Исправь их.':'Пока всё верно — ошибок нет.'; m.className='msg'+(n?' bad':''); render(); };
+MG.$('hint').onclick=function(){ if(over) return; var tgt=sel>=0&&!puzzle[sel]&&cur[sel]!==sol[sel]?sel:-1; if(tgt<0){ var e=[]; for(var i=0;i<81;i++) if(cur[i]!==sol[i]) e.push(i); if(!e.length) return; tgt=MG.pick(e); } startTimer(); cur[tgt]=sol[tgt]; puzzle[tgt]=sol[tgt]; notes[tgt]={}; delete wrongMarks[tgt]; sel=tgt; hints++; MG.$('hints').textContent=hints; MG.$('msg').textContent='Подсказка: клетка открыта (−1 звезда за решение).'; MG.$('msg').className='msg'; render(); checkDone(); };
+MG.$('new').onclick=function(){ if(!over&&t0&&!confirm('Начать новую головоломку?')) return; newGame(); };
+document.addEventListener('keydown',function(e){ if(e.ctrlKey||e.metaKey||!MG.$('mgOverlay').hidden) return; if(e.key>='1'&&e.key<='9'){ enter(+e.key); return; } if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){ erase(); return; } if(e.key.toLowerCase()==='n'){ MG.$('notes').click(); return; }
+  var mv={ArrowUp:-9,ArrowDown:9,ArrowLeft:-1,ArrowRight:1}[e.key]; if(mv&&sel>=0){ var n=sel+mv; if(n>=0&&n<81&&!(mv===1&&sel%9===8)&&!(mv===-1&&sel%9===0)){ sel=n; render(); e.preventDefault(); } } });
+newGame();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шахматы — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Уровень: <span id="lv"></span></span><button class="btn" id="hint">💡 Подсказка</button><button class="btn" id="resign">Сдаться</button><button class="btn" id="new">Новая партия</button></div>
+<div class="msg" id="msg"></div>
+<div id="wrap" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+ <div id="board" class="field" style="width:min(100%,520px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:3px solid #38674a;border-radius:6px;overflow:hidden"></div>
+ <div class="card" style="flex:1;min-width:160px;max-height:520px;overflow:auto;margin:0"><b>Ходы</b><div id="moves" style="font-size:14px;line-height:1.7;color:#cfe3d5"></div></div>
+</div>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script src="shared/chess-engine.js"></script>
+<script>
+
+MG.init('chess');
+var level=2, S=null, sel=-1, targets=[], busy=false, over=false, last=null, hinted=0, hist=[], hintMove=null;
+var G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'}, board=MG.$('board'), cells=[];
+for(var i=0;i<64;i++){ (function(i){ var d=document.createElement('div'); var r=i>>3,c=i&7; d.style.cssText='display:grid;place-items:center;position:relative;cursor:pointer;font-size:clamp(26px,8.5vw,52px);line-height:1;background:'+(((r+c)&1)?'#5b8a68':'#e3e8cf')+';user-select:none'; d.onclick=function(){ click(i); }; board.appendChild(d); cells.push(d); })(i); }
+var lvs=MG.$('lv'); [['Легко',1],['Средне',2],['Сложно',3]].forEach(function(x){ var b=document.createElement('button'); b.className='btn'; b.textContent=x[0]; b.style.margin='0 3px'; b.dataset.l=x[1]; b.onclick=function(){ if(hist.length>0&&!over&&!confirm('Начать новую партию на другом уровне?')) return; level=x[1]; newGame(); }; lvs.appendChild(b); });
+function newGame(){ S=Chess.initial(); sel=-1; targets=[]; busy=false; over=false; last=null; hinted=0; hist=[]; hintMove=null; MG.$('moves').innerHTML=''; Array.prototype.forEach.call(lvs.children,function(b){ b.classList.toggle('on',+b.dataset.l===level); }); say('Твой ход (белые).'); render(); }
+function say(t,bad){ var m=MG.$('msg'); m.textContent=t; m.className='msg'+(bad?' bad':''); }
+function render(){
+  var kc=Chess.inCheck(S)?Chess.kingSq(S.b,S.turn):-1;
+  for(var i=0;i<64;i++){ var p=S.b[i], d=cells[i], r=i>>3,c=i&7, base=((r+c)&1)?'#5b8a68':'#e3e8cf';
+    var bg=base; if(last&&(i===last.f||i===last.t)) bg=((r+c)&1)?'#9aa94c':'#f1ec86'; if(i===sel) bg='#f2c94c'; if(i===kc) bg='#e0674f'; if(hintMove&&(i===hintMove.f||i===hintMove.t)) bg='#79b8ff';
+    d.style.background=bg; d.innerHTML=''; d.style.boxShadow='';
+    if(p){ var w=p===p.toUpperCase(); var s=document.createElement('span'); s.textContent=G[p.toUpperCase()]; s.style.cssText='color:'+(w?'#fff':'#111')+';text-shadow:'+(w?'0 0 2px #000,0 0 3px #000,0 1px 1px #000':'0 0 2px #fff6,0 0 1px #fff4'); d.appendChild(s); }
+    var t=targets.filter(function(m){return m.t===i})[0]; if(t){ var dot=document.createElement('i'); dot.style.cssText='position:absolute;width:'+(p?'86%':'30%')+';height:'+(p?'86%':'30%')+';border-radius:50%;'+(p?'border:4px solid #1f9d4c88':'background:#1f9d4c88')+';pointer-events:none'; d.appendChild(dot); }
+    if(c===0){ var n=document.createElement('small'); n.textContent=8-r; n.style.cssText='position:absolute;left:3px;top:1px;font-size:11px;color:#0006'; d.appendChild(n); }
+    if(r===7){ var n2=document.createElement('small'); n2.textContent='abcdefgh'[c]; n2.style.cssText='position:absolute;right:3px;bottom:1px;font-size:11px;color:#0006'; d.appendChild(n2); } }
+}
+function click(i){
+  if(busy||over||S.turn!=='w') return; var p=S.b[i];
+  if(sel>=0){ var ms=targets.filter(function(m){return m.t===i}); if(ms.length){ if(ms[0].p) promo(ms); else play(ms[0]); return; } }
+  if(p&&p===p.toUpperCase()){ sel=i; targets=Chess.legal(S).filter(function(m){return m.f===i}); hintMove=null; } else { sel=-1; targets=[]; } render();
+}
+function promo(ms){ var m=MG.$('msg'); m.innerHTML='Превращение пешки: '; [['q','Ферзь'],['r','Ладья'],['b','Слон'],['n','Конь']].forEach(function(x){ var b=document.createElement('button'); b.className='btn'; b.textContent=x[1]; b.style.margin='0 4px'; b.onclick=function(){ play(ms.filter(function(y){return y.p===x[0]})[0]); }; m.appendChild(b); }); }
+function log(m,before){ var t=Chess.san(before,m); hist.push(t); var e=MG.$('moves'); var n=Math.ceil(hist.length/2); if(hist.length%2) e.innerHTML+=n+'. '+t+' '; else e.innerHTML+=t+'<br>'; e.parentNode.scrollTop=1e5; }
+function play(m){ var before=S; log(m,before); S=Chess.make(S,m); last={f:m.f,t:m.t}; sel=-1; targets=[]; hintMove=null; render(); if(check()) return; busy=true; say('Компьютер думает…'); setTimeout(ai,60); }
+function ai(){ var m=Chess.bestMove(S,level), before=S; log(m,before); S=Chess.make(S,m); last={f:m.f,t:m.t}; busy=false; render(); if(check()) return; say(Chess.inCheck(S)?'Тебе шах! Защити короля.':'Твой ход.',Chess.inCheck(S)); }
+function check(){ var st=Chess.status(S); if(st==='play') return false; over=true;
+  if(st==='mate'){ if(S.turn==='b') win(); else lose('Мат. Компьютер выиграл.'); }
+  else draw(st==='stalemate'?'Пат: у соперника нет ходов, но нет и шаха.':st==='fifty'?'Ничья по правилу 50 ходов.':'Ничья: недостаточно материала для мата.'); return true; }
+function win(){ var stars=Math.max(1,level-(hinted?1:0)); say('Мат! Ты победил.'); MG.finish({stars:stars,best:'победа, уровень '+['','лёгкий','средний','сложный'][level],headline:'Победа!',lines:['Мат компьютеру на уровне «'+['','лёгкий','средний','сложный'][level]+'».'+(hinted?' Подсказки использованы ('+hinted+'): −1 звезда.':''),'Шахматы развивают планирование, терпение и умение просчитывать последствия на несколько ходов вперёд.'],again:newGame}); }
+function lose(t){ say(t,true); MG.finish({stars:0,headline:'Поражение',lines:[t,'Анализ ошибок — часть тренировки: попробуй уровень полегче или используй подсказки.'],again:newGame}); }
+function draw(t){ say(t); MG.finish({stars:0,headline:'Ничья',lines:[t,'Ничья считается неплохим результатом, но звёзды даются только за победу.'],again:newGame}); }
+MG.$('new').onclick=function(){ if(hist.length>0&&!over&&!confirm('Прервать текущую партию?')) return; newGame(); };
+MG.$('resign').onclick=function(){ if(over||!hist.length) return; if(confirm('Сдаться?')){ over=true; lose('Ты сдался.'); } };
+MG.$('hint').onclick=function(){ if(busy||over||S.turn!=='w') return; var m=Chess.bestMove(S,2); hintMove={f:m.f,t:m.t}; hinted++; sel=-1; targets=[]; say('Подсказка: ход выделен синим (штраф −1 звезда при победе).'); render(); };
+newGame();
+
+</script>
+</body>
+</html>

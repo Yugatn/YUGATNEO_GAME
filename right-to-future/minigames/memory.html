@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Парные карточки — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Ходы: <b id="moves">0</b></span><span class="stat">Найдено пар: <b id="pairs">0</b>/8</span><span class="stat">Время: <b id="time">0:00</b></span></div>
+<div id="board" class="field"></div>
+<div class="msg" id="msg">Переверни две карточки с одинаковыми картинками.</div>
+<button class="btn" id="new">Заново</button>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+
+MG.init('memory');
+var EM=['🍎','🥦','🏃','📚','🧠','💧','🚲','🎨'], board=MG.$('board'), first=null, lock=false, moves=0, pairs=0, t0=0, iv=0;
+board.style.cssText='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:10px auto';
+function build(){
+  clearInterval(iv); t0=0; moves=0; pairs=0; first=null; lock=false; MG.$('moves').textContent=0; MG.$('pairs').textContent='0'; MG.$('time').textContent='0:00'; board.innerHTML='';
+  MG.shuffle(EM.concat(EM)).forEach(function(e){ var b=document.createElement('button'); b.className='btn'; b.dataset.e=e; b.textContent='?'; b.style.cssText='aspect-ratio:1;font-size:clamp(28px,9vw,48px);padding:0'; b.onclick=function(){ flip(b); }; board.appendChild(b); });
+}
+function flip(b){
+  if(lock||b.classList.contains('on')||b.dataset.done) return;
+  if(!t0){ t0=performance.now(); iv=setInterval(function(){ var s=Math.floor((performance.now()-t0)/1000); MG.$('time').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2); },500); }
+  b.classList.add('on'); b.textContent=b.dataset.e;
+  if(!first){ first=b; return; }
+  moves++; MG.$('moves').textContent=moves; var a=first; first=null;
+  if(a.dataset.e===b.dataset.e){ a.dataset.done=b.dataset.done=1; a.style.background=b.style.background='#2a5a3a'; pairs++; MG.$('pairs').textContent=pairs; if(pairs===8) win(); }
+  else { lock=true; setTimeout(function(){ [a,b].forEach(function(x){ x.classList.remove('on'); x.textContent='?'; }); lock=false; },750); }
+}
+function win(){ clearInterval(iv); var sec=Math.round((performance.now()-t0)/1000), stars=moves<=12?3:moves<=18?2:1;
+  MG.finish({stars:stars,best:moves+' ходов',headline:'Все пары найдены!',lines:['Ходов: <b>'+moves+'</b>, время: '+sec+' с. Идеальный результат — 8 ходов, без ошибок.','Совет: запоминай положение карточек, а не просто открывай наугад.'],again:build}); }
+MG.$('new').onclick=build; build();
+
+</script>
+</body>
+</html>

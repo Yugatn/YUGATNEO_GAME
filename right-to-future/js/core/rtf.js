@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   var RTF = window.RTF;
-  RTF.VERSION = '1.0.0';
+  RTF.VERSION = RTF.VERSION || '2.0.0';   // обычно задаётся loader.js
+  RTF.API = RTF.API || 2;
   RTF.W = 960; RTF.H = 400;
   RTF.$ = function (id) { return document.getElementById(id); };
 
@@ -26,8 +27,36 @@
   RTF.events = {
     on: function (name, fn) { (handlers[name] = handlers[name] || []).push(fn); return fn; },
     off: function (name, fn) { handlers[name] = (handlers[name] || []).filter(function (f) { return f !== fn; }); },
-    emit: function (name, a, b) { (handlers[name] || []).slice().forEach(function (f) { try { f(a, b); } catch (e) { console.error('[RTF] handler ' + name, e); } }); }
+    emit: function (name, a, b) { (handlers[name] || []).slice().forEach(function (f) { try { f(a, b); } catch (e) { RTF.log.error('событие «' + name + '»', e); } }); }
   };
+
+  /* ---------- диагностика и защита от сбоев модулей ---------- */
+  var logBuf = [];
+  RTF.log = {
+    buf: logBuf,
+    push: function (level, where, e) {
+      var msg = e && e.message ? e.message : String(e || '');
+      logBuf.push({ t: Date.now(), level: level, where: where, msg: msg }); if (logBuf.length > 80) logBuf.shift();
+      try { (level === 'error' ? console.error : console.warn)('[RTF] ' + where + ': ' + msg, e && e.stack ? e.stack : ''); } catch (x) {}
+    },
+    error: function (where, e) { RTF.log.push('error', where, e); },
+    warn: function (where, e) { RTF.log.push('warn', where, e); },
+    errors: function () { return logBuf.filter(function (a) { return a.level === 'error'; }); }
+  };
+  /** Вызвать функцию так, чтобы её сбой не остановил игру. Возвращает результат или fallback. */
+  RTF.safe = function (where, fn, fallback) { try { return fn(); } catch (e) { RTF.log.error(where, e); return fallback; } };
+  /** Вызвать метод системы с карантином: 3 ошибки подряд — система отключается до перезагрузки страницы. */
+  RTF.guard = function (sys, method, a, b) {
+    if (sys.quarantined || typeof sys[method] !== 'function') return;
+    try { sys[method](a, b); sys._fails = 0; }
+    catch (e) {
+      sys._fails = (sys._fails || 0) + 1; RTF.log.error('система «' + sys.name + '».' + method, e);
+      if (sys._fails >= 3) { sys.quarantined = true; RTF.log.warn('карантин', 'система «' + sys.name + '» отключена после повторных ошибок'); RTF.events.emit('system:quarantine', sys); }
+    }
+  };
+  /** Бонус навыка (1 = нет бонуса). Безопасно, если модуль навыков не загружен. */
+  RTF.perk = function (name) { return RTF.skills && !RTF.skills.quarantined ? RTF.safe('perk', function () { return RTF.skills.mod(name); }, 1) : 1; };
+  RTF.compatible = function (req) { return !req || !req.api || req.api <= RTF.API; };
 
   /* ---------- безопасное хранилище (работает и без localStorage) ---------- */
   var mem = {}, memS = {};
@@ -64,15 +93,21 @@
   /** Тема уличного фона. */
   RTF.registerTheme = function (id, def) { reg.themes[id] = def; return def; };
   /** Система — модуль, участвующий в игровом цикле (update/draw/reset). */
-  RTF.registerSystem = function (name, impl) { impl.name = name; reg.systems.push(impl); RTF[name] = impl; return impl; };
+  RTF.registerSystem = function (name, impl) {
+    impl.name = name;
+    if (!RTF.compatible(impl.requires)) { RTF.log.warn('совместимость', 'система «' + name + '» требует API ' + impl.requires.api + ', доступен ' + RTF.API); impl.quarantined = true; }
+    reg.systems.push(impl); RTF[name] = impl; return impl;
+  };
   /** Пакет — группа глав, локаций и миссий, подключаемая одним файлом. */
   RTF.registerPack = function (pack) {
+    if (!RTF.compatible(pack.requires)) { RTF.log.warn('совместимость', 'пакет «' + pack.id + '» требует API ' + pack.requires.api + ', доступен ' + RTF.API); return pack; }
     reg.packs[pack.id] = pack;
     (pack.themes ? Object.keys(pack.themes) : []).forEach(function (k) { RTF.registerTheme(k, pack.themes[k]); });
     (pack.missions ? Object.keys(pack.missions) : []).forEach(function (k) { RTF.registerMission(k, pack.missions[k]); });
     (pack.levels || []).forEach(RTF.registerLevel);
     (pack.locations || []).forEach(RTF.registerLocation);
     if (pack.init) RTF.events.on('boot', pack.init);
+    (pack.systems || []).forEach(function (s) { RTF.registerSystem(s.name, s); });
     return pack;
   };
 

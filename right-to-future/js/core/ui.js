@@ -6,10 +6,12 @@
   var SHELL = [
     '<main>',
     '<header><div><small>YUGATNEO GAME · СОЦИАЛЬНОЕ ПРИКЛЮЧЕНИЕ · v' + RTF.VERSION + '</small><h1>Право на будущее</h1></div>',
-    '<div class="topbtns"><a href="#" id="homeLink">Все игры</a> <button id="appearanceBtn">👕 Внешность</button> <button id="mapBtn">🗺 Карта мира</button> <button id="full">На весь экран</button></div></header>',
+    '<div class="topbtns"><a href="#" id="homeLink">Все игры</a> <button id="appearanceBtn">👕 Внешность</button> <button id="healthBtn">🧠 Справка</button> <button id="mapBtn">🗺 Карта мира</button> <button id="full">На весь экран</button></div></header>',
     '<div class="hud">',
     '<div class="stat">Здоровье<b id="health">100</b><div class="bar"><i id="hpbar"></i></div></div>',
     '<div class="stat">ДНК<b id="dna">100</b><div class="bar"><i id="dnabar"></i></div></div>',
+    '<div class="stat brainstat">🧠 Здоровье мозга<b id="brain">100</b><div class="bar brainbar"><i id="brainbar"></i><u id="braincap"></u></div><small id="brainNote"></small></div>',
+    '<div class="stat">Карма<b id="karmaTop">0</b><small>+1 за каждый выброшенный в урну мусор</small></div>',
     '<div class="stat">Заметность<b id="notice">0%</b><div class="bar"><i id="nbar"></i></div></div>',
     '<div class="stat">Очки развития<b id="score">0</b><small id="age">12 лет</small><small id="mode" style="display:block">Ходьба</small></div></div>',
     '<div class="screen" id="screen"><canvas id="game" width="960" height="400" aria-label="Игровая сцена"></canvas>',
@@ -63,9 +65,10 @@
       var h = document.createElement('h2'); h.textContent = title; box.append(h);
       (Array.isArray(body) ? body : [body]).forEach(function (t) { if (t === null || t === undefined || t === '') return; var p = document.createElement('p'); if (t instanceof Node) p.append(t); else p.textContent = t; box.append(p); });
       if (opts && opts.node) box.append(opts.node);
+      var acts = document.createElement('div'); acts.className = 'macts'; box.append(acts);   // панель кнопок закреплена внизу окна
       (actions || []).forEach(function (a, i) {
         var b = document.createElement('button'); b.textContent = a[0]; if (i === 0 && !(opts && opts.noPrimary)) b.className = 'primary';
-        if (a[2]) b.disabled = true; b.onclick = a[1]; box.append(b);
+        if (a[2]) b.disabled = true; b.onclick = a[1]; acts.append(b);
       });
       var first = box.querySelector('button:not(:disabled)'); if (first && !(opts && opts.noFocus)) { try { first.focus({ preventScroll: true }); } catch (e) {} }
     },

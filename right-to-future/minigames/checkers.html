@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Шашки — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Уровень: <span id="lv"></span></span><button class="btn" id="hint">💡 Подсказка</button><button class="btn" id="resign">Сдаться</button><button class="btn" id="new">Новая партия</button></div>
+<div class="msg" id="msg"></div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
+ <div id="board" class="field" style="width:min(100%,520px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:3px solid #38674a;border-radius:6px;overflow:hidden"></div>
+ <div class="card" style="flex:1;min-width:160px;max-height:520px;overflow:auto;margin:0"><b>Ходы</b><div id="moves" style="font-size:14px;line-height:1.7;color:#cfe3d5"></div><p style="color:#a8b6ae;font-size:13px">Бить обязательно. Дамка ★ ходит и бьёт на любое расстояние.</p></div>
+</div>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script src="shared/checkers-engine.js"></script>
+<script>
+
+MG.init('checkers');
+var level=2, S, all=[], sel=-1, cand=[], step=0, busy=false, over=false, last=[], hist=[], hinted=0, hintMv=null;
+var board=MG.$('board'), cells=[];
+for(var i=0;i<64;i++){ (function(i){ var r=i>>3,c=i&7,d=document.createElement('div'); d.style.cssText='position:relative;display:grid;place-items:center;cursor:pointer;background:'+(((r+c)&1)?'#4d7a5b':'#e3e8cf'); d.onclick=function(){ click(i); }; board.appendChild(d); cells.push(d); })(i); }
+var lvs=MG.$('lv'); [['Легко',1],['Средне',2],['Сложно',3]].forEach(function(x){ var b=document.createElement('button'); b.className='btn'; b.textContent=x[0]; b.style.margin='0 3px'; b.dataset.l=x[1]; b.onclick=function(){ if(hist.length>0&&!over&&!confirm('Начать новую партию на другом уровне?')) return; level=x[1]; newGame(); }; lvs.appendChild(b); });
+function say(t,bad){ var m=MG.$('msg'); m.textContent=t; m.className='msg'+(bad?' bad':''); }
+function newGame(){ S=Checkers.initial(); all=Checkers.moves(S); sel=-1; cand=[]; step=0; busy=false; over=false; last=[]; hist=[]; hinted=0; hintMv=null; MG.$('moves').innerHTML=''; Array.prototype.forEach.call(lvs.children,function(b){ b.classList.toggle('on',+b.dataset.l===level); }); say('Твой ход (белые, внизу).'); render(); }
+function render(){
+  var mustCap=all.length&&all[0].cap, from={}; all.forEach(function(m){ from[m.from]=1; });
+  var tg={}; if(sel>=0) cand.forEach(function(m){ tg[m.path[step]]=1; });
+  for(var i=0;i<64;i++){ var d=cells[i], p=S.b[i], r=i>>3,c=i&7, dark=(r+c)&1; d.innerHTML=''; var bg=dark?'#4d7a5b':'#e3e8cf';
+    if(dark&&last.indexOf(i)>=0) bg='#7c9a4a'; if(hintMv&&dark&&(i===hintMv.path[0]||i===hintMv.path[1])) bg='#3e78c0'; if(i===sel) bg='#c9a227'; d.style.background=bg;
+    if(p){ var k=p===p.toUpperCase(), w=p.toLowerCase()==='w', e=document.createElement('div'); e.style.cssText='width:78%;height:78%;border-radius:50%;display:grid;place-items:center;font-size:clamp(14px,4vw,26px);color:'+(w?'#7a5a10':'#ffd86b')+';background:'+(w?'radial-gradient(circle at 35% 30%,#fff,#d9d4c0)':'radial-gradient(circle at 35% 30%,#555,#161616)')+';border:3px solid '+(w?'#b9b29a':'#000')+';box-shadow:0 2px 4px #0007'+((S.turn==='w'&&!busy&&!over&&from[i]&&sel<0)?';outline:3px solid #8af4a5aa;outline-offset:1px':''); if(k) e.textContent='★'; d.appendChild(e); }
+    if(tg[i]){ var dot=document.createElement('i'); dot.style.cssText='position:absolute;width:30%;height:30%;border-radius:50%;background:#8af4a5cc;pointer-events:none'; d.appendChild(dot); } }
+  if(!over&&!busy&&S.turn==='w'&&mustCap&&sel<0) say('Нужно бить! Выбери подсвеченную шашку.');
+}
+function click(i){
+  if(busy||over||S.turn!=='w') return;
+  if(sel>=0){ var nx=cand.filter(function(m){return m.path[step]===i}); if(nx.length){ cand=nx; step++; var done=cand.filter(function(m){return m.path.length===step})[0]; if(done){ exec(done); return; } render(); return; } if(i===sel&&step===1){ sel=-1; cand=[]; render(); return; } }
+  var p=S.b[i]; if(p&&p.toLowerCase()==='w'){ var ms=all.filter(function(m){return m.from===i}); if(ms.length){ sel=i; cand=ms; step=1; hintMv=null; render(); return; } say(all[0]&&all[0].cap?'Эта шашка бить не может, а бить нужно другой.':'У этой шашки нет ходов.',true); }
+}
+function log(m){ hist.push(Checkers.notation(m)); var e=MG.$('moves'), n=Math.ceil(hist.length/2); if(hist.length%2) e.innerHTML+=n+'. '+hist[hist.length-1]+' '; else e.innerHTML+=hist[hist.length-1]+'<br>'; e.parentNode.scrollTop=1e5; }
+function exec(m){ log(m); S=Checkers.apply(S,m); last=m.path.slice(); sel=-1; cand=[]; step=0; hintMv=null; all=Checkers.moves(S); render(); if(check()) return; busy=true; say('Компьютер думает…'); setTimeout(ai,350); }
+function ai(){ var m=Checkers.bestMove(S,level); log(m); S=Checkers.apply(S,m); last=m.path.slice(); all=Checkers.moves(S); busy=false; render(); if(check()) return; say(all.length&&all[0].cap?'Нужно бить!':'Твой ход.'); }
+function check(){ var st=Checkers.status(S,all); if(st==='play') return false; over=true; if(st==='white') win(); else if(st==='black') lose('У тебя не осталось ходов. Компьютер выиграл.'); else { say('Ничья.'); MG.finish({stars:0,headline:'Ничья',lines:['Долгая партия без взятий и ходов простых шашек закончилась ничьей.'],again:newGame}); } return true; }
+function win(){ var stars=Math.max(1,level-(hinted?1:0)); say('Победа!'); MG.finish({stars:stars,best:'победа, уровень '+['','лёгкий','средний','сложный'][level],headline:'Победа!',lines:['У компьютера не осталось ходов.'+(hinted?' Подсказки ('+hinted+'): −1 звезда.':''),'Шашки учат считать комбинации заранее и жертвовать малым ради большего.'],again:newGame}); }
+function lose(t){ say(t,true); MG.finish({stars:0,headline:'Поражение',lines:[t,'Попробуй уровень полегче или возьми подсказку — это тренировка.'],again:newGame}); }
+MG.$('new').onclick=function(){ if(hist.length>0&&!over&&!confirm('Прервать текущую партию?')) return; newGame(); };
+MG.$('resign').onclick=function(){ if(over||!hist.length) return; if(confirm('Сдаться?')){ over=true; lose('Ты сдался.'); } };
+MG.$('hint').onclick=function(){ if(busy||over||S.turn!=='w') return; hintMv=Checkers.bestMove(S,2); hinted++; sel=-1; cand=[]; say('Подсказка: синим отмечены клетка начала и первое поле хода (штраф −1 звезда при победе).'); render(); };
+newGame();
+
+</script>
+</body>
+</html>

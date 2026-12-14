@@ -82,10 +82,10 @@
       objects: [
         { id: 'table', x: 325, y: 265, label: 'Стол посетителей', interact: function () {
           S.state = 'activity';
-          ui.show('Компания за столом', 'Некоторые посетители выпивают. Они предлагают остаться.', [
-            ['Отказаться', function () { E.once('refuse', function () { S.life.risk -= 3; S.points += 15; }); E.resume(); }],
+          ui.show('Компания за столом', ['Некоторые посетители выпивают. Они предлагают остаться.', '⚠ Справка: алкоголь повреждает кору головного мозга, репродуктивную систему и ДНК. Безопасной дозы не существует (ВОЗ).'], [
+            ['Отказаться', function () { E.once('refuse', function () { S.life.risk -= 3; S.points += 15; S.life.karma += 1; RTF.health.heal(3, 'ты отказался от алкоголя.'); }); E.resume(); }],
             ['Остаться без алкоголя', function () { E.once('stay', function () { S.life.support += 1; }); E.resume(); }],
-            ['Выпить', function () { E.once('drink', function () { S.life.exposures++; S.life.focus -= 12; S.life.risk += 14; S.impair = 18; S.stamina = Math.min(S.stamina, 65); }); S.state = 'activity'; ui.show('Последствия', 'Временное ухудшение внимания; повторное употребление повышает риски.', [['Продолжить', E.resume]]); }],
+            ['Выпить', function () { RTF.health.drinkNow(1); }],
             ['Выйти из закусочной', function () { E.resume(); RTF.Room.useExit({ to: 'street', isExit: true }); }]]); } },
         { id: 'counter', x: 700, y: 270, label: 'Стойка', interact: function () { ui.msg('Можно взять безалкогольный напиток или выйти.'); E.once('water', function () { S.stamina = 100; }); } },
         { id: 'tv', kind: 'tv', mount: 'wall', x: 515, y: 276, label: 'Телевизор', labelY: 238, switchable: false }

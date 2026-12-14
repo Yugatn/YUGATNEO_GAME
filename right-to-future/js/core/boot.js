@@ -4,13 +4,14 @@
   var RTF = window.RTF, S = RTF.S, E = RTF.engine, ui = RTF.ui, $ = RTF.$, reg = RTF.registry;
 
   function freshPlayer(hp) { return { x: 85, y: 320, hp: hp || 100, dir: 1, flash: 0, moving: false, pose: 'idle', z: 0, vz: 0, jumpHeld: false }; }
-  function validRun(run) { return run && run.ts && Date.now() - run.ts < 15 * 60 * 1000; }
+  function validRun(run) { return run && run.ts && Date.now() - run.ts < 6 * 3600 * 1000; }
 
   function wire(mode) {
     $('restart').onclick = function () { E.loadLevel(S.n); };
     $('reset').onclick = function () { if (confirm('Сбросить локальный прогресс?')) { RTF.save.reset(); E.loadLevel(0); } };
     $('full').onclick = function () { var d = document; (d.fullscreenElement ? d.exitFullscreen() : d.documentElement.requestFullscreen()).catch(function () { ui.msg('Полноэкранный режим недоступен в этом браузере.'); }); };
     $('appearanceBtn').onclick = function () { RTF.appearance.openFromHeader(); };
+    $('healthBtn').onclick = function () { RTF.health.openGuide(); };
     $('mapBtn').onclick = function () { RTF.travel.openMap(); };
     if (mode === 'location') {
       var b = document.createElement('button'); b.textContent = '← К кампании'; b.onclick = function () { if (S.state === 'playing') E.returnToStreet(); else ui.msg('Сначала закрой текущее окно.'); };

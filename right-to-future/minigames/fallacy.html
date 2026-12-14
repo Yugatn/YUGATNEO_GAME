@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ошибка в рассуждении — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Вопрос: <b id="n">1</b>/<span id="total">10</span></span><span class="stat">Верно: <b id="ok">0</b></span></div>
+<div class="card fade"><p id="claim" style="font-size:19px;margin:4px 0"></p><p id="src" style="color:#a8b6ae;font-size:14px"></p></div>
+<div id="answers" class="row center"></div>
+<div id="exp" class="card" hidden></div>
+<div class="row center"><button class="btn primary" id="next" hidden>Дальше</button></div>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+
+MG.init('fallacy');
+var NAMES={
+ person:['Переход на личности','Спорят не с аргументом, а с человеком: «ты глупый/маленький/неопытный».'],
+ crowd:['Ссылка на большинство','«Все так делают» — это не доказательство. Правдой и безопасным делает вещи не количество людей.'],
+ dilemma:['Ложная дилемма','Выбор сводят к двум вариантам, хотя есть и другие: «или с нами, или против нас».'],
+ authority:['Ссылка на ложный авторитет','Известность или популярность не делают человека экспертом в данной теме.'],
+ slope:['Скользкая дорожка','Утверждают, что один шаг неизбежно приведёт к цепочке ужасных последствий без доказательств.'],
+ hasty:['Поспешное обобщение','Вывод делают по одному-двум случаям: «мне повезло, значит, это всегда так».'],
+ straw:['Соломенное чучело','Искажают чужую позицию, чтобы её было легче опровергнуть.'],
+ pressure:['Давление и насмешка','Вместо доводов используют насмешку: «слабак», «скучный», чтобы заставить согласиться.']
+};
+var Q=[
+ ['«Ты младше меня и ничего не понимаешь в этом, поэтому твои доводы не считаются».','person'],
+ ['«Все мои друзья пробовали, значит, это нормально и безопасно».','crowd'],
+ ['«Либо ты пьёшь с нами, либо ты нам не друг».','dilemma'],
+ ['«Известный блогер сказал, что эта диета лечит все болезни, значит, так и есть».','authority'],
+ ['«Если сегодня разрешить пропустить один урок, завтра все перестанут учиться, а потом закроют школу».','slope'],
+ ['«Мой сосед выпил и ничего с ним не случилось, значит, алкоголь не вредит».','hasty'],
+ ['«Ты предлагаешь убирать мусор? То есть хочешь запретить людям вообще что-либо выбрасывать?»','straw'],
+ ['«Ну давай, не будь занудой, только слабаки отказываются!»','pressure'],
+ ['«Он не может быть прав насчёт здорового питания: он сам вчера ел чипсы».','person'],
+ ['«Либо ты покупаешь именно эти кроссовки, либо ты вообще не следишь за модой».','dilemma'],
+ ['«Миллионы людей смотрят это шоу, поэтому оно точно полезно».','crowd'],
+ ['«Мой дедушка курил всю жизнь и дожил до 90 лет, значит, курение безвредно».','hasty']
+];
+function pickSet(){ var keys=Object.keys(NAMES);
+  return MG.shuffle(Q).slice(0,10).map(function(q){ var wrong=MG.shuffle(keys.filter(function(k){return k!==q[1]})).slice(0,2), ks=MG.shuffle([q[1]].concat(wrong));
+    return {text:q[0],src:'',opts:ks.map(function(k){return NAMES[k][0]}),right:ks.indexOf(q[1]),why:'<i>'+NAMES[q[1]][0]+'.</i> '+NAMES[q[1]][1]}; }); }
+function end(){ var stars=ok>=10?3:ok>=8?2:ok>=6?1:0; MG.finish({stars:stars,best:ok+'/10',headline:stars?'Манипуляции не пройдут':'Присмотрись к аргументам',lines:['Верных ответов: <b>'+ok+'</b> из 10.','Когда на тебя давят фразой «все так делают» или «слабо?», спроси себя: какой здесь довод по существу?'],again:start}); }
+
+var idx=0, ok=0, order=[], locked=false;
+function show(){
+  var q=order[idx]; locked=false; MG.$('n').textContent=idx+1; MG.$('total').textContent=order.length; MG.$('claim').innerHTML=q.text; MG.$('src').innerHTML=q.src?'Источник: <i>'+q.src+'</i>':'';
+  MG.$('exp').hidden=true; MG.$('next').hidden=true; var b=MG.$('answers'); b.innerHTML=''; q.opts.forEach(function(o,i){ var x=document.createElement('button'); x.className='btn'; x.textContent=o; x.style.cssText='font-size:16px;min-width:140px'; x.onclick=function(){ answer(i,x); }; b.appendChild(x); });
+}
+function answer(i,btn){ if(locked) return; locked=true; var q=order[idx], good=i===q.right; if(good) ok++; MG.$('ok').textContent=ok;
+  Array.prototype.forEach.call(MG.$('answers').children,function(x,k){ x.disabled=true; if(k===q.right) x.style.background='#2a5a3a'; });
+  if(!good) btn.style.background='#7a2f2f';
+  var e=MG.$('exp'); e.hidden=false; e.innerHTML='<b>'+(good?'Верно.':'Не совсем.')+'</b> '+q.why; MG.$('next').hidden=false; MG.$('next').textContent=idx+1>=order.length?'Результат':'Дальше'; MG.$('next').focus(); }
+MG.$('next').onclick=function(){ idx++; if(idx>=order.length) end(); else show(); };
+function start(){ idx=0; ok=0; MG.$('ok').textContent=0; order=pickSet(); show(); }
+
+start();
+
+</script>
+</body>
+</html>

@@ -42,7 +42,7 @@
       }
       a.pressed = down;
       if (a.t === 0 && a.pending) {
-        a.pending = false; S.sport[a.kind]++; var life = S.life; life.trainingTotal++; life.fitness += .5; S.p.hp = Math.min(100, S.p.hp + rule.heal); S.points += 5; E.limitLife(); a.reps++; a.rise = 1;
+        a.pending = false; S.sport[a.kind]++; var life = S.life; life.trainingTotal++; life.fitness += .5; RTF.health.heal(.8); S.p.hp = Math.min(100, S.p.hp + rule.heal); S.points += 5; E.limitLife(); a.reps++; a.rise = 1; (function (st) { if (st && a.reps > (st.streak || 0)) st.streak = a.reps; })(RTF.save.data.journal && RTF.save.data.journal.stats);
         ui.hud(); ui.msg(rule.name + ': ' + S.sport[a.kind] + '/' + rule.cap + ' · +' + rule.heal + ' к игровому здоровью');
         if (S.sport[a.kind] >= rule.cap) { tr.stop(); ui.msg(rule.name + ': подход завершён.'); }
       }

@@ -102,13 +102,27 @@
     D.limb(g, mx, my, b.x, b.y, w - 1, look.skin); D.limb(g, a.x, a.y, mx, my, w, look.topColor);
   }
 
-  /* ---------- ПОДТЯГИВАНИЯ (вид спереди, v: 0 — вис, 1 — подбородок над перекладиной) ---------- */
+  /* ---------- ПОДТЯГИВАНИЯ (вид спереди, v: 0 — вис, 1 — подбородок над перекладиной) ----------
+   * Поза считается отдельно от рисования (pullupPose): длины плеча и предплечья постоянны, кисти не сдвигаются
+   * с перекладины, плечи в верхней точке ниже перекладины, а сама перекладина рисуется поверх шеи. */
+  var PU = { UA: 19, FA: 19, GRIP: 28, SH: 11, TORSO: 30, NECK: 7.5, HANG: 37.6, TOP: 8 };
+  function pullupPose(o) {
+    var v = U.clamp(o.v, 0, 1), x = o.x, barY = o.barY, handY = barY + 3;
+    var hangSy = handY + Math.sqrt(PU.HANG * PU.HANG - Math.pow(PU.GRIP - PU.SH, 2)) - 1, topSy = barY + PU.TOP;
+    var sy = lerp(hangSy, topSy, v) + (o.dy || 0), sway = Math.sin((o.t || 0) * 2) * 0.6 * (1 - v), cx = x + sway;
+    var P = { v: v, x: x, cx: cx, barY: barY, sy: sy, hipY: sy + PU.TORSO, arms: [] };
+    [-1, 1].forEach(function (s) {
+      var sh = { x: cx + s * PU.SH, y: sy + 1 }, hand = { x: x + s * PU.GRIP, y: handY };
+      var k = D.ik(sh.x, sh.y, hand.x, hand.y, PU.UA, PU.FA, s);
+      P.arms.push({ s: s, sh: sh, el: { x: k.x, y: k.y }, hand: { x: k.hx, y: k.hy }, target: hand });
+    });
+    P.head = { x: cx, y: sy - 13 - PU.NECK * v };
+    return P;
+  }
   function drawPullup(g, o) {
-    var L = o.look, x = o.x, barY = o.barY, v = U.clamp(o.v, 0, 1), UA = 19, FA = 19, GRIP = 24, SH = 11;
-    var hangSy = barY + 3 + Math.sqrt(Math.pow(UA + FA - 1.5, 2) - Math.pow(GRIP - SH, 2)), topSy = barY - 1;
-    var sy = lerp(hangSy, topSy, v) + (o.dy || 0), sway = Math.sin((o.t || 0) * 2) * 0.6 * (1 - v);
-    var cx = x + sway, hipY = sy + 30;
+    var L = o.look, P = pullupPose(o), v = P.v, x = P.x, cx = P.cx, sy = P.sy, hipY = P.hipY, barY = P.barY;
     var skin = L.skin, tcol = L.topColor, pc = L.bottomColor;
+    var R = function (a, b, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(a), Math.round(b), w, h); };
     // тень на земле (сжимается с высотой)
     var ground = o.groundY || (barY + 130);
     g.fillStyle = '#10161455'; g.beginPath(); g.ellipse(x, ground, 22 - v * 3, 5, 0, 0, Math.PI * 2); g.fill();
@@ -123,30 +137,31 @@
     // торс
     D.poly(g, [[cx - 12, sy - 1], [cx + 12, sy - 1], [cx + 9.5, hipY + 3], [cx - 9.5, hipY + 3]], shade(tcol, -.4));
     D.poly(g, [[cx - 11, sy], [cx + 11, sy], [cx + 8.5, hipY + 2], [cx - 8.5, hipY + 2]], tcol);
-    var R = function (a, b, w, h, c) { g.fillStyle = c; g.fillRect(Math.round(a), Math.round(b), w, h); };
     if (L.top === 'jacket') { R(cx - 1, sy, 2, 32, '#b4b5a4'); R(cx - 9, sy + 2, 18, 2, shade(tcol, .14)); }
     else if (L.top === 'hoodie') { R(cx - 6, hipY - 10, 12, 7, shade(tcol, -.2)); R(cx - 3, sy + 1, 1, 8, '#e8e6dc'); R(cx + 2, sy + 1, 1, 8, '#e8e6dc'); }
     else if (L.top === 'shirt') { R(cx - 1, sy + 2, 1, 28, shade(tcol, -.25)); for (var b = 0; b < 4; b++) R(cx + 1, sy + 6 + b * 6, 2, 2, '#f2f0e6'); }
     else if (L.top === 'sweater') { R(cx - 9, sy + 8, 18, 2, shade(tcol, .28)); R(cx - 9, sy + 15, 18, 2, shade(tcol, .28)); R(cx - 9, hipY, 18, 3, shade(tcol, -.2)); }
     // пояс/штаны
     D.poly(g, [[cx - 9, hipY + 1], [cx + 9, hipY + 1], [cx + 10, hipY + 8], [cx - 10, hipY + 8]], pc);
-    // лямки рюкзака
     if (L.bag) { D.limb(g, cx - 8, sy + 1, cx - 7, sy + 20, 3, '#503e30'); D.limb(g, cx + 8, sy + 1, cx + 7, sy + 20, 3, '#503e30'); }
-    // руки (хват сверху, локти уходят вниз и в стороны)
-    var frac = topLimb(L), slv = L.top === 'tee' ? tcol : tcol;
-    [-1, 1].forEach(function (s) {
-      var sh = { x: cx + s * SH, y: sy + 1 }, hand = { x: x + s * GRIP, y: barY + 3 };
-      var k = D.ik(sh.x, sh.y, hand.x, hand.y, UA, FA, s);
-      var el = { x: k.x, y: k.y }, hh = { x: k.hx, y: k.hy };
-      D.limb(g, el.x, el.y, hh.x, hh.y, 7, frac >= 1 ? slv : skin);
-      D.limb(g, sh.x, sh.y, el.x, el.y, 8, slv);
-      g.fillStyle = skin; g.beginPath(); g.arc(hand.x, hand.y - 1, 4.2, 0, Math.PI * 2); g.fill();
-      g.strokeStyle = '#d9e2dc'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(hand.x - 4, hand.y + 2); g.lineTo(hand.x + 4, hand.y + 2); g.stroke(); // пальцы поверх перекладины
+    // шея (под головой, выше плеч)
+    R(cx - 3, P.head.y + 6, 6, sy - P.head.y - 5, L.skinDark);
+    // руки: плечо → локоть (вниз-наружу) → предплечье → кисть над перекладиной
+    var frac = topLimb(L);
+    P.arms.forEach(function (a) {
+      D.limb(g, a.el.x, a.el.y, a.hand.x, a.hand.y, 7, frac >= 1 ? tcol : skin);
+      D.limb(g, a.sh.x, a.sh.y, a.el.x, a.el.y, 8, tcol);
+      g.fillStyle = tcol; g.beginPath(); g.arc(a.sh.x, a.sh.y, 4.6, 0, Math.PI * 2); g.fill();    // плечевой сустав: скрывает стык
     });
-    // шея и голова
-    var hy = sy - 13;
-    R(cx - 3, sy - 6, 6, 6, L.skinDark);
-    headFront(g, cx, hy, L, v);
+    // голова
+    headFront(g, cx, P.head.y, L, v);
+    // перекладина проходит ПЕРЕД головой и шеей (ты стоишь лицом к ней)
+    g.fillStyle = '#d9e2dc'; g.fillRect(Math.round(cx - 15), barY - 3, 30, 6); g.fillStyle = '#f1f5ef'; g.fillRect(Math.round(cx - 15), barY - 3, 30, 2);
+    // кисти и пальцы поверх перекладины
+    P.arms.forEach(function (a) {
+      g.fillStyle = skin; g.beginPath(); g.arc(a.target.x, a.target.y - 1.5, 4.4, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = '#d9e2dc'; g.lineWidth = 2.2; g.beginPath(); g.moveTo(a.target.x - 4, a.target.y + 2); g.lineTo(a.target.x + 4, a.target.y + 2); g.stroke();
+    });
   }
 
   function shoeFront(g, x, y, s, L) {
@@ -184,47 +199,57 @@
     if (L.hat === 'beanie') { g.fillStyle = L.hatColor; g.beginPath(); g.ellipse(cx, hy - 4, 10.4, 9, 0, Math.PI, Math.PI * 2); g.fill(); R(cx - 10, hy - 6, 20, 4, shade(L.hatColor, .22)); }
   }
 
-  /* ---------- ОТЖИМАНИЯ (вид сбоку, лицом вправо; v: 0 — упор лёжа, 1 — нижняя точка) ---------- */
+  /* ---------- ОТЖИМАНИЯ (вид сбоку, лицом вправо; v: 0 — упор лёжа, 1 — нижняя точка) ----------
+   * Тело — жёсткая линия от носков до плеча (шарнир — носки на полу). Кисти стоят на месте; вверху руки почти
+   * прямые, внизу локти уходят назад. Голова — на постоянном расстоянии от плеча, в продолжении линии тела. */
+  var PS = { LEN: 84, UA: 19, FA: 18, HTOP: 37.5, HBOT: 10, NECK: 16 };
+  function pushupPose(o) {
+    var v = U.clamp(o.v, 0, 1), tx = o.x, gy = o.groundY, h = lerp(PS.HTOP, PS.HBOT, v);
+    var pv = { x: tx, y: gy - 4 }, th = Math.asin(h / PS.LEN), dir = { x: Math.cos(th), y: -Math.sin(th) };
+    var sh = { x: pv.x + dir.x * PS.LEN, y: pv.y + dir.y * PS.LEN };
+    var hip = { x: pv.x + dir.x * PS.LEN * .52, y: pv.y + dir.y * PS.LEN * .52 };
+    var hand = { x: tx + Math.sqrt(PS.LEN * PS.LEN - PS.HTOP * PS.HTOP), y: gy - 3 };
+    var ha = th - 0.18, head = { x: sh.x + Math.cos(ha) * PS.NECK, y: sh.y - Math.sin(ha) * PS.NECK };
+    var P = { v: v, th: th, dir: dir, pv: pv, sh: sh, hip: hip, hand: hand, head: head, arms: [] };
+    [-5, 0].forEach(function (dx) {
+      var k = D.ik(sh.x + dx, sh.y + 2, hand.x + dx, hand.y, PS.UA, PS.FA, 1);
+      P.arms.push({ dx: dx, sh: { x: sh.x + dx, y: sh.y + 2 }, el: { x: k.x, y: k.y }, hand: { x: k.hx, y: k.hy } });
+    });
+    return P;
+  }
   function drawPushup(g, o) {
-    var L = o.look, v = U.clamp(o.v, 0, 1), tx = o.x, gy = o.groundY, LEN = 84, UA = 19, FA = 18;
-    var hTop = 31, hBot = 10, h = lerp(hTop, hBot, v);
-    var pv = { x: tx, y: gy - 4 };                                    // носки — единственная точка опоры ногами
-    var th = Math.asin(h / LEN), dir = { x: Math.cos(th), y: -Math.sin(th) };
-    var sh = { x: pv.x + dir.x * LEN, y: pv.y + dir.y * LEN };        // плечо: тело — жёсткая линия от носков
-    var hip = { x: pv.x + dir.x * LEN * .52, y: pv.y + dir.y * LEN * .52 - 1.5 };
-    var hand = { x: tx + Math.sqrt(LEN * LEN - hTop * hTop) + 1, y: gy - 3 }; // кисти стоят на полу и не двигаются
+    var L = o.look, P = pushupPose(o), v = P.v, tx = o.x, gy = o.groundY, pv = P.pv, dir = P.dir, sh = P.sh, hip = P.hip;
     var skin = L.skin, pc = L.bottomColor, tcol = L.topColor, frac = topLimb(L);
-    // тень
     g.fillStyle = '#10161455'; g.beginPath(); g.ellipse(tx + 48, gy + 2, 62, 5, 0, 0, Math.PI * 2); g.fill();
-    var upArm = function (dx, dark) {
-      var k = D.ik(sh.x + dx, sh.y + 2, hand.x + dx, hand.y, UA, FA, 1);
+    var arm = function (a, dark) {
       var sk = dark ? L.skinDark : skin, sl = dark ? shade(tcol, -.3) : tcol;
-      D.limb(g, k.x, k.y, k.hx, k.hy, 7, frac >= 1 ? sl : sk);
-      D.limb(g, sh.x + dx, sh.y + 2, k.x, k.y, 8, sl);
-      g.fillStyle = sk; g.beginPath(); g.arc(k.hx + 1.5, k.hy + 1, 4, 0, Math.PI * 2); g.fill();
+      D.limb(g, a.el.x, a.el.y, a.hand.x, a.hand.y, 7, frac >= 1 ? sl : sk);
+      D.limb(g, a.sh.x, a.sh.y, a.el.x, a.el.y, 8, sl);
+      g.fillStyle = sk; g.beginPath(); g.arc(a.hand.x + 1.5, a.hand.y + 1, 4, 0, Math.PI * 2); g.fill();
     };
-    upArm(-5, true);
+    arm(P.arms[0], true);
     // ноги (от носков к тазу)
-    var ankle = { x: pv.x + dir.x * 11, y: pv.y + dir.y * 11 - 1 };
-    D.limb(g, pv.x, pv.y, ankle.x, ankle.y, 9, shade(L.shoesColor, 0));
+    var ankle = { x: pv.x + dir.x * 11, y: pv.y + dir.y * 11 };
+    D.limb(g, pv.x, pv.y, ankle.x, ankle.y, 9, L.shoesColor);
     if (L.shoes === 'boots') D.limb(g, ankle.x, ankle.y, ankle.x + dir.x * 8, ankle.y + dir.y * 8, 9, shade(L.shoesColor, -.1));
-    g.fillStyle = L.shoes === 'canvas' || L.shoes === 'sneakers' ? '#e8e6dc' : shade(L.shoesColor, -.4); g.fillRect(Math.round(pv.x - 5), Math.round(gy - 1), 11, 2); // подошва на полу
+    g.fillStyle = L.shoes === 'canvas' || L.shoes === 'sneakers' ? '#e8e6dc' : shade(L.shoesColor, -.4); g.fillRect(Math.round(pv.x - 5), Math.round(gy - 1), 11, 2);
     if (L.shoes === 'sandals') D.limb(g, ankle.x, ankle.y, ankle.x + dir.x * 3, ankle.y + dir.y * 3, 7, skin);
-    var legStart = { x: pv.x + dir.x * 17, y: pv.y + dir.y * 17 - 1 };
+    var legStart = { x: pv.x + dir.x * 17, y: pv.y + dir.y * 17 };
     if (L.bottom === 'shorts') { var mid = { x: lerp(legStart.x, hip.x, .45), y: lerp(legStart.y, hip.y, .45) }; D.limb(g, legStart.x, legStart.y, mid.x, mid.y, 8, skin); D.limb(g, mid.x, mid.y, hip.x, hip.y, 11, pc); }
     else { D.limb(g, legStart.x, legStart.y, hip.x, hip.y, 10, pc); if (L.bottom === 'sport') D.limb(g, legStart.x, legStart.y - 4, hip.x, hip.y - 4, 1.6, '#e8e6dc'); }
-    // торс
-    if (L.bag) D.limb(g, sh.x - dir.x * 4 - dir.y * 9, sh.y - dir.y * 4 + dir.x * -9 + 1, hip.x - dir.y * 9, hip.y + dir.x * -9 + 1, 8, '#b58b57');
-    D.limb(g, hip.x, hip.y, sh.x - dir.x * 2, sh.y - dir.y * 2 + 1, 13, shade(tcol, -.25));
-    D.limb(g, hip.x + dir.x, hip.y + dir.y, sh.x - dir.x * 2, sh.y - dir.y * 2 + 1, 11, tcol);
-    D.limb(g, hip.x - dir.x * 4, hip.y - dir.y * 4 + 0, hip.x + dir.x * 4, hip.y + dir.y * 4, 12, pc);   // пояс
-    if (L.top === 'sweater') { D.limb(g, lerp(hip.x, sh.x, .35), lerp(hip.y, sh.y, .35) - 1, lerp(hip.x, sh.x, .35) + 1, lerp(hip.y, sh.y, .35) - 1, 12, shade(tcol, .28)); }
-    if (L.top === 'hoodie') D.limb(g, sh.x - dir.x * 7, sh.y - dir.y * 7 - 5, sh.x - dir.x * 1, sh.y - dir.y * 1 - 6, 6, shade(tcol, -.2));
-    upArm(0, false);
-    // голова (смотрит вперёд-вниз)
-    var ha = th + 0.55, head = { x: sh.x + Math.cos(ha) * 17, y: sh.y - Math.sin(ha) * 17 + 2 };
-    D.limb(g, sh.x, sh.y, head.x - 2, head.y + 4, 6, L.skinDark);
-    headSide(g, head.x, head.y, L);
+    // торс: рюкзак на спине (перпендикулярно линии тела), затем футболка и пояс
+    var nx = -dir.y, ny = dir.x;                        // нормаль «вверх» от линии тела
+    if (L.bag) D.limb(g, lerp(hip.x, sh.x, .15) + nx * 8, lerp(hip.y, sh.y, .15) - ny * 8, lerp(hip.x, sh.x, .9) + nx * 8, lerp(hip.y, sh.y, .9) - ny * 8, 8, '#b58b57');
+    D.limb(g, hip.x, hip.y, sh.x - dir.x * 2, sh.y - dir.y * 2, 13, shade(tcol, -.25));
+    D.limb(g, hip.x + dir.x, hip.y + dir.y, sh.x - dir.x * 2, sh.y - dir.y * 2, 11, tcol);
+    D.limb(g, hip.x - dir.x * 4, hip.y - dir.y * 4, hip.x + dir.x * 4, hip.y + dir.y * 4, 12, pc);
+    if (L.top === 'sweater') { var sx = lerp(hip.x, sh.x, .4), sy2 = lerp(hip.y, sh.y, .4); D.limb(g, sx, sy2, sx + dir.x, sy2 + dir.y, 12, shade(tcol, .28)); }
+    if (L.top === 'hoodie') D.limb(g, sh.x - dir.x * 8, sh.y - dir.y * 8 - 5, sh.x - dir.x * 2, sh.y - dir.y * 2 - 6, 6, shade(tcol, -.2));
+    arm(P.arms[1], false);
+    g.fillStyle = tcol; g.beginPath(); g.arc(sh.x, sh.y + 2, 4.5, 0, Math.PI * 2); g.fill();      // плечевой сустав
+    // шея и голова (в продолжении линии тела, взгляд вниз-вперёд)
+    D.limb(g, sh.x, sh.y, P.head.x - 2, P.head.y + 3, 6, L.skinDark);
+    headSide(g, P.head.x, P.head.y, L);
   }
 
   function headSide(g, hx, hy, L) {
@@ -251,5 +276,5 @@
     return U.smooth((1 - u) / 0.44);
   }
 
-  RTF.Character = { look: look, npcLook: npcLook, sprite: sprite, drawPullup: drawPullup, drawPushup: drawPushup, repCurve: repCurve };
+  RTF.Character = { look: look, npcLook: npcLook, sprite: sprite, drawPullup: drawPullup, drawPushup: drawPushup, pullupPose: pullupPose, pushupPose: pushupPose, PU: PU, PS: PS, repCurve: repCurve };
 })();

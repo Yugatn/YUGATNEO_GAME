@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Быстрый счёт — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Время: <b id="time">60</b> с</span><span class="stat">Верно: <b id="ok">0</b></span><span class="stat">Ошибки: <b id="bad">0</b></span><span class="stat">Уровень: <b id="lvl">1</b></span></div>
+<div id="q" class="bigpad field" style="min-height:130px;font-size:clamp(34px,10vw,64px);background:#0a140f">?</div>
+<form id="f" class="row center" style="margin-top:12px"><input id="ans" type="number" inputmode="numeric" autocomplete="off" style="font-size:24px;width:160px;padding:8px;background:#0a140f;color:#edf6ef;border:1px solid #38674a;border-radius:8px;text-align:center" disabled><button class="btn primary" id="go" type="submit" disabled>Ответить</button></form>
+<div class="msg" id="msg">Нажми «Начать». Ответ вводи цифрами и нажимай Enter.</div>
+<button class="btn primary" id="start">Начать</button>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+
+MG.init('math');
+var ok=0,bad=0,left=60,run=false,iv=0,cur=0;
+function gen(){ var L=Math.min(6,1+Math.floor(ok/4)), a,b,t=MG.rnd(L>=3?4:3);
+  if(t===0){ a=5+MG.rnd(10*L); b=5+MG.rnd(10*L); cur=a+b; return a+' + '+b; }
+  if(t===1){ a=10+MG.rnd(10*L); b=1+MG.rnd(a-1); cur=a-b; return a+' − '+b; }
+  if(t===2){ a=2+MG.rnd(Math.min(12,3+L*2)); b=2+MG.rnd(Math.min(12,3+L*2)); cur=a*b; return a+' × '+b; }
+  b=2+MG.rnd(8); cur=2+MG.rnd(5+L*2); a=cur*b; return a+' ÷ '+b; }
+function next(){ MG.$('q').textContent=gen()+' = ?'; MG.$('lvl').textContent=Math.min(6,1+Math.floor(ok/4)); var i=MG.$('ans'); i.value=''; i.focus(); }
+function start(){ ok=0;bad=0;left=60;run=true; ['ok','bad'].forEach(function(k){MG.$(k).textContent=0}); MG.$('time').textContent=60; MG.$('ans').disabled=false; MG.$('go').disabled=false; MG.$('start').disabled=true; MG.$('msg').textContent=''; next();
+  iv=setInterval(function(){ left--; MG.$('time').textContent=left; if(left<=0) end(); },1000); }
+function end(){ clearInterval(iv); run=false; MG.$('ans').disabled=true; MG.$('go').disabled=true; MG.$('start').disabled=false; var stars=ok>=15?3:ok>=10?2:ok>=5?1:0;
+  MG.finish({stars:stars,best:ok+' верно',headline:stars?'Хороший счёт':'Ещё чуть-чуть',lines:['Решено верно: <b>'+ok+'</b>, ошибок: '+bad+'.','Счёт в уме тренирует рабочую память и скорость мышления. Помогает разбивать числа: 7 × 8 = 7 × 10 − 7 × 2.'],again:start}); }
+MG.$('f').onsubmit=function(e){ e.preventDefault(); if(!run) return; var v=MG.$('ans').value; if(v==='') return; if(+v===cur){ ok++; MG.$('ok').textContent=ok; MG.$('msg').textContent='Верно!'; MG.$('msg').className='msg'; } else { bad++; MG.$('bad').textContent=bad; MG.$('msg').textContent='Было: '+cur; MG.$('msg').className='msg bad'; } next(); };
+MG.$('start').onclick=start;
+
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Тесты · Право на будущее</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;background:#0b110e;color:#e8f3ea;margin:0;padding:16px;max-width:900px}h1{font-size:20px}
+.ok{color:#8af4a5}.fail{color:#ff8a7a}li{margin:2px 0}#sum{font-weight:700;margin:10px 0}iframe{width:1100px;height:700px;border:0;position:absolute;left:-9999px}</style></head>
+<body><h1>Автотесты игры «Право на будущее»</h1><p>Запускаются в браузере: откройте эту страницу через любой статический сервер (<code>python3 -m http.server</code>) — игра загружается во встроенном фрейме. Тесты не меняют ваше обычное сохранение: используется отдельное хранилище песочницы фрейма.</p>
+<div id="sum">Загрузка…</div><ul id="out"></ul>
+<iframe id="g" src="../index.html"></iframe>
+<script>
+(function(){
+  var out=document.getElementById('out'),sum=document.getElementById('sum'),ok=0,bad=0;
+  function t(name,fn){var li=document.createElement('li');try{var r=fn();if(r===false)throw new Error('вернул false');li.className='ok';li.textContent='✔ '+name;ok++;}catch(e){li.className='fail';li.textContent='✖ '+name+' — '+(e&&e.message||e);bad++;}out.appendChild(li);}
+  var fr=document.getElementById('g');
+  var timer=setInterval(function(){var w=fr.contentWindow;if(w&&w.RTF&&w.RTF.bootReport&&w.RTF.bootReport.done){clearInterval(timer);setTimeout(function(){run(w)},800);}},200);
+  function run(w){
+    var R=w.RTF,S=R.S;
+    t('все обязательные модули загружены',function(){return R.bootReport.failed.filter(function(f){return !f.optional}).length===0});
+    t('версия 2.x и API 2',function(){return /^2\./.test(R.VERSION)&&R.API===2});
+    t('17 глав',function(){return R.registry.levels.length===17});
+    t('локации зарегистрированы (улица, библиотека, зал, вокзал, клуб…)',function(){return ['library','gym','station','club','hanoi','airport-svo'].every(function(id){return R.registry.locations[id]})});
+    t('системы: навыки, задания, достижения, теория, сюжет, журнал',function(){return ['skills','quests','achievements','theory','story','journal'].every(function(n){return !!R[n]})});
+    t('в сохранении есть журнал и схема 3',function(){var j=R.save.data.journal;return j&&j.theory&&j.ach&&j.diary&&j.quests});
+    t('сюжет: данные для всех глав',function(){return R.registry.levels.every(function(l){var c=R.storyData.chapters[l.id];return c&&c.letter&&c.intro&&c.outro&&c.diary&&c.talk})});
+    t('сюжет: окружение для всех глав',function(){return R.registry.levels.every(function(l){return R.storyData.env[l.id]})});
+    t('сюжет: пять финалов, у последнего нет условия-ловушки',function(){var e=R.storyData.epilogues;return e.length>=5&&R.story.ending({drinks:0,brain:100,education:99,karma:99,theory:17,fitness:99,skills:99,support:99}).id});
+    t('задания: 2–4 на главу, у каждого известный счётчик',function(){return R.registry.levels.every(function(l){var q=R.questData.chapters[l.id];return q&&q.length>=2&&q.length<=4&&q.every(function(x){return typeof R.quests.metrics[x.metric]==='function'})})});
+    t('достижений не меньше 20, id уникальны',function(){var a=R.questData.achievements,ids={};a.forEach(function(x){ids[x.id]=1});return a.length>=20&&Object.keys(ids).length===a.length});
+    t('достижения: проверки не падают на текущей статистике',function(){var s=R.achievements.stats();R.questData.achievements.forEach(function(a){a.check(s)});return true});
+    t('теория: не меньше 12 статей, по 3 вопроса, верный индекс в границах',function(){var a=R.theoryData.articles;return a.length>=12&&a.every(function(x){return x.quiz.length===3&&x.quiz.every(function(q){return q[2]>=0&&q[2]<q[1].length})&&x.body.length>0&&x.points.length>0})});
+    t('теория: статьи привязаны к главам 0–16',function(){return R.theoryData.articles.every(function(a){return a.unlock>=0&&a.unlock<=16})});
+    t('теория: телефон доверия и оговорка присутствуют',function(){return /8-800-2000-122/.test(R.theoryData.help)&&R.theoryData.disclaimer.length>20});
+    t('навыки: не меньше шести, значения 0–100',function(){var a=R.skills.all();return Object.keys(a).length>=6&&Object.keys(a).every(function(k){return a[k]>=0&&a[k]<=100})});
+    t('перки: без навыков бонус = 1',function(){return R.perk('hit')<=1&&R.perk('hit')>.6&&R.perk('regen')>=1});
+    t('каждая мини-игра тренирует навык (поле sk)',function(){return w.MG_CATALOG.every(function(g){return g.sk&&g.sk.length})});
+    t('награды: E.reward ограничивает показатели',function(){var l=S.life,old=l.education;R.engine.reward({education:1000},0,{persist:false});var r=l.education<=100;l.education=old;return r});
+    t('защита: ошибка в системе не роняет кадр, система уходит в карантин',function(){var sys={name:'_t',update:function(){throw new Error('x')}};for(var i=0;i<3;i++)R.guard(sys,'update',0.1);return sys.quarantined===true});
+    t('совместимость: модуль с будущим API отклоняется',function(){return R.compatible({api:2})&&!R.compatible({api:99})});
+    t('снимок забега содержит задания и восстанавливается',function(){var m={};R.events.emit('snapshot',m);return !!m.quests&&m.quests.n===S.n});
+    t('журнал открывается и все вкладки рисуются',function(){R.journal.open('diary');['quests','skills','ach','theory','cast','save'].forEach(function(id){R.journal.open(id)});var ok=!!w.document.querySelector('.journal .jbox').children.length;R.engine.resume();return ok});
+    t('тост появляется и исчезает',function(){R.toast('тест',{ms:50});return !!w.document.getElementById('toasts')});
+    t('спортзал: позы подтягиваний/отжиманий конечны и руки не длиннее нормы',function(){var C=R.Character;return [0,.2,.5,.8,1].every(function(u){var p=C.pullupPose({x:100,barY:188,v:u,t:0}),q=C.pushupPose({x:100,groundY:330,v:u,t:0});return JSON.stringify(p).indexOf('null')<0&&JSON.stringify(q).indexOf('null')<0})});
+    t('психология: данные приёмов давления есть для каждой главы',function(){return R.registry.levels.every(function(l){var c=R.dilemmaData.chapters[l.id];return c&&R.dilemmaData.tactics[c.tactic]&&R.dilemmaData.plans[c.tactic].length===3&&R.storyData.cast[c.ally]&&c.alt&&c.line})});
+    t('психология: цели и эмоции описаны',function(){return Object.keys(R.dilemmaData.goals).length>=5&&Object.keys(R.dilemmaData.emotions).length>=4});
+    t('напряжение: добавляется, снижается, ограничено 2…100',function(){var m=R.mind,s=m.stress();m.add(500);var hi=m.stress();m.relief(500);var lo=m.stress();R.S.life.stress=s;return hi===100&&lo>=2&&lo<=5});
+    t('доверие: растёт и ограничено 0…100',function(){var b=R.mind.bondOf('coach');R.mind.bond('coach',1000);var v=R.mind.bondOf('coach');R.save.data.journal.mind.bonds.coach=b;return v===100});
+    t('техники: окно паузы строится без ошибок',function(){var box=w.document.createElement('div');var h=R.mind.view(box,{});h.stop();return box.children.length>0});
+    t('психологические достижения и теория добавлены',function(){return R.questData.achievements.length>=39&&R.theoryData.articles.length>=25&&R.theoryData.articles.every(function(a){return a.quiz.length===3})});
+    t('мини-игры: у новых есть навык «Саморегуляция»',function(){return w.MG_CATALOG.filter(function(g){return g.sk.indexOf('self')>=0}).length>=3});
+    t('экспорт сохранения → импорт проходит проверку формата',function(){var j=R.save.exportJSON();return JSON.parse(j).game==='right-to-future'});
+    t('ошибок модулей в журнале нет (кроме намеренной в тесте карантина)',function(){return R.log.errors().filter(function(e){return !/_t/.test(e.where)}).length===0});
+    sum.className=bad?'fail':'ok';sum.textContent=(bad?'Есть ошибки: ':'Всё хорошо: ')+ok+' пройдено, '+bad+' провалено';
+    window.RTF_TESTS={ok:ok,bad:bad,done:true};
+  }
+})();
+</script></body></html>

@@ -91,18 +91,21 @@
   Street.eventDialog = function () {
     if (S.eventSeen) return; S.eventSeen = true; var e = S.level.event; if (!e) { S.choice = 0; return; }
     S.state = 'decision';
-    ui.show(e.title, e.text, [[e.safe, function () { Street.decide(0); }], [e.risky, function () { Street.decide(1); }], [e.support, function () { Street.decide(2); }]]);
+    if (RTF.dilemma && RTF.safe('сцена выбора', function () { return RTF.dilemma.open(e); }, false)) return;   // психологическая сцена выбора (js/systems/dilemma.js)
+    ui.show(e.title, S.level.drinking ? [e.text, '⚠ Справка: алкоголь повреждает кору головного мозга, репродуктивную систему и ДНК. ' + RTF.health.FACTS[1]] : e.text, [[e.safe, function () { Street.decide(0); }], [e.risky, function () { Street.decide(1); }], [e.support, function () { Street.decide(2); }]]);
   };
   Street.decide = function (v) {
     var life = S.life, lv = S.level, reason = ''; S.choice = v;
-    if (v === 1 && lv.drinking) { life.exposures++; life.focus -= 12; life.risk += 14; life.education -= lv.educationStage ? 10 : 3; life.dna -= 10; S.impair = 18; S.stamina = Math.min(S.stamina, 65);
-      reason = 'В рамках игрового сценария употребление алкоголя нанесло ущерб развивающейся коре головного мозга, репродуктивной системе и ДНК. Повторные эпизоды усиливают неблагоприятную траекторию: снижаются внимание и учебные возможности, растёт риск конфликтов. Целостность ДНК в игре не восстанавливается автоматически.'; }
+    if (v === 1 && lv.drinking) { life.exposures++; life.focus -= 12; life.risk += 14; life.education -= lv.educationStage ? 10 : 3; var dmg = RTF.health.applyAlcohol(1);
+      reason = RTF.health.report(dmg).concat('Повторные эпизоды усиливают неблагоприятную траекторию: снижаются внимание и учебные возможности, растёт риск конфликтов.'); }
     else if (v === 1) { life.risk += 8; life.education -= lv.educationStage ? 12 : 3; if (lv.id === 'walk-together') life.conflicts++; reason = 'Выбор осложнил достижение цели. В дальнейшем можно изменить направление.'; }
     else if (v === 2) { life.support += 12; life.risk -= 9; life.focus += 5; if (lv.educationStage) life.education += 8; S.points += 40; reason = 'Поддержка открывает путь к восстановлению и обучению.'; }
-    else { life.focus += 4; life.risk -= 5; if (lv.educationStage) life.education += 10; S.points += 50; reason = 'Ты сохранил возможность продолжить развитие.'; }
+    else { if (lv.drinking) { life.karma += 2; RTF.health.heal(4, 'отказ от алкоголя — выбор в пользу себя.'); } life.focus += 4; life.risk -= 5; if (lv.educationStage) life.education += 10; S.points += 50; reason = 'Ты сохранил возможность продолжить развитие.'; }
     E.limitLife(); if (life.dna <= 0) { E.triggerOrc(); return; }
     if (v === 1) Street.data.enemies.forEach(function (e) { if (!e.done) e.alert = Math.min(55, e.alert + 20); });
-    S.state = 'decision'; ui.hud(); ui.show('Последствия выбора', reason + ' Показатели условные, не медицинский прогноз.', [['Продолжить миссию', E.resume]]);
+    S.state = 'decision'; ui.hud();
+    var extra = RTF.dilemma ? RTF.safe('итог выбора', function () { return RTF.dilemma.after(v); }, []) : [];
+    ui.show('Последствия выбора', [].concat(reason, v === 1 && lv.drinking ? [] : ['Показатели условные, не медицинский прогноз.'], extra), [['Продолжить миссию', function () { if (!RTF.dilemma) { E.resume(); return; } try { RTF.dilemma.followup(v, E.resume); } catch (err) { RTF.log.error('план и цель', err); E.resume(); } }]], { wide: true });
   };
 
   Street.resolve = function (e, peace) {
@@ -151,7 +154,7 @@
     var stealth = held('c') && !p.z, guard = held('k') && !attack && !p.z, run = held('Shift') && !S.conflict && !stealth && !guard && S.stamina > 12;
     var dx = Number(held('ArrowRight')) - Number(held('ArrowLeft')), dy = Number(held('ArrowDown')) - Number(held('ArrowUp')), len = Math.hypot(dx, dy) || 1;
     p.moving = !!(dx || dy); p.pose = p.z > 0 ? 'jump' : attack ? 'attack' : guard ? 'guard' : stealth ? 'stealth' : p.moving ? (run ? 'run' : 'walk') : 'idle';
-    S.stamina = clamp(S.stamina + dt * (run && p.moving ? -22 : guard ? -3 : 17), 0, 100);
+    S.stamina = clamp(S.stamina + dt * (run && p.moving ? -22 : guard ? -3 : 17 * RTF.perk('regen') * (RTF.mind ? RTF.mind.regen() : 1)), 0, 100);
     var speed = attack ? 45 : guard ? 65 : S.conflict ? 85 : stealth ? 78 : run ? 245 : 155, eff = speed * (S.impair > 0 ? .72 : 1);
     moveStreet(dx / len * eff * dt, dy / len * eff * .65 * dt); if (dx && !attack) p.dir = Math.sign(dx);
     S.anim += dt * (p.pose === 'run' ? 13 : p.pose === 'stealth' ? 5 : p.moving ? 8 : 2);
@@ -173,7 +176,7 @@
           attack = .27; cool = .44; p.pose = 'attack'; p.dir = Math.sign(e.x - p.x) || p.dir;
           if (dd < 65) { e.hp--; e.flash = .25; e.cd = Math.max(e.cd, .45); combo = Math.min(3, combo + 1); comboTimer = 1.3; S.shake = .11; e.x = clamp(e.x + Math.sign(e.x - p.x || 1) * 19, 24, d.world - 20); if (e.hp <= 0) { Street.resolve(e, false); return; } }
         }
-        if (dd < 48 && e.cd <= 0) { p.hp = clamp(p.hp - (guard ? 2 : 10), 0, 100); p.flash = .25; S.shake = .12; e.cd = 1.05; }
+        if (dd < 48 && e.cd <= 0) { p.hp = clamp(p.hp - (guard ? 2 : 10) * RTF.perk('hit'), 0, 100); p.flash = .25; S.shake = .12; e.cd = 1.05; }
       }
     });
     d.books.forEach(function (b) { if (!b.taken && dist(p, b) < 30) { b.taken = true; S.points += 25; ui.msg('Книга найдена: +25 очков развития.'); } });
@@ -216,22 +219,27 @@
   Street.draw = function (g) {
     var d = Street.data, lv = S.level, cam = S.cam, world = d.world, theme = reg.themes[lv.theme] || reg.themes.default || {}, p = S.p, t = S.t;
     D.g = g; g.save(); if (S.shake) g.translate(Math.sin(t * 90) * 2, 0);
-    R(-4, -4, W + 8, H + 8, theme.bg || '#35444b'); R(0, 0, W, 35, theme.sky || '#455761');
+    R(-4, -4, W + 8, H + 8, theme.bg || '#35444b');
+    if (RTF.fx && RTF.fx.sky) RTF.fx.sky(g, lv, cam, t); else R(0, 0, W, 35, theme.sky || '#455761');
     for (var j = 0; j < Math.ceil(world / 130); j++) {
       var x = j * 130 - cam * .75, h = 105 + (j % 3) * 21; R(x, 188 - h, 118, h, ['#626964', '#545c60', '#777263'][j % 3]);
-      for (var a = 0; a < 4; a++) for (var b = 0; b < 3; b++) R(x + 10 + a * 27, 195 - h + b * 26, 13, 17, (a + b + j) % 5 === 0 ? '#d8bb79' : '#303d42'); R(x - 3, 185, 123, 5, '#424a46');
+      for (var a = 0; a < 4; a++) for (var b = 0; b < 3; b++) R(x + 10 + a * 27, 195 - h + b * 26, 13, 17, (RTF.fx && RTF.fx.lit ? RTF.fx.lit(a, b, j) : (a + b + j) % 5 === 0) ? '#d8bb79' : '#303d42'); R(x - 3, 185, 123, 5, '#424a46');
     }
     if (theme.backdrop) theme.backdrop(g, cam);
     R(0, 190, W, 24, theme.sidewalk || '#8d8d80'); R(0, 214, W, 186, '#454b4b');
+    if (RTF.fx && RTF.fx.ground) RTF.fx.ground(g, cam, world, lv);
     for (j = 0; j < world / 65; j++) R(j * 65 - cam, 383, 38, 2, '#888d83');
     for (j = 0; j < world / 260; j++) { var lx = 95 + j * 260 - cam; R(lx, 189, 4, 30, '#38413b'); R(lx - 9, 187, 21, 4, '#273a32'); }
     d.places.forEach(function (q) {
       if (!q.building) return; var x = q.x - cam; if (x < -120 || x > W + 120) return;
+      if (RTF.fx && RTF.fx.building) { RTF.fx.building(g, x, q, false); return; }
       R(x - 48, 137, 96, 77, q.color || '#5b655e'); R(x - 18, 174, 36, 40, '#263d33'); R(x - 48, 143, 96, 17, '#26382e');
       D.txt(q.label, x, 155, '#b9e5bc', q.label.length > 12 ? 9 : 10, 'center'); R(x - 13, 219, 26, 4, '#96d7a3');
     });
-    var goal = world - 85 - cam; R(goal - 48, 135, 92, 78, theme.goal || '#596f60'); R(goal - 24, 170, 48, 43, '#285d41'); R(goal - 42, 143, 80, 20, '#17271e');
-    D.txt(lv.goalLabel ? lv.goalLabel() : lv.goal, goal, 156, '#a0f4b0', 9, 'center');
+    var goal = world - 85 - cam;
+    if (RTF.fx && RTF.fx.building) RTF.fx.building(g, goal, { label: lv.goalLabel ? lv.goalLabel() : lv.goal, color: theme.goal || '#596f60' }, true);
+    else { R(goal - 48, 135, 92, 78, theme.goal || '#596f60'); R(goal - 24, 170, 48, 43, '#285d41'); R(goal - 42, 143, 80, 20, '#17271e');
+      D.txt(lv.goalLabel ? lv.goalLabel() : lv.goal, goal, 156, '#a0f4b0', 9, 'center'); }
     g.strokeStyle = '#87e5a2'; g.lineWidth = 2; g.strokeRect(goal - 30, 218, 60, 158); D.txt('→', goal - 8, 245, '#a0f4b0', 22);
     d.books.forEach(function (bk) { if (!bk.taken) { var x = bk.x - cam; R(x - 9, bk.y - 12, 18, 12, '#b9d67c'); R(x - 1, bk.y - 12, 2, 12, '#3b6d46'); } });
     d.enemies.forEach(function (e) {

@@ -71,7 +71,7 @@
       objs.forEach(function (o) {
         var sx = o.x - cam; if (sx < -130 || sx > W + 130) return;
         var c = Object.assign({}, o, { x: sx }); RTF.props.draw(g, c, ctx);
-        if (o.label && !o.hideLabel) D.txt(o.label, sx, o.labelY || 239, '#f1ebd2', 12, 'center');
+        if (o.label && !o.hideLabel && !(S.training && S.training.obj && S.training.obj.id === o.id)) D.txt(o.label, sx, o.labelY || 239, '#f1ebd2', 12, 'center');
       });
       if (S.training) RTF.training.draw(g);
       else RTF.Character.sprite(g, { x: S.p.x - cam, y: S.p.y, dir: S.p.dir, scale: 1.12 + Math.min(S.level.age - 12, 20) * .014, pose: S.p.pose, frame: S.anim, z: S.p.z, moving: S.p.moving, look: RTF.heroLook() });

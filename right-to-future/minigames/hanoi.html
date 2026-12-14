@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ханойская башня — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Дисков: <span id="ncs"></span></span><span class="stat">Ходы: <b id="moves">0</b></span><span class="stat">Минимум: <b id="opt">7</b></span></div>
+<div id="pegs" class="field"></div>
+<div class="msg" id="msg">Нажми на стержень-источник, затем на стержень-цель (клавиши 1, 2, 3).</div>
+<button class="btn" id="reset">Заново</button>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+
+MG.init('hanoi');
+var n=4, pegs=[[],[],[]], sel=-1, moves=0, over=false, box=MG.$('pegs'), cols=[];
+box.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:10px auto';
+var ns=MG.$('ncs'); [3,4,5].forEach(function(k){ var b=document.createElement('button'); b.className='btn'; b.textContent=k; b.style.margin='0 3px'; b.onclick=function(){ n=k; build(); }; b.dataset.k=k; ns.appendChild(b); });
+for(var i=0;i<3;i++){ (function(i){ var c=document.createElement('div'); c.style.cssText='position:relative;height:250px;border:2px solid #38674a;border-radius:10px;background:#0a140f;cursor:pointer;display:flex;flex-direction:column-reverse;align-items:center;padding:8px 0 6px;gap:3px'; c.onclick=function(){ pick(i); }; var pole=document.createElement('div'); pole.style.cssText='position:absolute;left:50%;bottom:6px;top:20px;width:8px;margin-left:-4px;background:#566b5d;border-radius:4px;z-index:0'; c.appendChild(pole); var l=document.createElement('div'); l.textContent=i+1; l.style.cssText='position:absolute;top:2px;left:8px;color:#7c9084;font-size:12px'; c.appendChild(l); box.appendChild(c); cols.push(c); })(i); }
+function build(){ pegs=[[],[],[]]; for(var d=n;d>=1;d--) pegs[0].push(d); sel=-1; moves=0; over=false; MG.$('opt').textContent=Math.pow(2,n)-1; MG.$('moves').textContent=0; MG.$('msg').textContent='Нажми на стержень-источник, затем на стержень-цель (клавиши 1, 2, 3).'; MG.$('msg').className='msg';
+  Array.prototype.forEach.call(ns.children,function(b){ b.classList.toggle('on',+b.dataset.k===n); }); draw(); }
+var COLS=['#e0674f','#e8b24a','#8af4a5','#4f9dff','#b07cff'];
+function draw(){ cols.forEach(function(c,i){ Array.prototype.slice.call(c.querySelectorAll('.disc')).forEach(function(x){x.remove();}); c.style.borderColor=sel===i?'#8af4a5':'#38674a';
+  pegs[i].forEach(function(d,k){ var e=document.createElement('div'); e.className='disc'; var top=k===pegs[i].length-1&&sel===i; e.style.cssText='position:relative;z-index:1;height:26px;border-radius:13px;width:'+(34+d*17)+'%;background:'+COLS[d-1]+';border:2px solid #0008;color:#10211a;font-weight:700;text-align:center;line-height:22px;'+(top?'transform:translateY(-10px);box-shadow:0 0 12px #8af4a5':''); e.textContent=d; c.appendChild(e); }); }); }
+function pick(i){ if(over) return; var m=MG.$('msg'); m.className='msg';
+  if(sel<0){ if(!pegs[i].length){ m.textContent='На этом стержне нет дисков.'; m.className='msg bad'; return; } sel=i; draw(); return; }
+  if(sel===i){ sel=-1; draw(); return; }
+  var d=pegs[sel][pegs[sel].length-1], t=pegs[i][pegs[i].length-1];
+  if(t&&t<d){ m.textContent='Нельзя класть больший диск на меньший.'; m.className='msg bad'; sel=-1; draw(); return; }
+  pegs[sel].pop(); pegs[i].push(d); sel=-1; moves++; MG.$('moves').textContent=moves; m.textContent=''; draw();
+  if(pegs[2].length===n){ over=true; win(); } }
+function win(){ var opt=Math.pow(2,n)-1, rate=moves<=opt?3:moves<=Math.ceil(opt*1.5)?2:1, cap=n-2, stars=Math.min(cap,rate);
+  MG.finish({stars:stars,best:moves+' ходов ('+n+' диска)',headline:'Башня перенесена!',lines:['Ходов: <b>'+moves+'</b>, минимум для '+n+' дисков: '+opt+'.', cap<3?'Звёзды зависят от размера башни: 3 звезды дают только 5 дисков (3 диска — до 1 звезды, 4 диска — до 2).':'Отлично: ты планировал ходы наперёд.'],again:build}); }
+document.addEventListener('keydown',function(e){ if(e.key>='1'&&e.key<='3') pick(+e.key-1); });
+MG.$('reset').onclick=build; build();
+
+</script>
+</body>
+</html>

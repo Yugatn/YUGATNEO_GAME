@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Поверни в уме — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Задание: <b id="n">1</b>/10</span><span class="stat">Верно: <b id="ok">0</b></span></div>
+<div class="card"><div class="row center" style="gap:24px;align-items:flex-start"><div style="text-align:center"><div style="color:#a8b6ae;font-size:13px;margin-bottom:4px">Эта фигура</div><div id="target"></div></div><div style="text-align:center"><div style="color:#a8b6ae;font-size:13px;margin-bottom:4px">Какой вариант — та же фигура, повёрнутая?</div><div id="opts" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div></div></div></div>
+<div class="msg" id="msg">Повороты можно делать только на плоскости. Зеркальное отражение — другая фигура.</div>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+
+MG.init('rotation');
+var ROUNDS=10, round=0, ok=0, locked=false;
+function norm(c){ var mr=Math.min.apply(null,c.map(function(x){return x[0]})), mc=Math.min.apply(null,c.map(function(x){return x[1]})); return c.map(function(x){return [x[0]-mr,x[1]-mc]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]}); }
+function key(c){ return norm(c).map(function(x){return x.join(',')}).join(';'); }
+function rot(c){ return norm(c.map(function(x){return [x[1],-x[0]]})); }
+function mir(c){ return norm(c.map(function(x){return [x[0],-x[1]]})); }
+function rots(c){ var r=[norm(c)]; for(var i=0;i<3;i++) r.push(rot(r[i])); return r; }
+function canon(c){ return rots(c).map(key).sort()[0]; }
+function connected(c){ var set={}; c.forEach(function(x){set[x.join(',')]=1}); var seen={}, st=[c[0]]; seen[c[0].join(',')]=1; var cnt=1; while(st.length){ var p=st.pop(); [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var q=[p[0]+d[0],p[1]+d[1]], k=q.join(','); if(set[k]&&!seen[k]){ seen[k]=1; cnt++; st.push(q); } }); } return cnt===c.length; }
+function inBox(c){ var n=norm(c); return n.every(function(x){return x[0]<4&&x[1]<4}); }
+function randShape(){ for(;;){ var cells=[[MG.rnd(4),MG.rnd(4)]], set={}; set[cells[0].join(',')]=1; var guard=0;
+  while(cells.length<6&&guard++<80){ var p=MG.pick(cells), d=MG.pick([[1,0],[-1,0],[0,1],[0,-1]]), q=[p[0]+d[0],p[1]+d[1]], k=q.join(','); if(q[0]<0||q[1]<0||q[0]>3||q[1]>3||set[k]) continue; set[k]=1; cells.push(q); }
+  if(cells.length<6) continue; var c=norm(cells); if(!inBox(c)) continue; if(rots(c).map(key).indexOf(key(mir(c)))>=0) continue; return c; } }
+function mutate(c){ for(var t=0;t<60;t++){ var i=MG.rnd(c.length), rest=c.filter(function(_,j){return j!==i}); if(!connected(rest)) continue; var p=MG.pick(rest), d=MG.pick([[1,0],[-1,0],[0,1],[0,-1]]), q=[p[0]+d[0],p[1]+d[1]]; if(rest.some(function(x){return x[0]===q[0]&&x[1]===q[1]})) continue; var m=rest.concat([q]); if(!connected(m)||!inBox(m)) continue; m=norm(m); if(key(m)===key(norm(c))) continue; return m; } return null; }
+function spin(c){ var k=MG.rnd(4); for(var i=0;i<k;i++) c=rot(c); return c; }
+function draw(el,c,sz){ el.innerHTML=''; el.style.cssText='display:grid;grid-template-columns:repeat(4,'+sz+'px);gap:2px;background:#0a140f;padding:6px;border-radius:8px;border:2px solid #38674a;margin:auto'; var set={}; norm(c).forEach(function(x){set[x.join(',')]=1}); for(var r=0;r<4;r++) for(var q=0;q<4;q++){ var d=document.createElement('div'); d.style.cssText='width:'+sz+'px;height:'+sz+'px;border-radius:3px;background:'+(set[r+','+q]?'#8af4a5':'#14241b'); el.appendChild(d); } }
+function newRound(){ locked=false; MG.$('n').textContent=round+1; MG.$('msg').textContent='Выбери вариант.'; MG.$('msg').className='msg';
+  var tgt, correct, opts;
+  for(var tries=0;tries<50;tries++){ tgt=randShape(); var cr=spin(tgt); if(key(cr)===key(norm(tgt))) cr=rot(cr); correct=cr; var wrong=[spin(mir(tgt))]; var m1=mutate(tgt), m2=mutate(tgt); if(m1) wrong.push(spin(m1)); if(m2) wrong.push(spin(m2));
+    var cs={}; cs[canon(tgt)]=1; var uniq=[]; wrong.forEach(function(w){ var k=canon(w); if(!cs[k]){ cs[k]=1; uniq.push(w); } }); if(uniq.length>=3){ opts=[{c:correct,ok:true}].concat(uniq.slice(0,3).map(function(w){return {c:w,ok:false}})); break; } }
+  opts=MG.shuffle(opts); draw(MG.$('target'),tgt,30); var box=MG.$('opts'); box.innerHTML='';
+  opts.forEach(function(o){ var b=document.createElement('button'); b.className='btn'; b.style.padding='6px'; var g=document.createElement('div'); draw(g,o.c,22); b.appendChild(g); b.onclick=function(){ choose(o,b); }; o.btn=b; box.appendChild(b); }); box.__opts=opts; }
+function choose(o,b){ if(locked) return; locked=true; if(o.ok){ ok++; MG.$('ok').textContent=ok; b.style.background='#2a5a3a'; MG.$('msg').textContent='Верно!'; } else { b.style.background='#7a2f2f'; MG.$('opts').__opts.forEach(function(x){ if(x.ok) x.btn.style.background='#2a5a3a'; }); MG.$('msg').textContent='Нет: правильный вариант подсвечен. Остальные — зеркальные или изменённые.'; MG.$('msg').className='msg bad'; }
+  setTimeout(function(){ round++; if(round>=ROUNDS) end(); else newRound(); },o.ok?650:1500); }
+function end(){ var stars=ok>=9?3:ok>=7?2:ok>=5?1:0; MG.finish({stars:stars,best:ok+'/'+ROUNDS,headline:stars?'Воображение работает':'Пробуй ещё',lines:['Верных ответов: <b>'+ok+'</b> из '+ROUNDS+'.','Пространственное воображение нужно инженерам, хирургам, архитекторам и водителям. Развивается практикой.'],again:function(){ round=0; ok=0; MG.$('ok').textContent=0; newRound(); }}); }
+newRound();
+
+</script>
+</body>
+</html>

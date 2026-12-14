@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мысли-ловушки — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+.opts{display:grid;gap:8px;margin:8px 0}.opts .btn{text-align:left;font-size:16px;line-height:1.35;padding:10px 14px}.opts .btn.s2{background:#2a5a3a}.opts .btn.s1{background:#4a4a22}.opts .btn.s0{background:#7a2f2f}
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+<div class="row"><span class="stat">Мысль: <b id="n">1</b>/<span id="total">8</span></span><span class="stat">Очки: <b id="pts">0</b></span></div>
+<div class="card fade"><p style="color:#a8b6ae;font-size:14px;margin:0" id="phase"></p><p id="thought" style="font-size:20px;margin:6px 0;font-style:italic"></p></div>
+<div id="answers" class="opts"></div>
+<div id="exp" class="card" hidden></div>
+<div class="row center"><button class="btn primary" id="next" hidden>Дальше</button></div>
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+MG.init('thoughts');
+var TYPES={ cat:['Катастрофизация','преувеличение последствий: «всё пропало»'], mind:['Чтение мыслей','уверенность, что ты знаешь, что думают другие'], all:['Всё или ничего','оценка только чёрное или белое'], lab:['Ярлык','вместо поступка судим всего человека: «я неудачник»'], should:['Долженствование','жёсткие «должен», «обязан»'], gen:['Обобщение','слова «всегда», «никогда» после одного случая'], disc:['Обесценивание плюсов','успехи «не считаются»'], feel:['Эмоции как факты','«я чувствую — значит, так и есть»'] };
+var T=[
+ ['Я завалю экзамен — значит, всё пропало.','cat','Одна оценка — не вся жизнь. Я готовлюсь и могу пересдать.',['Я точно провалюсь, зачем стараться.','Один экзамен важен, но не решает всё. Я подготовлюсь по плану.']],
+ ['Все видят, что я нервничаю, и думают, что я глупый.','mind','Я не знаю, что думают другие. Многие сами волнуются.',['Они наверняка смеются, я это точно знаю.','Я не знаю, что думают другие. Могу спросить или просто продолжить.']],
+ ['Если я не получу пятёрку, то зря учился.','all','Любая оценка показывает, что я уже умею, и что подтянуть.',['Либо пятёрка, либо провал.','Четвёрка — тоже результат; я посмотрю, что ещё подтянуть.']],
+ ['Я не смог подтянуться 5 раз — я слабак.','lab','Я пока не смог 5 раз. Тренировки добавят силы.',['Я слабак — это на всю жизнь.','Пока не получилось. Буду добавлять по одному повторению.']],
+ ['Я обязан быть лучшим во всём, иначе меня не будут уважать.','should','Я хочу стараться, но уважают не только за результат.',['Я должен быть идеальным всегда.','Я хочу расти, но не обязан быть идеальным во всём.']],
+ ['У меня всегда всё валится из рук.','gen','Сегодня не получилось. А вчера получалось.',['Со мной всегда так.','Сегодня вышло плохо, но были случаи, когда получалось.']],
+ ['Пятёрка по физике — просто повезло.','disc','Я готовился, значит, это мой результат.',['Это случайность, не считается.','Я готовился — успех заслуженный.']],
+ ['Мне страшно, значит, случится что-то плохое.','feel','Страх — сигнал, но не прогноз. Проверим факты.',['Мне страшно, значит, опасность точно есть.','Мне страшно — а какие факты говорят о реальной опасности?']],
+ ['Если меня не позвали, значит, я им не нужен.','mind','Не позвали — причин может быть много. Можно спросить.',['Я им никто.','Причин может быть много. Я напишу и спрошу.']],
+ ['Я один раз сорвался — теперь всё бессмысленно.','all','Срыв — это шаг назад, но не конец. Можно продолжать.',['Раз сорвался, то всё зря.','Срыв случился. Что поможет вернуться к плану?']],
+ ['Если я начну разговор, все подумают, что я странный.','cat','Худшее обычно не случается. Начать можно с простого вопроса.',['Я опозорюсь на всю школу.','Скорее всего, будет нормально. Задам простой вопрос.']],
+ ['Я должен всё делать сам, просить помощи стыдно.','should','Просить помощи — взрослый навык. Я выберу, к кому обратиться.',['Просить помощи — слабость.','Просить помощи — нормально. Я спрошу у человека, которому доверяю.']]
+];
+var idx=0,pts=0,order=[],TOTAL=8,MAXP=16,locked=false,q;
+function show(){ q=order[idx]; locked=false; MG.$('n').textContent=idx+1; MG.$('total').textContent=TOTAL; MG.$('thought').textContent='«'+q[0]+'»'; stepA(); }
+function stepA(){ MG.$('phase').textContent='Шаг 1. Какая это «ловушка» мышления?'; MG.$('exp').hidden=true; MG.$('next').hidden=true;
+  var others=MG.shuffle(Object.keys(TYPES).filter(function(k){return k!==q[1]})).slice(0,3), opts=MG.shuffle([q[1]].concat(others)), b=MG.$('answers'); b.innerHTML='';
+  opts.forEach(function(k){ var x=document.createElement('button'); x.className='btn'; x.innerHTML='<b>'+TYPES[k][0]+'</b> — '+TYPES[k][1]; x.onclick=function(){ answerA(k,x); }; b.appendChild(x); }); }
+function answerA(k,btn){ if(locked) return; locked=true; var ok=k===q[1]; if(ok){pts++; MG.$('pts').textContent=pts;} btn.classList.add(ok?'s2':'s0');
+  Array.prototype.forEach.call(MG.$('answers').children,function(x){ x.disabled=true; });
+  var e=MG.$('exp'); e.hidden=false; e.innerHTML='<b>'+(ok?'Верно.':'Не совсем.')+'</b> Это «'+TYPES[q[1]][0]+'»: '+TYPES[q[1]][1]+'.'; var nx=MG.$('next'); nx.hidden=false; nx.textContent='Как переформулировать?'; nx.onclick=stepB; nx.focus(); }
+function stepB(){ locked=false; MG.$('phase').textContent='Шаг 2. Какая мысль честнее и полезнее?'; MG.$('exp').hidden=true; MG.$('next').hidden=true;
+  var opts=MG.shuffle([[q[3][0],0],[q[3][1],1]]), b=MG.$('answers'); b.innerHTML='';
+  opts.forEach(function(o){ var x=document.createElement('button'); x.className='btn'; x.textContent=o[0]; x.onclick=function(){ answerB(o,x); }; b.appendChild(x); }); }
+function answerB(o,btn){ if(locked) return; locked=true; if(o[1]){pts++; MG.$('pts').textContent=pts;} btn.classList.add(o[1]?'s2':'s0');
+  Array.prototype.forEach.call(MG.$('answers').children,function(x){ x.disabled=true; });
+  var e=MG.$('exp'); e.hidden=false; e.innerHTML='<b>'+(o[1]?'Точнее.':'Это та же ловушка.')+'</b> Пример честной мысли: «'+q[2]+'»'; var nx=MG.$('next'); nx.hidden=false; nx.textContent=idx+1>=TOTAL?'Результат':'Следующая мысль'; nx.onclick=function(){ idx++; if(idx>=TOTAL) end(); else show(); }; nx.focus(); }
+function end(){ var stars=pts>=14?3:pts>=11?2:pts>=8?1:0; MG.finish({stars:stars,best:pts+'/'+MAXP,headline:stars?'Мысли под контролем':'Присмотрись внимательнее',lines:['Очки: <b>'+pts+'</b> из '+MAXP+'.','Проверка мысли: <b>какие факты за и против? что сказал бы лучший друг? как сказать честнее?</b>','Это учебный навык, а не диагноз. Если тяжёлые мысли не отпускают, поговори с психологом или врачом.'],again:start}); }
+function start(){ idx=0; pts=0; MG.$('pts').textContent=0; order=MG.shuffle(T).slice(0,TOTAL); show(); }
+start();
+
+</script>
+</body>
+</html>

@@ -11,13 +11,13 @@
 
   var THEMES = [
     { id: 'alcohol', title: 'Реклама алкоголя', text: 'На экране красиво показывают застолье: смех, бокалы, «так отдыхают все». Хочется «просто попробовать».',
-      bad: function (life) { life.exposures++; life.focus -= 8; life.risk += 10; life.dna -= 5; S.impair = 12; S.stamina = Math.min(S.stamina, 70); },
+      bad: function (life) { life.exposures++; life.focus -= 8; life.risk += 10; return RTF.health.report(RTF.health.applyAlcohol(.5)).slice(0, 3); },
       badText: 'В рамках игры такой «эпизод» повышает риск осложнений и снижает целостность ДНК.' },
     { id: 'tobacco', title: 'Реклама сигарет', text: 'Ведущий уверяет, что «одна сигарета — не страшно», а курящие герои выглядят успешными и спокойными.',
-      bad: function (life) { life.risk += 8; life.quality -= 5; life.focus -= 5; S.p.hp = Math.max(1, S.p.hp - 6); S.stamina = Math.min(S.stamina, 60); },
+      bad: function (life) { life.risk += 8; life.quality -= 5; life.focus -= 5; S.p.hp = Math.max(1, S.p.hp - 6); S.stamina = Math.min(S.stamina, 60); RTF.health.harm(5); return ['🧠 Здоровье мозга −5: никотин и бездумное «залипание» у экрана снижают внимание.']; },
       badText: 'Курение в игре снижает здоровье и выносливость, а привычка закрепляется.' },
     { id: 'food', title: 'Реклама вредной еды', text: 'Огромные бургеры, сладкие напитки и чипсы показывают крупным планом: «ешь больше — думай меньше».',
-      bad: function (life) { life.quality -= 4; life.focus -= 4; life.risk += 3; S.stamina = Math.min(S.stamina, 45); },
+      bad: function (life) { life.quality -= 4; life.focus -= 4; life.risk += 3; S.stamina = Math.min(S.stamina, 45); RTF.health.harm(3); return ['🧠 Здоровье мозга −3: сладкое и жирное вместо нормальной еды ухудшает концентрацию.']; },
       badText: 'Переедание вредной еды снижает энергию и концентрацию.' }
   ];
   var tv = {
@@ -39,10 +39,11 @@
       if (!list.length) { tv.exposure = Math.max(0, tv.exposure - 12 * dt); tv.speedMul = 1; tv.refresh(false); return; }
       list.forEach(function (o) { k = Math.max(k, tv.strength(o)); });
       if (S.training) k *= 0.9;
-      if (k > 0) tv.exposure = Math.min(100, tv.exposure + (2 + 9 * k) * dt); else tv.exposure = Math.max(0, tv.exposure - 6 * dt);
+      if (k > 0) tv.exposure = Math.min(100, tv.exposure + (2 + 9 * k) * dt * RTF.perk('tv')); else tv.exposure = Math.max(0, tv.exposure - 6 * dt);
       var e = tv.exposure;
       tv.speedMul = e >= 50 ? .85 : 1;
       if (e >= 50 && k > 0) { a.focus = U.clamp(a.focus - .5 * dt, 0, 100); S.stamina = Math.min(S.stamina, 95); }
+      RTF.health.tvDrain(dt, k, e);
       var save = RTF.save.data;
       if (e >= 20 && !save.flags.tvIntro) { save.flags.tvIntro = true; RTF.save.persist(); tv.intro(); return; }
       if (e >= 100) { tv.episode(); return; }
@@ -57,18 +58,19 @@
     intro: function () {
       S.state = 'activity';
       ui.show('Телевизор включён', ['В этом помещении работает телевизор. В эфире идут деструктивные социальные программы: ток-шоу и реклама, которые подают алкоголь, сигареты и вредную еду как норму жизни.',
-        'Чем ближе ты стоишь и чем дольше смотришь, тем выше шкала «Влияние ТВ»: падают внимание и выносливость, а затем появляется соблазн. Отойди от экрана, переключи канал или выключи телевизор, если это возможно.'], [['Понятно', E.resume]]);
+        'Чем ближе ты стоишь и чем дольше смотришь, тем выше шкала «Влияние ТВ»: падают внимание и выносливость, а затем появляется соблазн. Отойди от экрана, переключи канал или выключи телевизор, если это возможно.',
+        '🧠 Пока ты рядом с таким экраном, снижается индикатор «Здоровье мозга»: хуже внимание и самоконтроль.'], [['Понятно', E.resume]]);
     },
     episode: function () {
       var life = S.life, th = THEMES[(life.tvEpisodes || 0) % THEMES.length], list = tv.list(), near = list.filter(function (o) { return tv.strength(o) > 0; }).sort(function (a, b) { return tv.strength(b) - tv.strength(a); })[0];
       life.tvEpisodes = (life.tvEpisodes || 0) + 1; tv.exposure = 45; S.state = 'decision';
       var st = near && tv.stateOf(near), actions = [['Отвернуться и отойти от экрана', function () { life.focus += 2; life.karma += 1; life.support += 1; E.limitLife(); tv.exposure = 15; var nx = near ? near.x : S.p.x; S.p.x = U.clamp(S.p.x + (S.p.x >= nx ? 1 : -1) * 220, 40, S.loc.width ? S.loc.width - 40 : 920); E.resume(); ui.msg('Ты отошёл от экрана. Влияние ТВ снижается.'); }]];
-      if (near && near.switchable) actions.push(['Выключить телевизор', function () { st.channel = 'off'; life.karma += 2; life.focus += 1; E.limitLife(); tv.exposure = 10; E.resume(); ui.msg('Телевизор выключен. Стало тише и спокойнее.'); }]);
+      if (near && near.switchable) actions.push(['Выключить телевизор', function () { st.channel = 'off'; life.karma += 2; life.focus += 1; E.limitLife(); tv.exposure = 10; E.resume(); RTF.health.heal(3); ui.msg('Телевизор выключен. Стало тише и спокойнее: мозг отдыхает.'); }]);
       else actions.push(['Попросить сделать тише', function () { if (st) st.quieted = true; life.karma += 1; tv.exposure = 25; E.resume(); ui.msg('Громкость уменьшили: зона влияния сократилась.'); }]);
       actions.push(['Поддаться рекламе', function () {
-        th.bad(life); life.quality = life.quality; E.limitLife(); ui.hud();
+        var extra = th.bad(life) || []; E.limitLife(); ui.hud();
         if (life.dna <= 0) { E.triggerOrc(); return; }
-        S.state = 'decision'; ui.show('Последствия', th.badText + ' Показатели условные, не медицинский прогноз.', [['Продолжить', E.resume]]);
+        S.state = 'decision'; ui.show('Последствия', [th.badText].concat(extra, ['Показатели условные, не медицинский прогноз.']), [['Продолжить', E.resume]]);
       }]);
       RTF.input.clearAll();
       ui.show(th.title, [th.text, 'Это деструктивная социальная программа: она нормализует вредные привычки. Как поступишь?'], actions);
@@ -85,7 +87,7 @@
       ui.show('Телевизор · ' + ({ ads: 'развлекательный канал', news: 'новости', edu: 'учебный канал', off: 'выключен' })[st.channel], [explain, 'Что включить?'], [
         ['Вечерние новости', set('news', function () { tv.news(); })],
         ['Учебный канал / фильм', set('edu', function () { E.once('film', function () { life.focus += 2; S.points += 15; }); S.state = 'activity'; ui.show('Кино', 'История о дружбе, выборе и ответственности. Как поступил бы ты?', [['Вернуться в комнату', E.resume]]); })],
-        ['Развлекательный канал (реклама)', set('ads')], ['Выключить телевизор', function () { st.channel = 'off'; E.once('tv-off', function () { life.karma += 1; S.points += 10; }); E.resume(); ui.msg('Телевизор выключен.'); }], ['Отойти', E.resume]]);
+        ['Развлекательный канал (реклама)', set('ads')], ['Выключить телевизор', function () { st.channel = 'off'; E.once('tv-off', function () { life.karma += 1; S.points += 10; RTF.health.heal(3); }); E.resume(); ui.msg('Телевизор выключен.'); }], ['Отойти', E.resume]]);
     },
     news: function () {
       var pending = S.news.filter(function (a) { return !a.read; }); pending.forEach(function (a) { a.read = true; }); S.state = 'activity';

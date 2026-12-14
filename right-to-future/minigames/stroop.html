@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Цвет слова — Игровой клуб</title>
+<link rel="stylesheet" href="shared/mg.css">
+<style>
+
+</style>
+</head>
+<body>
+<div class="mg-app"><main id="mg">
+
+<div class="row"><span class="stat">Время: <b id="time">30</b> с</span><span class="stat">Верно: <b id="ok">0</b></span><span class="stat">Ошибки: <b id="bad">0</b></span></div>
+<div id="word" class="bigpad field" style="min-height:160px;font-size:clamp(40px,12vw,84px);background:#0a140f"></div>
+<div id="btns" class="row center" style="margin-top:12px"></div>
+<div class="msg" id="msg">Выбери цвет, которым слово написано. Клавиши 1–4 тоже работают.</div>
+<button class="btn primary" id="start">Начать</button>
+
+</main></div>
+<script src="shared/catalog.js"></script>
+<script src="shared/mg.js"></script>
+<script>
+
+MG.init('stroop');
+var C=[['КРАСНЫЙ','#ff5a4f'],['СИНИЙ','#4f9dff'],['ЗЕЛЁНЫЙ','#3ddc6e'],['ЖЁЛТЫЙ','#ffd23f']];
+var ok=0,bad=0,left=30,cur=null,run=false,iv=0,btns=MG.$('btns');
+C.forEach(function(c,i){ var b=document.createElement('button'); b.className='btn'; b.textContent=(i+1)+' · '+c[0].toLowerCase(); b.style.cssText='font-size:18px;min-width:120px'; b.onclick=function(){ answer(i); }; btns.appendChild(b); });
+function next(){ var w=MG.rnd(4), ink=MG.rnd(4); if(Math.random()<.75){ while(ink===w) ink=MG.rnd(4); } cur=ink; var el=MG.$('word'); el.textContent=C[w][0]; el.style.color=C[ink][1]; }
+function answer(i){ if(!run) return; if(i===cur) ok++; else bad++; MG.$('ok').textContent=ok; MG.$('bad').textContent=bad; next(); }
+function start(){ ok=0;bad=0;left=30;run=true; MG.$('ok').textContent=0; MG.$('bad').textContent=0; MG.$('time').textContent=left; MG.$('start').disabled=true; next();
+  iv=setInterval(function(){ left--; MG.$('time').textContent=left; if(left<=0){ clearInterval(iv); run=false; end(); } },1000); }
+function end(){ var net=ok-bad, stars=net>=22?3:net>=15?2:net>=8?1:0; MG.$('start').disabled=false; MG.$('word').textContent='—';
+  MG.finish({stars:stars,best:net+' очк.',headline:stars?'Внимание на высоте':'Сложно? Это нормально',lines:['Верных: <b>'+ok+'</b>, ошибок: '+bad+', итог: <b>'+net+'</b>.','Задание тренирует торможение автоматической реакции: ту же способность мозг использует, когда нужно сказать «нет» навязчивому предложению.'],again:start}); }
+MG.$('start').onclick=start;
+document.addEventListener('keydown',function(e){ if(e.key>='1'&&e.key<='4') answer(+e.key-1); if(e.code==='Enter'&&!run&&MG.$('mgOverlay').hidden) start(); });
+MG.$('word').textContent='Готов?';
+
+</script>
+</body>
+</html>

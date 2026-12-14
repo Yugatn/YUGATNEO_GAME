@@ -75,8 +75,9 @@
         S.state = 'activity'; ui.show('Красная площадь', 'Главная площадь Москвы. Рядом — собор Василия Блаженного (XVI век), стены и башни Кремля и ГУМ. Столица — место, где встречаются история, образование и работа.', [['Сделать фото на память', function () { TR.reward('moscow-square', { quality: 3, karma: 1 }, 30, 'Яркие впечатления: +3 к качеству жизни.'); E.resume(); }], ['Идти дальше', E.resume]]); } },
       { id: 'library', kind: 'shelf', x: 1500, y: 262, label: 'Российская государственная библиотека', labelY: 240, interact: function () { TR.reward('moscow-library', { education: 4, focus: 2 }, 25); RTF.Book.menu(); } },
       { id: 'cafe', kind: 'table', x: 1750, y: 268, label: 'Кафе на площади', interact: function () {
-        S.state = 'activity'; ui.show('Кафе', 'Время перекусить. На большом экране рядом крутят рекламу.', [
+        S.state = 'activity'; ui.show('Кафе', 'Время перекусить. На большом экране рядом крутят рекламу. Алкоголь вредит коре мозга, репродуктивной системе и ДНК, лучше выбрать еду.', [
           ['Салат, суп и чай', function () { S.stamina = 100; TR.reward('moscow-cafe', { quality: 2, focus: 2 }, 10, 'Сытный и полезный обед: энергия восстановлена.'); E.resume(); }],
+          ['Бокал вина', function () { RTF.health.drinkNow(1); }],
           ['Сладкая газировка и чипсы', function () { S.stamina = Math.min(100, S.stamina + 20); TR.reward('moscow-cafe-junk', { quality: -3, focus: -2 }, 0, 'Быстро, но вредно: качество жизни и внимание снизились.'); E.resume(); }], ['Не заказывать', E.resume]]); } },
       { id: 'tv', kind: 'tv', mount: 'wall', scale: 1.5, top: 70, x: 1960, y: 280, label: 'Уличный экран', labelY: 238, switchable: false, radius: 330 },
       { id: 'gig', kind: 'counter', x: 1250, y: 270, label: 'Подработка: курьер', interact: function () {
@@ -129,6 +130,7 @@
       { id: 'cafe', kind: 'table', x: 1800, y: 268, label: 'Уличное кафе', interact: function () {
         S.state = 'activity'; ui.show('Уличное кафе', 'Пахнет бульоном и свежей зеленью. Над стойкой висит телевизор с рекламой.', [
           ['Фо с говядиной и зеленью', function () { S.stamina = 100; TR.reward('hanoi-pho', { quality: 3, focus: 2 }, 20, 'Горячий суп с овощами: энергия восстановлена.'); E.resume(); }],
+          ['Местное пиво', function () { RTF.health.drinkNow(1); }],
           ['Кофе с яйцом', function () { S.stamina = Math.min(100, S.stamina + 30); TR.reward('hanoi-coffee', { quality: 1 }, 10, 'Необычный десерт-напиток. Вкусно, но сладко.'); E.resume(); }], ['Не заказывать', E.resume]]); } },
       { id: 'tv', kind: 'tv', mount: 'wall', x: 1960, y: 278, label: 'Телевизор в кафе', labelY: 238, switchable: false, radius: 240 },
       { id: 'phrases', kind: 'desk', x: 2200, y: 268, label: 'Разговорник', interact: function () {

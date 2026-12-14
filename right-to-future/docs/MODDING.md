@@ -45,3 +45,19 @@ RTF.travel.registerNode({ id: 'nodeB', title: 'Город Б' });
 
 ## Проверка
 `tools/check.sh` — проверка синтаксиса всех скриптов (нужен Node.js). Запуск локально: `python3 -m http.server`.
+
+## Мини-игры игрового клуба
+1. Создайте `minigames/<id>.html` (скопируйте любую игру) — подключите `shared/catalog.js` и `shared/mg.js`, вызовите
+   `MG.init('<id>')`, а по окончании — `MG.finish({ stars: 0..3, best: 'строка рекорда', headline, lines, again })`.
+2. Добавьте запись в `minigames/shared/catalog.js`: `{ id, pc, icon, title, skills, desc, fx }`.
+   `pc` — номер компьютера в клубе (1–5, подписи в `MG_PCS`), `fx` — бонус за каждую новую звезду.
+3. Логика настольных игр вынесена в `shared/chess-engine.js`, `checkers-engine.js`, `sudoku-engine.js` (чистые функции, можно тестировать в Node).
+Возврат в клуб и сохранение награды обеспечивает `MG.finish` (запись в сохранение и сессию основной игры).
+
+## Сюжет, теория, задания (v2.0)
+Тексты и данные лежат отдельно от кода: `js/content/story-data.js`, `theory-data.js`, `quest-data.js`. Формат полей и точки расширения — в `docs/ARCHITECTURE.md`.
+
+## Психология выбора (v2.1)
+- Сцена выбора глав: `js/content/dilemma-data.js` (`tactics`, записи по `level.id`) — без правки кода. Подробности — `docs/PSYCHOLOGY.md`.
+- Новая техника паузы — в `js/systems/mind.js`; новая психологическая статья — в `js/content/theory-psych.js`.
+- Игра пака 6: страница в `minigames/`, запись в `shared/catalog.js` с `pc: 6`, `sk: ['self']`, `fx: { stress: -4 }`.

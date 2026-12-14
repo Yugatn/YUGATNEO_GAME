@@ -16,7 +16,8 @@
 
   /* ---------- правила игры (общий API для модулей контента) ---------- */
   E.limitLife = function () {
-    var l = S.life; ['focus', 'education', 'support', 'risk', 'reputation', 'rank', 'quality', 'fitness', 'dna'].forEach(function (k) { l[k] = clamp(l[k], 0, 100); });
+    var l = S.life; ['focus', 'education', 'support', 'risk', 'reputation', 'rank', 'quality', 'fitness', 'dna', 'brain', 'repro', 'stress'].forEach(function (k) { if (l[k] != null) l[k] = clamp(l[k], 0, 100); });
+    if (l.brainCap != null) { l.brainCap = clamp(l.brainCap, 20, 100); if (l.brain > l.brainCap) l.brain = l.brainCap; }
     l.karma = clamp(l.karma, -100, 100);
   };
   E.once = function (id, fn) { var key = S.sceneId + ':' + id; if (S.visited.has(key)) return false; S.visited.add(key); fn(); E.limitLife(); ui.hud(); return true; };
@@ -26,6 +27,19 @@
     RTF.events.emit('resume');
   };
   E.addPoints = function (n) { S.points += n; };
+  /** Единая выдача награды. fx: { education:2, focus:1, brain:2, karma:1, … }, pts — очки главы.
+   *  opts.persist — сразу записать в сохранение (для разовых наград: теория, достижения, мини-игры).
+   *  Награды заданий главы НЕ сохраняются сразу: они попадают в сохранение при завершении главы. */
+  E.reward = function (fx, pts, opts) {
+    opts = opts || {}; var l = S.life, save = RTF.save.data; if (!l) return;
+    Object.keys(fx || {}).forEach(function (k) {
+      if (k === 'brain') { if (RTF.health && RTF.health.heal) RTF.health.heal(fx[k]); else l.brain = (l.brain || 0) + fx[k]; }
+      else l[k] = (l[k] || 0) + fx[k];
+    });
+    S.points += pts || 0; E.limitLife();
+    if (opts.persist) { Object.keys(fx || {}).forEach(function (k) { save.life[k] = l[k]; }); if (fx.brain) save.life.brain = l.brain; RTF.save.persist(); }
+    ui.hud();
+  };
   RTF.heroLook = function () { return RTF.Character.look(RTF.save.appearance, { age: S.level ? S.level.age : 18, n: S.n }); };
 
   /* ---------- миссии ---------- */
@@ -76,17 +90,21 @@
     RTF.events.emit('level:load', lv);
     S.state = S.life.orc ? 'orc' : 'intro'; ui.hud();
     if (opts.spawnAt) { RTF.Street.placeAt(opts.spawnAt); S.state = 'playing'; ui.hide(); ui.msg(opts.message || 'Ты вернулся в город.'); return; }
-    if (S.life.orc) { ui.show('Враждебный орк', 'Текущая траектория завершена. Можно только ругаться или смотреть телевизор.', [['Ругаться', orcSwear], ['Смотреть телевизор', orcTV]]); return; }
-    var extra = lv.introExtra ? lv.introExtra() : '';
-    ui.show((i + 1) + '. ' + lv.title, lv.brief + extra, [['Начать миссию', function () { E.resume(); if (lv.startEvent) RTF.Street.eventDialog(); }], ['👕 Внешность', function () { RTF.appearance.open(); }]]);
+    if (S.life.orc) { ui.show('Враждебный орк', 'Текущая траектория остановилась. Можно ругаться, смотреть телевизор — или попросить о помощи: путь назад существует.', [['Ругаться', orcSwear], ['Смотреть телевизор', orcTV], ['Попросить о помощи', orcHelp]]); return; }
+    var extra = (lv.introExtra ? lv.introExtra() : '') + (RTF.health ? RTF.health.introNote(lv) : '');
+    var card = RTF.story && RTF.story.intro ? RTF.safe('story.intro', function () { return RTF.story.intro(lv, extra); }) : null;
+    var acts = [['Начать миссию', function () { E.resume(); if (lv.startEvent) RTF.Street.eventDialog(); }], ['👕 Внешность', function () { RTF.appearance.open(); }]];
+    if (RTF.journal) acts.push(['📖 Журнал', function () { RTF.journal.open(); }]);
+    ui.show(card ? card.title : (i + 1) + '. ' + lv.title, card ? card.body : lv.brief + extra, acts, card && card.opts);
   };
 
   E.finishLevel = function () {
     var sd = RTF.Street.data, save = RTF.save.data, life = S.life, n = S.n;
     if (sd.police || !E.missionReady()) return;
     S.state = 'won'; S.points += 100 + (S.encounters === 0 ? 100 : 0);
+    var first = !(n in save.decisions), notes = [], ctx = { n: n, first: first, notes: notes, save: save, level: S.level };
+    RTF.events.emit('level:finish', ctx);            // модули дополняют итог главы (сюжет, задания, навыки, достижения, теория)
     save.results[n] = Math.max(save.results[n] || 0, S.points);
-    var first = !(n in save.decisions);
     if (first) {
       if (life.member) { life.education -= 4; life.focus -= 3; life.quality -= 4; life.reputation -= 3; life.karma -= 2; }
       life.conflicts += S.encounters; if (S.level.educationStage) life.education += 4; life.focus += 3; life.risk += S.encounters * 2; E.limitLife();
@@ -97,29 +115,37 @@
     save.unlocked = Math.max(save.unlocked, Math.min(reg.levels.length - 1, n + 1));
     RTF.save.persist(); ui.renderLevels(); ui.hud();
     var lastStage = n === reg.levels.length - 1;
+    RTF.events.emit('level:finished', ctx);          // после записи сохранения: достижения, эпилог
     ui.show(lastStage ? 'Будущее в твоих руках' : 'Цель достигнута!',
-      (S.encounters === 0 ? 'Без единого столкновения. ' : 'Столкновений: ' + S.encounters + '. ') + 'Очки: ' + S.points + '. Убрано мусора: ' + sd.cleanup.disposed + '/' + sd.litter.length + '. ' +
-      (lastStage ? 'Твоя траектория: ' + RTF.careers.profession() + '. Восстановление и образование доступны в любом возрасте.' : 'Решения влияют на дальнейшие главы.') + (!first ? ' Повтор не изменил сохранённую историю.' : ''),
-      [[lastStage ? 'Вернуться к первой главе' : 'Следующий уровень', function () { E.loadLevel(lastStage ? 0 : n + 1); }], ['Повторить уровень', function () { E.loadLevel(n); }]]);
+      [(S.encounters === 0 ? 'Без единого столкновения. ' : 'Столкновений: ' + S.encounters + '. ') + 'Очки: ' + S.points + '. Убрано мусора: ' + sd.cleanup.disposed + '/' + sd.litter.length + '. ' +
+      (lastStage ? 'Твоя траектория: ' + RTF.careers.profession() + '. Восстановление и образование доступны в любом возрасте.' : 'Решения влияют на дальнейшие главы.') + (!first ? ' Повтор не изменил сохранённую историю.' : '')].concat(notes),
+      [[lastStage ? 'Вернуться к первой главе' : 'Следующий уровень', function () { E.loadLevel(lastStage ? 0 : n + 1); }], ['Повторить уровень', function () { E.loadLevel(n); }]].concat(RTF.journal ? [['📖 Журнал', function () { RTF.journal.open(); }]] : []), { wide: notes.length > 1 });
   };
   E.defeat = function () { S.state = 'lost'; ui.show('Путь прерван', 'Обратись за помощью и попробуй другой маршрут. Драки не являются целью игры.', [['Повторить', function () { E.loadLevel(S.n); }]]); };
 
   /* ---------- орк (ДНК = 0) ---------- */
   E.triggerOrc = function () {
     var l = S.life; if (l.orc) return;
-    l.dna = 0; l.orc = true; l.quality = 0; l.focus = 0; l.education = 0; l.support = 0; l.risk = 100; l.reputation = 0; l.rank = 0; l.karma = -100; l.job = ''; l.earned = 0; S.p.hp = 10; S.orcMode = true;
+    l.dna = 0; l.brain = 0; l.orc = true; l.quality = 0; l.focus = 0; l.education = 0; l.support = 0; l.risk = 100; l.reputation = 0; l.rank = 0; l.karma = -100; l.job = ''; l.earned = 0; S.p.hp = 10; S.orcMode = true;
     RTF.save.data.life = Object.assign({}, l); RTF.save.persist(); ui.hud(); S.state = 'orc'; RTF.input.clearAll();
-    ui.show('Враждебный орк', 'Целостность ДНК достигла нуля. В рамках фантастического игрового сценария герой превратился во враждебного орка с минимальным здоровьем. Продолжение обычной жизни заблокировано. Остаются только два действия: ругаться или смотреть телевизор.', [['Ругаться', orcSwear], ['Смотреть телевизор', orcTV]]);
+    ui.show('Враждебный орк', 'Целостность ДНК достигла нуля. В рамках фантастического игрового сценария герой превратился во враждебного орка с минимальным здоровьем. Продолжение обычной жизни заблокировано. Остаются только два действия: ругаться или смотреть телевизор.', [['Ругаться', orcSwear], ['Смотреть телевизор', orcTV], ['Попросить о помощи', orcHelp]]);
   };
-  function orcSwear() { S.state = 'orc'; var l = S.life; l.reputation = clamp(l.reputation - 1, 0, 100); l.karma = clamp(l.karma - 1, -100, 100); RTF.save.data.life = Object.assign({}, l); RTF.save.persist(); ui.show('Орк ругается', 'Орк кричит ругательства и не способен вернуться к прежней жизненной траектории.', [['Ругаться ещё', orcSwear], ['Смотреть телевизор', orcTV]]); }
-  function orcTV() { S.state = 'orc'; S.life.orcTv++; RTF.save.data.life = Object.assign({}, S.life); RTF.save.persist(); ui.show('Телевизор', 'Орк садится перед телевизором. Он может смотреть передачи, но не способен продолжать учёбу, работу или социальное развитие.', [['Ругаться', orcSwear], ['Смотреть телевизор ещё', orcTV]]); }
+  /* Путь назад: просьба о помощи возвращает герою человеческий облик. Цена высока (максимум мозга не восстанавливается), но выход есть. */
+  function orcHelp() {
+    var l = S.life; l.orc = false; S.orcMode = false; l.dna = 35; l.brain = Math.min(30, l.brainCap == null ? 100 : l.brainCap); l.focus = 30; l.support = 30; l.quality = 30; l.risk = 60; l.karma = Math.max(l.karma, 0); l.stress = 60;
+    S.p.hp = 50; RTF.save.data.life = Object.assign({}, l); RTF.save.persist(); S.state = 'decision'; ui.hud();
+    ui.show('Рука помощи', ['Ты сказал вслух: «Мне нужна помощь». Рядом оказался взрослый, которому можно доверять, и это изменило всё.', 'В игре восстановление долгое: ДНК и мозг поднялись лишь частично, максимум здоровья мозга остаётся сниженным. Зато ты снова в пути — и такой первый шаг делают люди в любом возрасте.', 'В жизни при зависимости, срывах и тяжёлом состоянии обращайся к врачу или на телефон доверия 8-800-2000-122.'], [['Продолжить путь', function () { E.loadLevel(S.n); }]]);
+  }
+  function orcSwear() { S.state = 'orc'; var l = S.life; l.reputation = clamp(l.reputation - 1, 0, 100); l.karma = clamp(l.karma - 1, -100, 100); RTF.save.data.life = Object.assign({}, l); RTF.save.persist(); ui.show('Орк ругается', 'Орк кричит ругательства и не способен вернуться к прежней жизненной траектории.', [['Ругаться ещё', orcSwear], ['Смотреть телевизор', orcTV], ['Попросить о помощи', orcHelp]]); }
+  function orcTV() { S.state = 'orc'; S.life.orcTv++; RTF.save.data.life = Object.assign({}, S.life); RTF.save.persist(); ui.show('Телевизор', 'Орк садится перед телевизором. Он может смотреть передачи, но не способен продолжать учёбу, работу или социальное развитие.', [['Ругаться', orcSwear], ['Смотреть телевизор ещё', orcTV], ['Попросить о помощи', orcHelp]]); }
 
   /* ---------- локации ---------- */
   function canNavigate() { return !RTF.env.inlineOnly && RTF.env.persistent && /^(https?|file):$/.test(location.protocol); }
 
   E.snapshot = function (extra) {
     var street = RTF.Street.ready ? RTF.Street.serialize() : E.carried;
-    return Object.assign({ v: 1, ts: Date.now(), n: S.n, life: S.life, hp: S.p && S.p.hp, points: S.points, stamina: S.stamina, impair: S.impair, encounters: S.encounters, choice: S.choice, eventSeen: S.eventSeen,
+    var mod = {}; RTF.events.emit('snapshot', mod);
+    return Object.assign({ v: 1, mod: mod, ts: Date.now(), n: S.n, life: S.life, hp: S.p && S.p.hp, points: S.points, stamina: S.stamina, impair: S.impair, encounters: S.encounters, choice: S.choice, eventSeen: S.eventSeen,
       visited: Array.from(S.visited), homeFinal: !!S.homeFinal, mission: S.mission, news: S.news, sport: S.sport, tvState: S.tvState, street: street, orc: S.orcMode }, extra || {});
   };
   E.restoreRun = function (run) {
@@ -129,6 +155,7 @@
     S.homeFinal = !!run.homeFinal; S.mission = run.mission || makeMission(S.level); S.news = run.news || []; S.sport = run.sport || { pull: 0, push: 0, rested: false }; S.tvState = run.tvState || {}; S.orcMode = !!S.life.orc; S.training = null; S.conflict = null; S.notice = 0;
     S.p = { x: 85, y: 320, hp: run.hp || 100, dir: 1, flash: 0, moving: false, pose: 'idle', z: 0, vz: 0, jumpHeld: false };
     E.carried = run.street || null;
+    RTF.events.emit('restore', run.mod || {});
   };
 
   /** Открыть локацию: внутри страницы или отдельной HTML-страницей (по настройке entry в манифесте). */
@@ -142,6 +169,11 @@
       location.href = RTF.url(loc.page); return true;
     }
     RTF.Room.enter(loc, opts); return true;
+  };
+  /** Открыть отдельную HTML-страницу (например, мини-игру) и вернуться в текущую локацию через target. */
+  E.launchPage = function (url, target, opts) {
+    if (!canNavigate()) { ui.msg('Мини-игры открываются в браузере со страницы сайта (не во встроенном просмотре).'); return false; }
+    ui.msg('Запуск…'); RTF.save.persist(); RTF.save.session.save(E.snapshot({ target: target, opts: opts || {} })); location.href = RTF.url(url); return true;
   };
   /** Вернуться на улицу (в память или через index.html). */
   E.returnToStreet = function (opts) {
@@ -160,12 +192,12 @@
   function frame(now) {
     var dt = Math.min(.045, (now - E.last) / 1000 || 0); E.last = now;
     if (S.state === 'playing') {
-      E.scene.update(dt);
-      reg.systems.forEach(function (s) { if (s.update) s.update(dt); });
+      RTF.safe('сцена «' + E.sceneName + '».update', function () { E.scene.update(dt); });
+      reg.systems.forEach(function (s) { RTF.guard(s, 'update', dt); });
     }
     var g = RTF.draw.g; g.setTransform(1, 0, 0, 1, 0, 0);
-    if (E.scene) E.scene.draw(g);
-    reg.systems.forEach(function (s) { if (s.drawOverlay) s.drawOverlay(g); });
+    if (E.scene) { g.save(); try { E.scene.draw(g); g.restore(); } catch (e) { for (var k = 0; k < 12; k++) g.restore(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; RTF.log.error('сцена «' + E.sceneName + '».draw', e); } }
+    reg.systems.forEach(function (s) { RTF.guard(s, 'drawOverlay', g); });
     requestAnimationFrame(frame);
   }
   E.start = function () { requestAnimationFrame(frame); };

@@ -41,6 +41,18 @@
   K.wallbars = function (g, o) { var x = o.x; R(g, x - 50, 96, 100, 118, '#7b6446'); for (var i = 0; i < 8; i++) R(g, x - 46, 102 + i * 13, 92, 4, '#c8b184'); };
 
   K.wardrobe = function (g, o) { var x = o.x; R(g, x - 42, 96, 84, 118, '#6a4d38'); R(g, x - 38, 100, 36, 110, '#7d5c43'); R(g, x + 2, 100, 36, 110, '#7d5c43'); R(g, x - 30, 112, 20, 70, '#a9c7d4'); R(g, x + 10, 150, 4, 8, '#dacd9a'); R(g, x - 8, 150, 4, 8, '#dacd9a'); R(g, x - 36, 214, 72, 4, '#3d2e22'); };
+  /* компьютер в игровом клубе: o.hue — цвет экрана */
+  K.computer = function (g, o) {
+    var x = o.x, hue = o.hue || '#3b8bd9', t = (RTF.S.t || 0);
+    R(g, x - 44, 236, 88, 8, '#3a3f4d'); R(g, x - 40, 244, 6, 30, '#2a2e39'); R(g, x + 34, 244, 6, 30, '#2a2e39');
+    R(g, x - 5, 222, 10, 14, '#2d323d'); R(g, x - 16, 232, 32, 5, '#2d323d');
+    R(g, x - 30, 176, 60, 48, '#1c212b'); R(g, x - 27, 179, 54, 42, '#0d1117');
+    g.fillStyle = hue; g.globalAlpha = .85; g.fillRect(x - 25, 181, 50, 38); g.globalAlpha = 1;
+    for (var i = 0; i < 5; i++) { var w = 10 + ((i * 17 + Math.floor(t * 2)) % 28); R(g, x - 22, 185 + i * 7, w, 3, 'rgba(255,255,255,.55)'); }
+    R(g, x - 20, 238, 40, 4, '#586074'); for (i = 0; i < 6; i++) R(g, x - 18 + i * 6, 238, 4, 2, '#8d96ab');
+    R(g, x - 22, 262, 44, 7, '#252a35'); R(g, x - 4, 268, 8, 12, '#252a35');
+    g.fillStyle = hue; g.globalAlpha = .12 + .04 * Math.sin(t * 3); g.fillRect(x - 50, 244, 100, 40); g.globalAlpha = 1;
+  };
   K.books = K.shelf;
 
   /* ================= ТЕЛЕВИЗОР ================= */
