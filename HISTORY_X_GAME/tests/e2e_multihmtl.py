@@ -143,8 +143,8 @@ try:
           locked:document.querySelectorAll('.card.locked').length,
           schema:SX.readSave().schema
         })""")
-        check('hub renders four HTML episodes and five graph edges', hub['cards'] == 4 and hub['edges'] == 5, json.dumps(hub, ensure_ascii=False))
-        check('hub reads cross-page completions and open merge', hub['open'] == 5 and hub['locked'] == 0 and '3/4' in hub['status'], json.dumps(hub, ensure_ascii=False))
+        check('hub renders five HTML episodes (incl. Двор-96) and six graph edges', hub['cards'] == 5 and hub['edges'] == 6, json.dumps(hub, ensure_ascii=False))
+        check('hub reads cross-page completions and open merge', hub['open'] == 6 and hub['locked'] == 0 and '3/5' in hub['status'], json.dumps(hub, ensure_ascii=False))
         check('hub reads schema 2 save', hub['schema'] == 2, str(hub['schema']))
 
         # Тот же shell обязан давать рабочую сенсорную раскладку в side HTML.

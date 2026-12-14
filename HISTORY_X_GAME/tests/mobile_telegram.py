@@ -188,7 +188,7 @@ with static_server() as base:
         page.wait_for_url("**/episodes/index.html", timeout=6000)
         page.wait_for_timeout(500)
         hub = page.evaluate("({cards:document.querySelectorAll('.card').length,status:document.getElementById('saveStatus').textContent})")
-        check("мобильный переход main → карта реальностей работает", hub["cards"] == 4 and "ПОЛЕ:" in hub["status"], json.dumps(hub, ensure_ascii=False))
+        check("мобильный переход main → карта реальностей работает", hub["cards"] == 5 and "ПОЛЕ:" in hub["status"], json.dumps(hub, ensure_ascii=False))
         link = page.locator(".card .enter").nth(1)
         link.scroll_into_view_if_needed()
         page.wait_for_timeout(200)

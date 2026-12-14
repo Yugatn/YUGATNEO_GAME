@@ -85,7 +85,7 @@ test('opening regression remains fixed in content', () => {
 test('graph has real forks, a merge and a return to main', () => {
   const ctx = loadRegistry();
   const campaign = ctx.SX.campaign();
-  assert.equal(campaign.episodes.length, 4);
+  assert.equal(campaign.episodes.length, 5);  // + «Двор-96» (yard96)
   const kinds = new Set(campaign.edges.map(e => e.kind));
   for (const kind of ['fork', 'parallel', 'merge', 'return']) assert.ok(kinds.has(kind), kind);
   for (const edge of campaign.edges) {
