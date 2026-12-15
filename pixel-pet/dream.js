@@ -10,6 +10,7 @@
   const H = () => window.TamaHooks;
 
   let cleanups = [];
+  let ending = false;
   function onCleanup(fn) { cleanups.push(fn); }
   function runCleanup() { cleanups.forEach(f => { try { f(); } catch (e) {} }); cleanups = []; }
 
@@ -19,8 +20,12 @@
       `<button class="da-back da-end" id="daEndSleep" title="Завершить сон">😴</button>`;
   }
   function endSleepNow() {
+    // onEnd игр может синхронно вызвать open() — не даём «висячему» таймеру заставки
+    // угнать следующий сон (t_sleep.E: заставка исчезала через 650 мс)
+    ending = true;
     runCleanup();
     if (window.SleepRitual) SleepRitual.close();
+    ending = false;
   }
   function bindBack(fn) {
     const b = el('daBack');
@@ -64,6 +69,7 @@
   }
 
   function open() {
+    if (ending) return; // сон завершается — мечту не возобновляем
     runCleanup();
     const b = body();
     if (!b) return;
@@ -831,8 +837,20 @@
     const fin = el('tgFinish');
     const oldFin = fin ? fin.onclick : null;
     if (ov) ov.classList.add('on');
+    // «😴» ПОВЕРХ игры: оверлей игры (z-index 85) перекрывает кнопки сна (ov сна z-70).
+    if (ov && !el('daEndFloat')) {
+      const fl = document.createElement('button');
+      fl.id = 'daEndFloat';
+      fl.className = 'da-end-float';
+      fl.title = 'Завершить сон';
+      fl.textContent = '😴';
+      fl.onclick = () => endSleepNow();
+      ov.appendChild(fl);
+    }
+    const dropFloat = () => { const f = el('daEndFloat'); if (f) f.remove(); };
     if (fin) fin.onclick = () => { if (window.TetrisGame) TetrisGame.close(); };
     if (!window.TetrisGame) {
+      dropFloat();
       if (ov) ov.classList.remove('on');
       open();
       return;
@@ -840,6 +858,7 @@
     TetrisGame.open({
       onScore: () => {},
       onEnd: (res) => {
+        dropFloat();
         if (fin) fin.onclick = oldFin;
         if (ov) ov.classList.remove('on');
         const sc = (res && res.score) || 0, ln = (res && res.lines) || 0;
@@ -853,6 +872,7 @@
       },
     });
     onCleanup(() => {
+      dropFloat();
       if (window.TetrisGame && TetrisGame.isRunning && TetrisGame.isRunning()) TetrisGame.close();
     });
   }

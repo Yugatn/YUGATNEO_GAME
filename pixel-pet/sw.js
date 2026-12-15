@@ -1,7 +1,7 @@
 /* Service worker: офлайн-кеш и установка как приложение.
    Стратегия: сеть прежде кэша — обновления доходят сразу,
    офлайн работает из кэша. */
-const CACHE = 'pixel-pet-v17';
+const CACHE = 'pixel-pet-v19';
 const FILES = [
   './', './index.html', './styles.css', './rooms.css', './skills.css', './birth.css',
   './strategy.css', './sleep.css', './meditation.css', './life.css', './growth.css',

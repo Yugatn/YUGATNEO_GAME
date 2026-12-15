@@ -23,16 +23,21 @@ def run():
             page.wait_for_timeout(600)
         page.evaluate("() => { if (Helper) Helper.suggestTour = () => {}; const m=document.getElementById('modal'); if (m) m.classList.remove('on'); }")
 
-        # === A. Планировщик → «📅 Сетка»: 7 колонок, мигрированные дела шаблона ===
+        # === A. Планировщик → «📅 Сетка»: пустое расписание (как календарь), затем миграция шаблона ===
         page.evaluate("() => Planner.open()")
         page.wait_for_timeout(600)
         page.click("#plannerBody [data-view='grid']")
         page.wait_for_timeout(500)
         assert page.locator("#plannerBody .cg-col").count() == 7, "7 колонок недели"
+        evs0 = page.locator("#plannerBody .cg-ev").count()
+        assert evs0 == 0, f"расписание пустое изначально (без автозасева): {evs0}"
+        page.evaluate("() => Planner.seed(2)")   # шаблон — только по явному запросу
+        page.evaluate("() => Planner.render()")
+        page.wait_for_timeout(500)
         evs = page.locator("#plannerBody .cg-ev").count()
         assert evs >= 10, f"миграция шаблона v1 → события: {evs}"
         assert page.locator("#plannerBody .cg-hours .cg-hour").count() == 18, "шкала 6:00–24:00"
-        print(f"A. Сетка: 7 колонок, 18 часов, {evs} событий из плана ✓")
+        print(f"A. Сетка: пусто изначально; 7 колонок, 18 часов, миграция {evs} событий ✓")
 
         # === B. Создание кликом по интервалу 14:00 + запись в v1 ===
         col0 = page.locator("#plannerBody .cg-col").first

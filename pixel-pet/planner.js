@@ -303,7 +303,6 @@
     const bd = el('pdBackdrop'); if (bd) bd.classList.add('on');
     const e = el('edgeRight'); if (e) e.classList.add('on');
     document.body.classList.add('planner-docked'); // док-режим на широких экранах (CSS)
-    seed(7);
     render();
   }
 
@@ -479,6 +478,7 @@
       </div>
       <div class="pbar"><b style="width:${c.pct}%"></b></div>
       <div class="pslots">${slots.join('')}</div>
+      ${items.length ? '' : '<div class="muted small center">День пуст — как в календаре. Нажмите «＋» на свободном часе, чтобы добавить своё дело, или «Автошаблон дня».</div>'}
       <div class="cook-actions">
         <button class="btn primary" id="pTemplate">Автошаблон дня</button>
         <button class="btn" id="pTimer">⏱ Таймер</button>

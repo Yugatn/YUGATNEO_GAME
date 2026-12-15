@@ -25,6 +25,10 @@
 /* общий вид игры */
 .da-game{display:flex;flex-direction:column;flex:1;min-height:0}
 .da-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+/* «😴 завершить сон» поверх игрового оверлея (игра z-85 перекрывает сон z-70) */
+.da-end-float{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;z-index:6;
+  font-family:inherit;font-size:11px;padding:8px 10px;border-radius:10px;cursor:pointer;
+  background:#141a36;border:2px solid #2a3358;color:#dfe4ff}
 .da-back{font-family:inherit;font-size:8px;padding:7px 9px;border-radius:9px;cursor:pointer;
   background:#141a36;border:2px solid #2a3358;color:#dfe4ff}
 .da-gtitle{flex:1;font-size:9px;color:#c9d2ff}

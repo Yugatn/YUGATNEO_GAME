@@ -24,6 +24,14 @@ def run():
         page.evaluate("() => { Helper.suggestTour = () => {}; const m=document.getElementById('modal'); if (m) m.classList.remove('on'); }")
         page.wait_for_timeout(200)
 
+        def close_game_overlay():
+            # сон мог заснуть Тетрисом: игра (z-85) перекрывает кнопки сна (z-70) — закрываем игру
+            page.evaluate("""() => {
+              try { if (window.TetrisGame && TetrisGame.isRunning && TetrisGame.isRunning()) TetrisGame.close(); } catch(e) {}
+              const g = document.getElementById('gameOverlay'); if (g) g.classList.remove('on');
+            }""")
+            page.wait_for_timeout(150)
+
         # === A. Вход в сон: БЕЗ меню, случайная игра ===
         page.evaluate("() => { SleepRitual.play({}); SleepRitual.skip(); }")
         page.wait_for_timeout(400)
@@ -43,6 +51,7 @@ def run():
         print(f"A. Без меню ✓ — снится «{name1}» → игра «{gtitle}» ✓")
 
         # === B. «🎲 Другая мечта» → другая случайная игра (не повторяется) ===
+        close_game_overlay()
         if is_runner:
             page.click("#drClose")
         else:
@@ -69,6 +78,7 @@ def run():
         print(f"C. Случайность: {distinct} разных игр из 12 запусков ✓")
 
         # === D. Завершение сна из игры (😴 в игровом экране) ===
+        close_game_overlay()
         page.evaluate("() => DreamArcade.start('math')")
         page.wait_for_timeout(300)
         assert page.locator("#daEndSleep").count() >= 1, "кнопка завершения сна в игре"
@@ -77,10 +87,24 @@ def run():
         assert page.locator("#sleepOverlay.on").count() == 0, "сон завершён"
         print("D. Завершение сна из игры (😴) ✓")
 
-        # === E. Завершение сна с заставки ===
+        # === D2. «😴» доступен ПОВЕРХ игры (Тетрис перекрывает сон z-85 > z-70) ===
         page.evaluate("() => { SleepRitual.play({}); SleepRitual.skip(); }")
         page.wait_for_timeout(350)
-        page.click("#daExit")
+        page.evaluate("() => DreamArcade.start('tetris')")
+        page.wait_for_timeout(400)
+        assert page.locator("#gameOverlay.on").count() == 1, "игровой оверлей открыт"
+        assert page.locator("#daEndFloat").count() == 1, "«😴 завершить сон» поверх игры"
+        page.click("#daEndFloat")
+        page.wait_for_timeout(400)
+        assert page.locator("#sleepOverlay.on").count() == 0, "сон завершён из-под игры"
+        assert page.locator("#daEndFloat").count() == 0, "плавающая кнопка убрана"
+        print("D2. «😴» поверх игры (Тетрис) завершает сон ✓")
+
+        # === E. Завершение сна с заставки ===
+        # заставка живёт ~650 мс (дальше игра): кликаем после анимации, но до автозапуска
+        page.evaluate("() => { SleepRitual.play({}); SleepRitual.skip(); }")
+        page.wait_for_timeout(350)
+        page.click("#daExit", timeout=3500, force=True)
         page.wait_for_timeout(400)
         assert page.locator("#sleepOverlay.on").count() == 0, "сон завершён с заставки"
         print("E. Завершение сна с заставки ✓")
